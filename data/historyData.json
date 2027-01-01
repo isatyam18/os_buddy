@@ -1,0 +1,3292 @@
+{
+  "gs": [
+    {
+      "name": "52°North Spatial Information Research GmbH",
+      "topic": "javascript, android, java, web services, ogc standards",
+      "url": "https://github.com/52North",
+      "match": "52°North Spatial Information Research GmbH",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/52north-spatial-information-research-gmbh"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/52north-spatial-information-research-gmbh"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/52north-spatial-information-research-gmbh"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/52north-spatial-information-research-gmbh"
+        ]
+      }
+    },
+    {
+      "name": "AboutCode",
+      "topic": "python, javascript, Django+PostgreSQL, C/Rust/Go",
+      "url": "https://github.com/aboutcode-org",
+      "match": "AboutCode",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/aboutcode"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/aboutcode"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/aboutcode"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/aboutcode"
+        ]
+      }
+    },
+    {
+      "name": "Accord Project",
+      "topic": "python, javascript, json, react, artificial intelligence",
+      "url": "https://github.com/accordproject",
+      "match": "Accord Project",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/accord-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/accord-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/accord-project"
+        ]
+      }
+    },
+    {
+      "name": "Alaska",
+      "topic": "python, mysql, java, matlab, dicom",
+      "url": "https://github.com/uaanchorage/GSoC",
+      "match": "Alaska",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/alaska"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/alaska"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/alaska"
+        ]
+      }
+    },
+    {
+      "name": "AnkiDroid",
+      "topic": "android, rust, kotlin, mobile",
+      "url": "https://github.com/ankidroid/Anki-Android",
+      "match": "AnkiDroid",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/ankidroid"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/ankidroid"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/ankidroid"
+        ]
+      }
+    },
+    {
+      "name": "AOSSIE",
+      "topic": "python, javascript, flutter, Blockchain, Solidity",
+      "url": "https://github.com/AOSSIE-Org",
+      "match": "AOSSIE",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/aossie"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/aossie"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/aossie"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/aossie"
+        ]
+      }
+    },
+    {
+      "name": "Apache Software Foundation",
+      "topic": "c, java, c++",
+      "url": "https://github.com/apache",
+      "match": "Apache Software Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/apache-software-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/apache-software-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/apache-software-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/apache-software-foundation"
+        ]
+      }
+    },
+    {
+      "name": "API Dash",
+      "topic": "python, react, flutter, typescript, ai",
+      "url": "https://github.com/foss42/apidash",
+      "match": "API Dash",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/api-dash"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/api-dash"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/api-dash"
+        ]
+      }
+    },
+    {
+      "name": "ArduPilot",
+      "topic": "python, lua, c++, pixhawk",
+      "url": "https://github.com/ArduPilot",
+      "match": "ArduPilot",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/ardupilot"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/ardupilot"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/ardupilot"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/ardupilot"
+        ]
+      }
+    },
+    {
+      "name": "Blender Foundation",
+      "topic": "c, python, opengl, c++, vulkan",
+      "url": "https://projects.blender.org/blender/blender",
+      "match": "Blender Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/blender-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/blender-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/blender-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/blender-foundation"
+        ]
+      }
+    },
+    {
+      "name": "BRL-CAD",
+      "topic": "python, c/c++, opengl, opencl, scripting",
+      "url": "https://github.com/BRL-CAD/brlcad",
+      "match": "BRL-CAD",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/brl-cad"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/brl-cad"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/brl-cad"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/brl-cad"
+        ]
+      }
+    },
+    {
+      "name": "cBioPortal for Cancer Genomics",
+      "topic": "mysql, javascript, java, react, typescript",
+      "url": "https://github.com/cBioPortal",
+      "match": "cBioPortal for Cancer Genomics",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/cbioportal-for-cancer-genomics"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/cbioportal-for-cancer-genomics"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/cbioportal-for-cancer-genomics"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/cbioportal-for-cancer-genomics"
+        ]
+      }
+    },
+    {
+      "name": "CCExtractor Development",
+      "topic": "c, linux, rust, flutter",
+      "url": "https://github.com/CCExtractor",
+      "match": "CCExtractor Development",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/ccextractor-development"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/ccextractor-development"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/ccextractor-development"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/ccextractor-development"
+        ]
+      }
+    },
+    {
+      "name": "Ceph",
+      "topic": "python, javascript, c++",
+      "url": "https://github.com/ceph",
+      "match": "Ceph",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/ceph"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/ceph"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/ceph"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/ceph"
+        ]
+      }
+    },
+    {
+      "name": "CERN-HSF",
+      "topic": "python, c/c++, data analysis, artificial intelligence, container orchestration",
+      "url": "https://github.com/HSF",
+      "match": "CERN-HSF",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/cern-hsf"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/cern-hsf"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/cern-hsf"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/cern-hsf"
+        ]
+      }
+    },
+    {
+      "name": "CGAL Project",
+      "topic": "c++, qt",
+      "url": "https://github.com/CGAL/cgal",
+      "match": "CGAL Project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/cgal-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/cgal-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/cgal-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/cgal-project"
+        ]
+      }
+    },
+    {
+      "name": "checkstyle",
+      "topic": "java, antlr, artificial-intelligence",
+      "url": "https://github.com/checkstyle",
+      "match": "checkstyle",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/checkstyle"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/checkstyle"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/checkstyle"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/checkstyle"
+        ]
+      }
+    },
+    {
+      "name": "CircuitVerse.org",
+      "topic": "javascript, ruby, rails, canvas, vue",
+      "url": "https://github.com/circuitverse",
+      "match": "CircuitVerse.org",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/circuitverseorg"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/circuitverseorg"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/circuitverseorg"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/circuitverseorg"
+        ]
+      }
+    },
+    {
+      "name": "CNCF",
+      "topic": "prometheus, kubernetes, OpenTelemetry, envoy",
+      "url": "https://github.com/cncf/",
+      "match": "CNCF",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/cncf"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/cncf"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/cncf"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/cncf"
+        ]
+      }
+    },
+    {
+      "name": "CRIU",
+      "topic": "c, python, linux, go",
+      "url": "https://github.com/checkpoint-restore/criu",
+      "match": "CRIU",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/criu"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/criu"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/criu"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/criu"
+        ]
+      }
+    },
+    {
+      "name": "Dart",
+      "topic": "flutter, dart",
+      "url": "https://github.com/dart-lang/",
+      "match": "Dart",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/dart"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/dart"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/dart"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/dart"
+        ]
+      }
+    },
+    {
+      "name": "Data for the Common Good",
+      "topic": "python, javascript, kubernetes, reactjs, terraform",
+      "url": "https://github.com/chicagopcdc",
+      "match": "Data for the Common Good",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/data-for-the-common-good"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/data-for-the-common-good"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/data-for-the-common-good"
+        ]
+      }
+    },
+    {
+      "name": "DBpedia",
+      "topic": "python, javascript, java, scala, rdf",
+      "url": "https://github.com/dbpedia/",
+      "match": "DBpedia",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/dbpedia"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/dbpedia"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/dbpedia"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/dbpedia"
+        ]
+      }
+    },
+    {
+      "name": "Debian",
+      "topic": "python, java, perl, c++, rust",
+      "url": "https://salsa.debian.org",
+      "match": "Debian",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/debian"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/debian"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/debian"
+        ]
+      }
+    },
+    {
+      "name": "DeepChem",
+      "topic": "python, numpy, pytorch, HuggingFace",
+      "url": "https://github.com/deepchem/deepchem",
+      "match": "DeepChem",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/deepchem"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/deepchem"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/deepchem"
+        ]
+      }
+    },
+    {
+      "name": "Django Software Foundation",
+      "topic": "python, django",
+      "url": "https://github.com/django/django",
+      "match": "Django Software Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/django-software-foundation-8o"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/django-software-foundation-8o"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/django-software-foundation-8o"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/django-software-foundation-8o"
+        ]
+      }
+    },
+    {
+      "name": "Drupal Association",
+      "topic": "mysql, javascript, html, php, symfony",
+      "url": "https://git.drupalcode.org/project/drupal.git",
+      "match": "Drupal Association",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/drupal-association"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/drupal-association"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/drupal-association"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/drupal-association"
+        ]
+      }
+    },
+    {
+      "name": "Eclipse Foundation",
+      "topic": "java, rtos, eclipsejavaide, jakartaee, softwaredefinedvehicles",
+      "url": "https://github.com/eclipse",
+      "match": "Eclipse Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/eclipse-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/eclipse-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/eclipse-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/eclipse-foundation"
+        ]
+      }
+    },
+    {
+      "name": "FFmpeg",
+      "topic": "c, git, asm",
+      "url": "https://git.ffmpeg.org/ffmpeg.git",
+      "match": "FFmpeg",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/ffmpeg"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/ffmpeg"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/ffmpeg"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/ffmpeg"
+        ]
+      }
+    },
+    {
+      "name": "FLARE",
+      "topic": "python, Sandbox, ida-pro",
+      "url": "https://github.com/search?q=topic%3Agsoc-2026+org%3Amandiant&type=Repositories",
+      "match": "FLARE",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/flare"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/flare"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/flare"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/flare"
+        ]
+      }
+    },
+    {
+      "name": "Fortran-lang",
+      "topic": "python, c++, fortran",
+      "url": "https://github.com/fortran-lang",
+      "match": "Fortran-lang",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/fortran-lang"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/fortran-lang"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/fortran-lang"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/fortran-lang"
+        ]
+      }
+    },
+    {
+      "name": "FOSSASIA",
+      "topic": "c, python, javascript, django, android",
+      "url": "https://github.com/fossasia",
+      "match": "FOSSASIA",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/fossasia-bg"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/fossasia-bg"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/fossasia-bg"
+        ]
+      }
+    },
+    {
+      "name": "FOSSology",
+      "topic": "python, postgresql, c/c++, go, php",
+      "url": "https://github.com/fossology/fossology",
+      "match": "FOSSology",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/fossology"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/fossology"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/fossology"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/fossology"
+        ]
+      }
+    },
+    {
+      "name": "Free and Open Source Silicon Foundation",
+      "topic": "verilog, vhdl, risc-v, compiler",
+      "url": "https://github.com/fossi-foundation",
+      "match": "Free and Open Source Silicon Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/free-and-open-source-silicon-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/free-and-open-source-silicon-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/free-and-open-source-silicon-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/free-and-open-source-silicon-foundation"
+        ]
+      }
+    },
+    {
+      "name": "FreeCAD",
+      "topic": "python, c++, qt, OpenCASCADE, OpenInventor",
+      "url": "https://github.com/freecad/freecad",
+      "match": "FreeCAD",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/freecad"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/freecad"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/freecad"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/freecad"
+        ]
+      }
+    },
+    {
+      "name": "GeomScale",
+      "topic": "python, c++, r, jupyter, github-actions",
+      "url": "https://github.com/GeomScale",
+      "match": "GeomScale",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/geomscale"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/geomscale"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/geomscale"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/geomscale"
+        ]
+      }
+    },
+    {
+      "name": "Git",
+      "topic": "shell script, git, c language",
+      "url": "https://github.com/git/git",
+      "match": "Git",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/git"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/git"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/git"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/git"
+        ]
+      }
+    },
+    {
+      "name": "GNOME Foundation",
+      "topic": "c, linux, rust, gtk, Flatpak",
+      "url": "https://gitlab.gnome.org/",
+      "match": "GNOME Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/gnome-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/gnome-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/gnome-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/gnome-foundation"
+        ]
+      }
+    },
+    {
+      "name": "GNU Compiler Collection (GCC)",
+      "topic": "c/c++, gnu make, gnu autotools",
+      "url": "https://gcc.gnu.org/git.html",
+      "match": "GNU Compiler Collection (GCC)",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/gnu-compiler-collection-gcc"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/gnu-compiler-collection-gcc"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/gnu-compiler-collection-gcc"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/gnu-compiler-collection-gcc"
+        ]
+      }
+    },
+    {
+      "name": "GNU Image Manipulation Program",
+      "topic": "c, GEGL",
+      "url": "https://gitlab.gnome.org/GNOME/gimp/",
+      "match": "GNU Image Manipulation Program",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/gnu-image-manipulation-program"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/gnu-image-manipulation-program"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/gnu-image-manipulation-program"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/gnu-image-manipulation-program"
+        ]
+      }
+    },
+    {
+      "name": "GNU Octave",
+      "topic": "c++, hg",
+      "url": "https://hg.savannah.gnu.org/hgweb/octave",
+      "match": "GNU Octave",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/gnu-octave"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/gnu-octave"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/gnu-octave"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/gnu-octave"
+        ]
+      }
+    },
+    {
+      "name": "GNU Radio",
+      "topic": "python, c++, qt, simd",
+      "url": "https://github.com/gnuradio/gnuradio",
+      "match": "GNU Radio",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/gnu-radio"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/gnu-radio"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/gnu-radio"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/gnu-radio"
+        ]
+      }
+    },
+    {
+      "name": "gprMax",
+      "topic": "python, cuda, openmp, mpi, opencl",
+      "url": "https://github.com/gprMax/gprMax",
+      "match": "gprMax",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/gprmax"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/gprmax"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/gprmax"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/gprmax"
+        ]
+      }
+    },
+    {
+      "name": "GRAME",
+      "topic": "c, javascript, c++, rust, typescript",
+      "url": "https://github.com/grame-cncm/faust",
+      "match": "GRAME",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/grame"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/grame"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/grame"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/grame"
+        ]
+      }
+    },
+    {
+      "name": "Graphite",
+      "topic": "rust, vulkan, webgpu",
+      "url": "https://github.com/GraphiteEditor/Graphite",
+      "match": "Graphite",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/graphite"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/graphite"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/graphite"
+        ]
+      }
+    },
+    {
+      "name": "Haskell.org",
+      "topic": "haskell, ghc",
+      "url": "https://github.com/haskell/",
+      "match": "Haskell.org",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/haskellorg"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/haskellorg"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/haskellorg"
+        ]
+      }
+    },
+    {
+      "name": "HumanAI",
+      "topic": "python, machine learning, c++, data analysis, artificial intelligence",
+      "url": "https://github.com/humanai-foundation",
+      "match": "HumanAI",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/humanai"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/humanai"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/humanai"
+        ]
+      }
+    },
+    {
+      "name": "INCF",
+      "topic": "python, javascript, java, c++, gpu",
+      "url": "https://github.com/INCF",
+      "match": "INCF",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/incf"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/incf"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/incf"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/incf"
+        ]
+      }
+    },
+    {
+      "name": "International Catrobat Association",
+      "topic": "python, javascript, swift, kotlin, flutter",
+      "url": "https://github.com/Catrobat/",
+      "match": "International Catrobat Association",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/international-catrobat-association"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/international-catrobat-association"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/international-catrobat-association"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/international-catrobat-association"
+        ]
+      }
+    },
+    {
+      "name": "Internet Archive",
+      "topic": "python, javascript, go, elasticsearch, hadoop",
+      "url": "https://github.com/internetarchive",
+      "match": "Internet Archive",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/internet-archive"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/internet-archive"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/internet-archive"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/internet-archive"
+        ]
+      }
+    },
+    {
+      "name": "Invesalius",
+      "topic": "python, cython, numpy, dicom, Vtk",
+      "url": "https://github.com/invesalius/invesalius3",
+      "match": "Invesalius",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/invesalius"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/invesalius"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/invesalius"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/invesalius"
+        ]
+      }
+    },
+    {
+      "name": "IOOS",
+      "topic": "python, java, r, Zarr, NetCDF",
+      "url": "https://github.com/ioos",
+      "match": "IOOS",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/ioos"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/ioos"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/ioos"
+        ]
+      }
+    },
+    {
+      "name": "JabRef e.V.",
+      "topic": "java, javafx, ai, bibtex",
+      "url": "https://github.com/JabRef/jabref",
+      "match": "JabRef e.V.",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/jabref-ev"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/jabref-ev"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/jabref-ev"
+        ]
+      }
+    },
+    {
+      "name": "JdeRobot",
+      "topic": "python, ros, gazebo, opencv, tensorflow",
+      "url": "https://github.com/jderobot",
+      "match": "JdeRobot",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/jderobot"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/jderobot"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/jderobot"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/jderobot"
+        ]
+      }
+    },
+    {
+      "name": "Jenkins",
+      "topic": "javascript, java, go, docker, kubernetes",
+      "url": "https://github.com/jenkinsci/",
+      "match": "Jenkins",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/jenkins-wp"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/jenkins-wp"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/jenkins-wp"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/jenkins-wp"
+        ]
+      }
+    },
+    {
+      "name": "Jitsi",
+      "topic": "javascript, java, react, kotlin, webrtc",
+      "url": "https://github.com/jitsi/",
+      "match": "Jitsi",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/jitsi"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/jitsi"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/jitsi"
+        ]
+      }
+    },
+    {
+      "name": "JSON Schema",
+      "topic": "python, javascript, typescript, .net, JSON Schema",
+      "url": "https://github.com/json-schema-org",
+      "match": "JSON Schema",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/json-schema"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/json-schema"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/json-schema"
+        ]
+      }
+    },
+    {
+      "name": "KDE Community",
+      "topic": "C++ / Qt / documentation",
+      "url": "https://invent.kde.org/",
+      "match": "KDE",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/kde-community"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/kde-community"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/kde-community"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/kde-community"
+        ]
+      }
+    },
+    {
+      "name": "Kiwix",
+      "topic": "python, c++, nodejs, kotlin, vue.js",
+      "url": "https://www.github.com/kiwix",
+      "match": "Kiwix",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/kiwix"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/kiwix"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/kiwix"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/kiwix"
+        ]
+      }
+    },
+    {
+      "name": "Kotlin Foundation",
+      "topic": "kotlin, jvm, ai, Parsers & Compilers, Multiplatform",
+      "url": "https://github.com/JetBrains/kotlin",
+      "match": "Kotlin Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/kotlin-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/kotlin-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/kotlin-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/kotlin-foundation"
+        ]
+      }
+    },
+    {
+      "name": "Kubeflow",
+      "topic": "python, go, kubernetes, typescript, YAML",
+      "url": "https://github.com/kubeflow",
+      "match": "Kubeflow",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/kubeflow"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/kubeflow"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/kubeflow"
+        ]
+      }
+    },
+    {
+      "name": "KubeVirt",
+      "topic": "golang, grpc",
+      "url": "https://github.com/kubevirt",
+      "match": "KubeVirt",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/kubevirt"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/kubevirt"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/kubevirt"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/kubevirt"
+        ]
+      }
+    },
+    {
+      "name": "LabLua",
+      "topic": "lua, luarocks, kernel, lunatik, pallene",
+      "url": "http://www.lua.inf.puc-rio.br/projects.html",
+      "match": "LabLua",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/lablua"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/lablua"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/lablua"
+        ]
+      }
+    },
+    {
+      "name": "Learning Equality",
+      "topic": "python, javascript, django, vue.js",
+      "url": "https://github.com/learningequality/kolibri",
+      "match": "Learning Equality",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/learning-equality"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/learning-equality"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/learning-equality"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/learning-equality"
+        ]
+      }
+    },
+    {
+      "name": "LibreOffice",
+      "topic": "python, java, c++",
+      "url": "https://www.libreoffice.org/about-us/source-code/",
+      "match": "LibreOffice",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/libreoffice"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/libreoffice"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/libreoffice"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/libreoffice"
+        ]
+      }
+    },
+    {
+      "name": "libssh",
+      "topic": "c, git, ci, ssh, sftp",
+      "url": "https://git.libssh.org/projects/libssh.git",
+      "match": "libssh",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/libssh"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/libssh"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/libssh"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/libssh"
+        ]
+      }
+    },
+    {
+      "name": "Liquid Galaxy project",
+      "topic": "linux, android, nodejs, flutter, Google Earth",
+      "url": "https://github.com/LiquidGalaxyLAB/",
+      "match": "Liquid Galaxy project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/liquid-galaxy-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/liquid-galaxy-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/liquid-galaxy-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/liquid-galaxy-project"
+        ]
+      }
+    },
+    {
+      "name": "LLVM Compiler Infrastructure",
+      "topic": "llvm, c++, clang, mlir",
+      "url": "https://github.com/llvm/llvm-project/",
+      "match": "LLVM Compiler Infrastructure",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/llvm-compiler-infrastructure"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/llvm-compiler-infrastructure"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/llvm-compiler-infrastructure"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/llvm-compiler-infrastructure"
+        ]
+      }
+    },
+    {
+      "name": "Machine Learning for Science (ML4SCI)",
+      "topic": "python, machine learning, c++, data analysis, artificial intelligence",
+      "url": "https://github.com/ML4SCI",
+      "match": "Machine Learning for Science (ML4SCI)",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/machine-learning-for-science-ml4sci"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/machine-learning-for-science-ml4sci"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/machine-learning-for-science-ml4sci"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/machine-learning-for-science-ml4sci"
+        ]
+      }
+    },
+    {
+      "name": "MariaDB",
+      "topic": "python, c/c++, perl, databases",
+      "url": "https://github.com/MariaDB/server",
+      "match": "MariaDB",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/mariadb"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/mariadb"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/mariadb"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/mariadb"
+        ]
+      }
+    },
+    {
+      "name": "MDAnalysis",
+      "topic": "python, cython, c/c++",
+      "url": "https://github.com/MDAnalysis/mdanalysis",
+      "match": "MDAnalysis",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/mdanalysis"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/mdanalysis"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/mdanalysis"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/mdanalysis"
+        ]
+      }
+    },
+    {
+      "name": "MetaBrainz Foundation Inc",
+      "topic": "python, machine learning, perl, postgres, spark",
+      "url": "https://github.com/metabrainz",
+      "match": "MetaBrainz Foundation Inc",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/metabrainz-foundation-inc"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/metabrainz-foundation-inc"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/metabrainz-foundation-inc"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/metabrainz-foundation-inc"
+        ]
+      }
+    },
+    {
+      "name": "MIT App Inventor",
+      "topic": "javascript, java, gwt, swift",
+      "url": "https://github.com/mit-cml/appinventor-sources",
+      "match": "MIT App Inventor",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/mit-app-inventor"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/mit-app-inventor"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/mit-app-inventor"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/mit-app-inventor"
+        ]
+      }
+    },
+    {
+      "name": "Mixxx",
+      "topic": "javascript, c++, qt, pytorch, onnx",
+      "url": "https://github.com/mixxxdj/mixxx",
+      "match": "Mixxx",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/mixxx"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/mixxx"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/mixxx"
+        ]
+      }
+    },
+    {
+      "name": "National Resource for Network Biology (NRNB)",
+      "topic": "python, javascript, html, css, LLM",
+      "url": "https://github.com/nrnb",
+      "match": "National Resource for Network Biology (NRNB)",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/national-resource-for-network-biology-nrnb"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/national-resource-for-network-biology-nrnb"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/national-resource-for-network-biology-nrnb"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/national-resource-for-network-biology-nrnb"
+        ]
+      }
+    },
+    {
+      "name": "NumFOCUS",
+      "topic": "python, c++, r, julia",
+      "url": "https://github.com/numfocus/gsoc#organizations-confirmed-under-numfocus-umbrella",
+      "match": "NumFOCUS",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/numfocus"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/numfocus"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/numfocus"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/numfocus"
+        ]
+      }
+    },
+    {
+      "name": "omegaUp",
+      "topic": "python, mysql, php, typescript, vue.js",
+      "url": "https://github.com/omegaup",
+      "match": "omegaUp",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/omegaup"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/omegaup"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/omegaup"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/omegaup"
+        ]
+      }
+    },
+    {
+      "name": "Open HealthCare Network",
+      "topic": "python, django, react, typescript, NextJs",
+      "url": "https://github.com/ohcnetwork/",
+      "match": "Open HealthCare Network",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/open-healthcare-network"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/open-healthcare-network"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/open-healthcare-network"
+        ]
+      }
+    },
+    {
+      "name": "Open Robotics",
+      "topic": "python, ros, gazebo, c++, Bevy",
+      "url": "https://github.com/openrobotics",
+      "match": "Open Robotics",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/open-robotics"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/open-robotics"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/open-robotics"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/open-robotics"
+        ]
+      }
+    },
+    {
+      "name": "Open Science Initiative for Perfusion Imaging",
+      "topic": "python, github",
+      "url": "https://github.com/OSIPI",
+      "match": "Open Science Initiative for Perfusion Imaging",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/open-science-initiative-for-perfusion-imaging"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/open-science-initiative-for-perfusion-imaging"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/open-science-initiative-for-perfusion-imaging"
+        ]
+      }
+    },
+    {
+      "name": "Open Technologies Alliance - GFOSS",
+      "topic": "javascript, c/c++, nodejs, python 3, Machine Learning (ML)",
+      "url": "https://github.com/eellak",
+      "match": "Open Technologies Alliance - GFOSS",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/open-technologies-alliance-gfoss"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/open-technologies-alliance-gfoss"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/open-technologies-alliance-gfoss"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/open-technologies-alliance-gfoss"
+        ]
+      }
+    },
+    {
+      "name": "Open Transit Software Foundation",
+      "topic": "android, java, golang, docker, ios",
+      "url": "https://github.com/onebusaway",
+      "match": "Open Transit Software Foundation",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/open-transit-software-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/open-transit-software-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/open-transit-software-foundation"
+        ]
+      }
+    },
+    {
+      "name": "OpenAstronomy",
+      "topic": "c, python, c++, julia",
+      "url": "http://openastronomy.org/members/",
+      "match": "OpenAstronomy",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/openastronomy"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/openastronomy"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/openastronomy"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/openastronomy"
+        ]
+      }
+    },
+    {
+      "name": "OpenELIS Global",
+      "topic": "postgresql, javascript, java, react, spring",
+      "url": "https://github.com/I-TECH-UW/OpenELIS-Global-2",
+      "match": "OpenELIS Global",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/openelis-global"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/openelis-global"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/openelis-global"
+        ]
+      }
+    },
+    {
+      "name": "OpenMRS",
+      "topic": "mysql, javascript, java, reactjs, fhir",
+      "url": "https://github.com/openmrs",
+      "match": "OpenMRS",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/openmrs"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/openmrs"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/openmrs"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/openmrs"
+        ]
+      }
+    },
+    {
+      "name": "OpenStreetMap",
+      "topic": "python, javascript, c++, docker, glTF",
+      "url": "https://github.com/openstreetmap/",
+      "match": "OpenStreetMap",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/openstreetmap"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/openstreetmap"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/openstreetmap"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/openstreetmap"
+        ]
+      }
+    },
+    {
+      "name": "openSUSE Project",
+      "topic": "python, c/c++, go, ruby, reactjs javascript",
+      "url": "https://github.com/openSUSE",
+      "match": "openSUSE Project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/opensuse-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/opensuse-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/opensuse-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/opensuse-project"
+        ]
+      }
+    },
+    {
+      "name": "OpenVINO Toolkit",
+      "topic": "C++ / Python / ML inference",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "match": "OpenVINO",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/openvino-toolkit"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/openvino-toolkit"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/openvino-toolkit"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/openvino-toolkit"
+        ]
+      }
+    },
+    {
+      "name": "OpenWISP",
+      "topic": "Python / Django / networking",
+      "url": "https://github.com/openwisp/openwisp-controller",
+      "match": "OpenWISP",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/openwisp"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/openwisp"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/openwisp"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/openwisp"
+        ]
+      }
+    },
+    {
+      "name": "Oppia Foundation",
+      "topic": "python, google app engine, angular, typescript, Apache Beam",
+      "url": "https://github.com/oppia/oppia",
+      "match": "Oppia Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/oppia-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/oppia-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/oppia-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/oppia-foundation"
+        ]
+      }
+    },
+    {
+      "name": "OSGeo (Open Source Geospatial Foundation)",
+      "topic": "c, python, javascript, java, c++",
+      "url": "https://github.com/OSGeo",
+      "match": "OSGeo (Open Source Geospatial Foundation)",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/osgeo-open-source-geospatial-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/osgeo-open-source-geospatial-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/osgeo-open-source-geospatial-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/osgeo-open-source-geospatial-foundation"
+        ]
+      }
+    },
+    {
+      "name": "OWASP Foundation",
+      "topic": "python, javascript, java, ZAP, Juice Shop",
+      "url": "https://github.com/owasp",
+      "match": "OWASP Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/owasp-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/owasp-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/owasp-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/owasp-foundation"
+        ]
+      }
+    },
+    {
+      "name": "PEcAn Project",
+      "topic": "r, docker, api, geospatial",
+      "url": "https://github.com/pecanproject/pecan",
+      "match": "PEcAn Project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/pecan-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/pecan-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/pecan-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/pecan-project"
+        ]
+      }
+    },
+    {
+      "name": "PostgreSQL",
+      "topic": "c, python, postgresql, javascript, go",
+      "url": "https://git.postgresql.org/gitweb/?p=postgresql.git;a=summary",
+      "match": "PostgreSQL",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/postgresql"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/postgresql"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/postgresql"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/postgresql"
+        ]
+      }
+    },
+    {
+      "name": "Project Mesa",
+      "topic": "Python / simulation",
+      "url": "https://github.com/mesa/mesa",
+      "match": "Mesa",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/project-mesa"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/project-mesa"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/project-mesa"
+        ]
+      }
+    },
+    {
+      "name": "Python Software Foundation",
+      "topic": "python, javascript",
+      "url": "https://python-gsoc.org/ideas.html",
+      "match": "Python Software Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/python-software-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/python-software-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/python-software-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/python-software-foundation"
+        ]
+      }
+    },
+    {
+      "name": "QC-Devs",
+      "topic": "python, github, c++, julia, jupyter",
+      "url": "https://github.com/theochem",
+      "match": "QC-Devs",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/qc-devs"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/qc-devs"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/qc-devs"
+        ]
+      }
+    },
+    {
+      "name": "R project for statistical computing",
+      "topic": "c, javascript, c++, r-project, fortran",
+      "url": "https://cran.r-project.org/",
+      "match": "R project for statistical computing",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/r-project-for-statistical-computing"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/r-project-for-statistical-computing"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/r-project-for-statistical-computing"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/r-project-for-statistical-computing"
+        ]
+      }
+    },
+    {
+      "name": "Rizin",
+      "topic": "c, python, go, c++, qt",
+      "url": "https://github.com/rizinorg",
+      "match": "Rizin",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/rizin"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/rizin"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/rizin"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/rizin"
+        ]
+      }
+    },
+    {
+      "name": "rocket.chat",
+      "topic": "javascript, typescript, node, LLM, generative ai",
+      "url": "https://github.com/RocketChat/Rocket.Chat",
+      "match": "rocket.chat",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/rocketchat"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/rocketchat"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/rocketchat"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/rocketchat"
+        ]
+      }
+    },
+    {
+      "name": "RTEMS Project",
+      "topic": "python, c/c++, assembly, posix",
+      "url": "https://gitlab.rtems.org/rtems/",
+      "match": "RTEMS Project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/rtems-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/rtems-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/rtems-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/rtems-project"
+        ]
+      }
+    },
+    {
+      "name": "SageMath",
+      "topic": "python, cython",
+      "url": "https://git.sagemath.org/sage.git/",
+      "match": "SageMath",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/sagemath"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/sagemath"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/sagemath"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/sagemath"
+        ]
+      }
+    },
+    {
+      "name": "ScummVM",
+      "topic": "python, opengl, c++, assembly, sdl",
+      "url": "https://github.com/scummvm/",
+      "match": "ScummVM",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/scummvm"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/scummvm"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/scummvm"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/scummvm"
+        ]
+      }
+    },
+    {
+      "name": "stdlib",
+      "topic": "JavaScript / numerical computing",
+      "url": "https://github.com/stdlib-js/stdlib",
+      "match": "stdlib",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/stdlib"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/stdlib"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/stdlib"
+        ]
+      }
+    },
+    {
+      "name": "Ste||ar group",
+      "topic": "c++, hpc",
+      "url": "https://github.com/STEllAR-GROUP/hpx",
+      "match": "Ste||ar group",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/stear-group"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/stear-group"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/stear-group"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/stear-group"
+        ]
+      }
+    },
+    {
+      "name": "Stichting SU2",
+      "topic": "python, c++",
+      "url": "https://github.com/su2code/SU2",
+      "match": "Stichting SU2",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/stichting-su2"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/stichting-su2"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/stichting-su2"
+        ]
+      }
+    },
+    {
+      "name": "Sugar Labs",
+      "topic": "python, gtk, typescript, javascipt, LLM",
+      "url": "https://github.com/sugarlabs",
+      "match": "Sugar Labs",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/sugar-labs"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/sugar-labs"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/sugar-labs"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/sugar-labs"
+        ]
+      }
+    },
+    {
+      "name": "Swift",
+      "topic": "c++, cmake, swift",
+      "url": "https://github.com/swiftlang/swift",
+      "match": "Swift",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/swift"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/swift"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/swift"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/swift"
+        ]
+      }
+    },
+    {
+      "name": "SymPy",
+      "topic": "python, numpy, jupyter",
+      "url": "https://github.com/sympy/sympy",
+      "match": "SymPy",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/sympy"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/sympy"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/sympy"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/sympy"
+        ]
+      }
+    },
+    {
+      "name": "Synfig",
+      "topic": "python, c++, gtk, gtkmm",
+      "url": "https://github.com/synfig/synfig",
+      "match": "Synfig",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/synfig"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/synfig"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/synfig"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/synfig"
+        ]
+      }
+    },
+    {
+      "name": "TARDIS RT Collaboration",
+      "topic": "python, numba, numpy, jupyter, pandas",
+      "url": "https://github.com/tardis-sn",
+      "match": "TARDIS RT Collaboration",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/tardis-rt-collaboration"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/tardis-rt-collaboration"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/tardis-rt-collaboration"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/tardis-rt-collaboration"
+        ]
+      }
+    },
+    {
+      "name": "The FreeBSD Project",
+      "topic": "c, llvm, assembly, make, POSIX shell",
+      "url": "https://cgit.freebsd.org/",
+      "match": "The FreeBSD Project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-freebsd-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-freebsd-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-freebsd-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-freebsd-project"
+        ]
+      }
+    },
+    {
+      "name": "The Honeynet Project",
+      "topic": "python, javascript, django, go, docker",
+      "url": "https://github.com/honeynet",
+      "match": "The Honeynet Project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-honeynet-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-honeynet-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-honeynet-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-honeynet-project"
+        ]
+      }
+    },
+    {
+      "name": "The JPF team",
+      "topic": "android, java, distributed systems, jvm",
+      "url": "https://github.com/javapathfinder/jpf-core",
+      "match": "The JPF team",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-jpf-team"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-jpf-team-hg"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-jpf-team-hg"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-jpf-team-hg"
+        ]
+      }
+    },
+    {
+      "name": "The Julia Language",
+      "topic": "machine learning, julia, data science, compilers, garbage-collection",
+      "url": "https://github.com/JuliaLang/julia",
+      "match": "The Julia Language",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-julia-language"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-julia-language"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-julia-language"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-julia-language"
+        ]
+      }
+    },
+    {
+      "name": "The Linux Foundation",
+      "topic": "c, linux, cups, ai, fuzz-testing",
+      "url": "https://github.com/LinuxFoundationGSoC/ProjectIdeas/wiki/Google-Summer-of-Code-2026#our-source-code-repositories",
+      "match": "The Linux Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-linux-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-linux-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-linux-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-linux-foundation"
+        ]
+      }
+    },
+    {
+      "name": "The Mifos Initiative",
+      "topic": "android, java, kotlin, spring, angular",
+      "url": "https://github.com/openmf",
+      "match": "The Mifos Initiative",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-mifos-initiative"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-mifos-initiative"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-mifos-initiative"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-mifos-initiative"
+        ]
+      }
+    },
+    {
+      "name": "The NetBSD Foundation",
+      "topic": "c, shell script, make, unix, bsd",
+      "url": "https://github.com/NetBSD",
+      "match": "The NetBSD Foundation",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-netbsd-foundation"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-netbsd-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-netbsd-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-netbsd-foundation"
+        ]
+      }
+    },
+    {
+      "name": "The ns-3 Network Simulator Project",
+      "topic": "python, django, c++",
+      "url": "https://gitlab.com/nsnam/ns-3-dev",
+      "match": "The ns-3 Network Simulator Project",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/the-ns-3-network-simulator-project"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-ns-3-network-simulator-project"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-ns-3-network-simulator-project"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-ns-3-network-simulator-project"
+        ]
+      }
+    },
+    {
+      "name": "The P4 Language Consortium",
+      "topic": "llvm, c++, linux kernel, mlir, ebpf",
+      "url": "https://github.com/p4lang",
+      "match": "The P4 Language Consortium",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-p4-language-consortium"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-p4-language-consortium"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-p4-language-consortium"
+        ]
+      }
+    },
+    {
+      "name": "The Rust Foundation",
+      "topic": "python, rust",
+      "url": "https://github.com/rust-lang/rust",
+      "match": "The Rust Foundation",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/the-rust-foundation"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/the-rust-foundation"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/the-rust-foundation"
+        ]
+      }
+    },
+    {
+      "name": "UC OSPO",
+      "topic": "python, javascript, c/c++, machine learning, pytorch",
+      "url": "https://github.com/uccross",
+      "match": "UC OSPO",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/uc-ospo"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/uc-ospo"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/uc-ospo"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/uc-ospo"
+        ]
+      }
+    },
+    {
+      "name": "Unikraft",
+      "topic": "c, xen, golang, kvm, assembly language",
+      "url": "https://github.com/unikraft/",
+      "match": "Unikraft",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/unikraft"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/unikraft"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/unikraft"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/unikraft"
+        ]
+      }
+    },
+    {
+      "name": "Uramaki LAB",
+      "topic": "python, javascript, html, css, Firebase",
+      "url": "https://github.com/ruxailab",
+      "match": "Uramaki LAB",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/uramaki-lab"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/uramaki-lab"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/uramaki-lab"
+        ]
+      }
+    },
+    {
+      "name": "VideoLAN",
+      "topic": "c, c++, qt, assembly, video",
+      "url": "https://code.videolan.org/videolan/",
+      "match": "VideoLAN",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/videolan"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/videolan"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/videolan"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/videolan"
+        ]
+      }
+    },
+    {
+      "name": "Wagtail",
+      "topic": "python, javascript, django",
+      "url": "https://github.com/wagtail/wagtail",
+      "match": "Wagtail",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/wagtail"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/wagtail"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/wagtail"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/wagtail"
+        ]
+      }
+    },
+    {
+      "name": "webpack",
+      "topic": "javascript, typescript, node",
+      "url": "https://github.com/webpack",
+      "match": "webpack",
+      "refs": {
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/webpack"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/webpack"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/webpack"
+        ]
+      }
+    },
+    {
+      "name": "Zulip",
+      "topic": "python, django, flutter, css, typescript",
+      "url": "https://github.com/zulip/zulip",
+      "match": "Zulip",
+      "refs": {
+        "2023": [
+          "https://summerofcode.withgoogle.com/programs/2023/organizations/zulip"
+        ],
+        "2024": [
+          "https://summerofcode.withgoogle.com/programs/2024/organizations/zulip"
+        ],
+        "2025": [
+          "https://summerofcode.withgoogle.com/programs/2025/organizations/zulip"
+        ],
+        "2026": [
+          "https://summerofcode.withgoogle.com/programs/2026/organizations/zulip"
+        ]
+      }
+    }
+  ],
+  "out": [
+    {
+      "name": "Bioconductor",
+      "topic": "R and scientific software",
+      "url": "https://bioconductor.org/",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/",
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/",
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/",
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-may-2026-internship-cohort/",
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "Debian",
+      "topic": "Linux distribution",
+      "url": "https://www.debian.org/devel/",
+      "match": "Debian",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/",
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "Fedora",
+      "topic": "Linux distribution",
+      "url": "https://fedoraproject.org/",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-may-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "Firefox",
+      "topic": "Browser development",
+      "url": "https://firefox-source-docs.mozilla.org/",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/",
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/",
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-may-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "Git",
+      "topic": "Version control",
+      "url": "https://git-scm.com/community",
+      "match": "Git",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "GNOME",
+      "topic": "Linux desktop",
+      "url": "https://welcome.gnome.org/",
+      "match": "GNOME Foundation",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/",
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/",
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/",
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "Linux Kernel",
+      "topic": "Systems programming",
+      "url": "https://kernelnewbies.org/",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/",
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "OCaml",
+      "topic": "Programming languages",
+      "url": "https://ocaml.org/",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/",
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/",
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/",
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "OpenStack",
+      "topic": "Cloud infrastructure",
+      "url": "https://www.openstack.org/",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/",
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/",
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-may-2026-internship-cohort/",
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "Servo",
+      "topic": "Browser engine and Rust",
+      "url": "https://servo.org/",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/",
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-may-2026-internship-cohort/",
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    },
+    {
+      "name": "Wikimedia Foundation",
+      "topic": "Knowledge platforms",
+      "url": "https://developer.wikimedia.org/",
+      "match": "Wikimedia Foundation",
+      "refs": {
+        "2023": [
+          "https://www.outreachy.org/outreachy-december-2023-internship-round/",
+          "https://www.outreachy.org/outreachy-may-2023-internship-cohort/"
+        ],
+        "2024": [
+          "https://www.outreachy.org/outreachy-june-2024-internship-round/",
+          "https://www.outreachy.org/outreachy-dec-2024-internship-cohort/"
+        ],
+        "2025": [
+          "https://www.outreachy.org/outreachy-december-2025-internship-cohort/",
+          "https://www.outreachy.org/outreachy-june-2025-internship-cohort/"
+        ],
+        "2026": [
+          "https://www.outreachy.org/outreachy-may-2026-internship-cohort/",
+          "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/"
+        ]
+      }
+    }
+  ],
+  "cncf": [
+    {
+      "name": "Antrea",
+      "topic": "Kubernetes networking",
+      "url": "https://github.com/antrea-io/antrea",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#antrea",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#antrea"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#antrea",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#antrea"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#antrea"
+        ]
+      }
+    },
+    {
+      "name": "Cilium",
+      "topic": "eBPF networking",
+      "url": "https://github.com/cilium/cilium",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#cilium"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#cilium",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#cilium"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#cilium",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#cilium"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#cilium"
+        ]
+      }
+    },
+    {
+      "name": "Harbor",
+      "topic": "Container registries",
+      "url": "https://github.com/goharbor/harbor",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#harbor"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#harbor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#harbor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#harbor"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#harbor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#harbor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#harbor"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#harbor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#harbor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#harbor"
+        ]
+      }
+    },
+    {
+      "name": "Jaeger",
+      "topic": "Distributed tracing",
+      "url": "https://github.com/jaegertracing/jaeger",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/02-Jun-Aug/README.md#jaeger",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#jaeger"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#jaeger",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#jaeger",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#jaeger"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#jaeger",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#jaeger",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#jaeger"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#jaeger",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#jaeger",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#jaeger"
+        ]
+      }
+    },
+    {
+      "name": "Karmada",
+      "topic": "Multi-cluster orchestration",
+      "url": "https://github.com/karmada-io/karmada",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#karmada",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#karmada"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#karmada",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#karmada"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#karmada",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#karmada"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#karmada",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#karmada"
+        ]
+      }
+    },
+    {
+      "name": "Knative",
+      "topic": "Serverless applications",
+      "url": "https://github.com/knative",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/02-Jun-Aug/README.md#knative"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#knative",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#knative"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#knative",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#knative"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#knative"
+        ]
+      }
+    },
+    {
+      "name": "KubeArmor",
+      "topic": "Runtime policy",
+      "url": "https://github.com/kubearmor/KubeArmor",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#kubearmor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/02-Jun-Aug/README.md#kubearmor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#kubearmor"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#kubearmor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#kubearmor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#kubearmor"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#kubearmor",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#kubearmor"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#kubearmor"
+        ]
+      }
+    },
+    {
+      "name": "KubeEdge",
+      "topic": "Edge computing",
+      "url": "https://github.com/kubeedge/kubeedge",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#kubeedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#kubeedge"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#kubeedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#kubeedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#kubeedge"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#kubeedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#kubeedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#kubeedge"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#kubeedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#kubeedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#kubeedge"
+        ]
+      }
+    },
+    {
+      "name": "Kubernetes",
+      "topic": "Container orchestration",
+      "url": "https://github.com/kubernetes/kubernetes",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#kubernetes",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#kubernetes"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#kubernetes",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#kubernetes"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#kubernetes",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#kubernetes"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#kubernetes",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#kubernetes",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#kubernetes"
+        ]
+      }
+    },
+    {
+      "name": "Kyverno",
+      "topic": "Policy automation",
+      "url": "https://github.com/kyverno/kyverno",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#kyverno",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/02-Jun-Aug/README.md#kyverno",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#kyverno"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#kyverno",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#kyverno"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#kyverno",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#kyverno",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#kyverno"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#kyverno",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#kyverno",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#kyverno"
+        ]
+      }
+    },
+    {
+      "name": "LitmusChaos",
+      "topic": "Reliability testing",
+      "url": "https://github.com/litmuschaos/litmus",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#litmuschaos",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/02-Jun-Aug/README.md#litmuschaos",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#litmuschaos"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#litmuschaos",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#litmuschaos"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#litmuschaos"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#litmuschaos"
+        ]
+      }
+    },
+    {
+      "name": "Meshery",
+      "topic": "Cloud infrastructure",
+      "url": "https://github.com/meshery/meshery",
+      "match": "Meshery",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/02-Jun-Aug/README.md#meshery",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#meshery"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#meshery",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#meshery",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#meshery"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#meshery",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#meshery",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#meshery"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#meshery",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#meshery",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#meshery"
+        ]
+      }
+    },
+    {
+      "name": "OpenKruise",
+      "topic": "Workload management",
+      "url": "https://github.com/openkruise/kruise",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#openkruise",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#openkruise"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#openkruise",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#openkruise",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#openkruise"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#openkruise",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#openkruise",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#openkruise"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#openkruise",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#openkruise",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#openkruise"
+        ]
+      }
+    },
+    {
+      "name": "OpenTelemetry",
+      "topic": "Observability",
+      "url": "https://github.com/open-telemetry",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#opentelemetry"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#opentelemetry"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#opentelemetry",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#opentelemetry",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#opentelemetry"
+        ]
+      }
+    },
+    {
+      "name": "Prometheus",
+      "topic": "Metrics and monitoring",
+      "url": "https://github.com/prometheus/prometheus",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#prometheus",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#prometheus",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#prometheus"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#prometheus",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#prometheus"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#prometheus"
+        ]
+      }
+    },
+    {
+      "name": "TUF",
+      "topic": "Software updates",
+      "url": "https://github.com/theupdateframework",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#tuf"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#tuf"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#the-update-framework-tuf"
+        ]
+      }
+    },
+    {
+      "name": "Volcano",
+      "topic": "Batch scheduling",
+      "url": "https://github.com/volcano-sh/volcano",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#volcano"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#volcano"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#volcano",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#volcano"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#volcano",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#volcano",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#volcano"
+        ]
+      }
+    },
+    {
+      "name": "WasmEdge",
+      "topic": "WebAssembly runtime",
+      "url": "https://github.com/WasmEdge/WasmEdge",
+      "match": "",
+      "refs": {
+        "2023": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/01-Mar-May/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/02-Jun-Aug/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2023/03-Sep-Nov/README.md#wasmedge"
+        ],
+        "2024": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/01-Mar-May/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/02-Jun-Aug/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2024/03-Sep-Nov/README.md#wasmedge"
+        ],
+        "2025": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/01-Mar-May/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/02-Jun-Aug/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2025/03-Sep-Nov/README.md#wasmedge"
+        ],
+        "2026": [
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/01-Mar-May/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/02-Jun-Aug/README.md#wasmedge",
+          "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2026/03-Sep-Nov/README.md#wasmedge-runtime"
+        ]
+      }
+    }
+  ],
+  "lfdt": [
+    {
+      "name": "Hyperledger Cacti",
+      "topic": "Interoperability",
+      "url": "https://github.com/hyperledger-cacti/cacti",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://lf-hyperledger.atlassian.net/wiki/spaces/INTERN/pages/21954934/2024%2BProjects"
+        ],
+        "2025": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2025/"
+        ],
+        "2026": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2026/"
+        ]
+      }
+    },
+    {
+      "name": "Hyperledger Fabric",
+      "topic": "Distributed systems",
+      "url": "https://github.com/hyperledger/fabric",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://lf-hyperledger.atlassian.net/wiki/spaces/INTERN/pages/21954934/2024%2BProjects"
+        ],
+        "2025": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2025/"
+        ],
+        "2026": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2026/"
+        ]
+      }
+    },
+    {
+      "name": "Solang",
+      "topic": "Compilers and Rust",
+      "url": "https://github.com/hyperledger-solang/solang",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://lf-hyperledger.atlassian.net/wiki/spaces/INTERN/pages/21954934/2024%2BProjects"
+        ],
+        "2025": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2025/"
+        ],
+        "2026": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2026/"
+        ]
+      }
+    },
+    {
+      "name": "Web3j",
+      "topic": "Java and Android SDKs",
+      "url": "https://github.com/LFDT-web3j/web3j",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://lf-hyperledger.atlassian.net/wiki/spaces/INTERN/pages/21954934/2024%2BProjects"
+        ],
+        "2025": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2025/"
+        ],
+        "2026": [
+          "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/projects/2026/"
+        ]
+      }
+    }
+  ],
+  "kde": [
+    {
+      "name": "KEcoLab",
+      "topic": "Energy efficiency and test automation",
+      "url": "https://invent.kde.org/teams/eco/remote-eco-lab",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://mentorship.kde.org/blog/2024-01-15-sok-24-welcome/"
+        ],
+        "2025": [
+          "https://mentorship.kde.org/blog/2025-01-19-sok-25-welcome/"
+        ],
+        "2026": [
+          "https://mentorship.kde.org/blog/2026-01-21-sok-26-welcome/"
+        ]
+      }
+    }
+  ],
+  "django": [
+    {
+      "name": "Django core",
+      "topic": "Python web framework",
+      "url": "https://github.com/django/django",
+      "match": "Django Software Foundation",
+      "refs": {
+        "2024": [
+          "https://djangonaut.space/comms/2024/06/20/2024-session-2-team-introductions/"
+        ],
+        "2025": [
+          "https://djangonaut.space/comms/2025/03/03/session-4-team-intros/"
+        ],
+        "2026": [
+          "https://djangonaut.space/comms/2026/02/19/session-6-team-introductions/"
+        ]
+      }
+    }
+  ],
+  "mainframe": [
+    {
+      "name": "Zowe",
+      "topic": "Mainframe developer tools",
+      "url": "https://github.com/zowe",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://openmainframeproject.org/blog/omp-mentorship-summer-2024/"
+        ],
+        "2025": [
+          "https://openmainframeproject.org/blog/omp-summer-2025-mentorship/"
+        ],
+        "2026": [
+          "https://openmainframeproject.org/blog/open-mainframe-projects-summer-2026-mentorship-program/"
+        ]
+      }
+    }
+  ],
+  "bitcoin": [
+    {
+      "name": "Bitcoin Design",
+      "topic": "UX research and design",
+      "url": "https://bitcoin.design/",
+      "match": "",
+      "refs": {
+        "2024": [
+          "https://github.com/BitcoinDesign/Meta/issues/654"
+        ],
+        "2025": [
+          "https://github.com/BitcoinDesign/Meta/issues/754"
+        ],
+        "2026": [
+          "https://www.summerofbitcoin.org/organizations"
+        ]
+      }
+    }
+  ]
+}

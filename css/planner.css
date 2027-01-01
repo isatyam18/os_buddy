@@ -1,0 +1,112 @@
+/* Planner v5: task controls, accessible states and narrow screens */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#results button{display:block;text-align:left;line-height:1.55}
+#results mark{background:#ffe4a5;color:#35230a;border-radius:3px}
+#nav button[data-limited]:after{content:attr(data-limited);margin-left:auto;font-size:10px;color:#bce9df;border:1px solid #4f747a;border-radius:6px;padding:1px 4px}
+#sidebar .rail-bottom{padding-top:8px}
+#sidebar .rail-bottom button{min-height:34px}
+#sidebar .brand .icon{width:26px;height:26px}
+.home-tools{margin:-6px 0 18px}
+.home-tools button{background:transparent;border:none;font-size:14px;padding:5px 7px}
+.home-tools button:first-child{padding-left:0}
+.home-tools button:hover{text-decoration:underline}
+#results button[aria-selected=true]{box-shadow:inset 4px 0 var(--green)}
+.inbox,.feature,.work-filters,.insights{margin:14px 0}
+.inbox{padding:12px 16px}
+.inbox button{color:var(--green);background:transparent;border:none}
+.inbox button:hover{background:var(--tint)}
+.inbox details button{display:block;text-align:left}
+.highlights.single{grid-template-columns:1fr}
+#setupForm,#batch{display:grid;gap:16px}
+#setupForm fieldset{border:1px solid var(--rule);border-radius:12px}
+#setupForm fieldset label,#batch label{display:block;padding:5px}
+#editActions,#sheet>.row:first-child,#setupForm>.links{position:sticky;background:var(--paper);z-index:3;padding:10px 0}
+#editActions,#setupForm>.links{bottom:0;border-top:1px solid var(--rule);grid-column:1/-1}
+#sheet>.row:first-child{top:0}
+#toTop{position:fixed;right:12px;bottom:calc(12px + var(--bottom));background:var(--paper);color:var(--green);z-index:9;border-radius:50%;width:44px;height:44px;box-shadow:var(--lift);font-size:20px}
+body:has(.compare-bar) #toTop{bottom:calc(90px + var(--bottom))}
+#draftPrompt{max-width:min(460px,94vw);background:var(--paper);color:var(--ink)}
+#sheetBody section{border-top:1px solid var(--rule);padding-top:16px}
+#sheetBody .links button,#sheetBody button{overflow-wrap:anywhere;white-space:normal}
+#comparison .compare-scroll th{background:var(--paper);color:var(--ink);position:sticky;top:0;z-index:2}
+#comparison .compare-scroll th:first-child{left:0;z-index:1}
+#comparison .compare-scroll thead th:first-child{z-index:3}
+#comparison .compare-scroll tbody th{top:auto}
+#comparison .compare-scroll td{vertical-align:top}
+#comparison .compare-scroll{margin:14px 0;border-radius:12px}
+.check{margin:8px 0}
+.check label{display:block;margin:8px 0}
+#range{width:auto}
+.expand-card{display:none}
+#view a,#view summary{line-height:1.65}
+#view :is(button,.btn):focus-visible,#dock button:focus-visible{outline:3px solid #2278d8;outline-offset:2px}
+.dark #view :is(button,.btn):focus-visible,.dark #dock button:focus-visible{outline-color:#8cd9ff}
+@media(min-width:961px){.collapsed #nav button[data-limited]:after{display:none}}
+@media(max-width:650px){
+ .home-tools{gap:4px;margin:0 0 12px}
+ .home-tools button{font-size:12px;min-height:38px;padding-inline:3px}
+ .expand-card{display:inline-flex;align-self:start;justify-self:start}
+ .foldable:not(.expanded)>.expand-card~*{display:none}
+ .foldable:not(.expanded){padding:14px}
+ .foldable:not(.expanded) h3{margin:7px 0}
+ #view .grid{gap:10px}
+ #view .compact article{padding:14px}
+ #view .links{row-gap:7px}
+ #view .links a,#view .proof a{display:inline-flex;align-items:center;min-height:36px}
+ #view summary,.check summary{min-height:34px}
+ #view button:not(#heat button){min-height:38px}
+ #comparison .compare-scroll table{width:100%;table-layout:fixed;min-width:0}
+ #comparison .compare-scroll :is(th,td){font-size:13px;white-space:normal;overflow-wrap:anywhere;padding:7px 4px;min-width:0;width:33%}
+ #comparison .compare-scroll th button{padding:4px 10px}
+ #comparison .compare-scroll{max-height:45dvh}
+ #comparison .links{gap:4px}
+ #comparison .links button{padding:7px}
+ #comparison .sub{font-size:13px}
+ #editActions{gap:5px}
+ #editActions button{padding-inline:8px}
+ .discovery{position:sticky;top:0;background:var(--canvas);padding-block:6px;z-index:3}
+ .discovery label:first-child{display:flex;align-items:center;gap:8px;font-size:13px}
+ .discovery #topicPick{min-width:0;width:100%}
+ .discovery label{font-size:12px}
+ #view .compact .links{margin-top:4px}
+ #sidebar .brand{min-height:58px}
+ #toTop{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) :is(.kanban article,.foldable.expanded,.match button[aria-pressed=true],button[data-choice][aria-pressed=true]){animation:lift .18s ease-out}
+ body:not(.still) #suggestions .grid{animation:lift .15s ease-out}
+}
+@media(forced-colors:active){
+ [aria-pressed=true],[aria-current=page],[aria-selected=true]{outline:2px solid Highlight}
+}
+
+.route-details{display:grid;gap:6px}
+.route-details>small{display:block;margin-block:6px}
+.route-details>summary{font-size:13px;color:var(--green)}
+#view .route-details summary{cursor:pointer}
+@media(min-width:651px){.route-details[open]>summary{display:none}}
+@media(max-width:650px){
+ header{position:relative}
+ .route{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:14px}
+ .route>.row{grid-column:1/-1}
+ .route>button{grid-column:2;grid-row:2/4;max-width:132px}
+ .route-details{grid-column:1/-1}
+ .route>h3{grid-column:1}
+ .route-details[open]{grid-row:4}
+ .route-details:not([open]){grid-column:1}
+ #view .welcome{margin-bottom:4px}
+ #view .discovery{border-bottom:1px solid var(--rule)}
+ .inbox .row{gap:0}
+ .inbox{padding:5px 10px}
+}
+
+#setupForm label{margin-block:0}
+#setupForm>.links{bottom:-24px;margin-bottom:-24px;padding:12px 0 max(20px,env(safe-area-inset-bottom))}
+#setupForm .links label{min-height:34px;display:inline-flex;align-items:center}
+#sheet:has(#setupForm){scroll-padding-bottom:100px}
+#sheet>.row:first-child{top:-24px}
+#sheet.preview>.row:first-child{top:-16px}
+@media(max-width:650px){
+ .route-details summary{margin-top:4px}
+ #sheet.filters-sheet>.row:first-child{top:-16px}
+}

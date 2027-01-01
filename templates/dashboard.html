@@ -1,0 +1,106 @@
+<template id="home-layout">
+  <div class="row welcome"><h1>Dashboard</h1>
+    <button class="primary" onclick="go('Contributions',-1)">＋ Log contribution</button>
+  </div>
+  <div class="links home-tools"><button onclick="browsePrograms()">Browse programs ↓</button><button onclick="personalize()" id="personalize">Personalize</button><button onclick="transparency()">Data &amp; methodology</button></div>
+  <div id="journey"></div>
+  <section id="introGuide">
+    {% include "landscape.html" %}
+    <div class="hero-copy">
+      <small>{{ cycle.current }} CONTRIBUTOR GUIDE</small>
+      <h2>Find your next project</h2>
+      <p>Match your skills to open source communities and compare mentorship programs.</p>
+      <button class="primary" onclick="go('Explore')">Explore projects {{ icon('arrow') }}</button>
+      <button class="text-action" onclick="issueSearch('')">Find first issues</button>
+    </div>
+    <button class="dismiss" aria-label="Dismiss guide" title="Dismiss guide" onclick="data.guided=false;save()">{{ icon('close') }}</button>
+  </section>
+  <section class="stats overview" aria-label="Your overview">
+    {% for symbol,label,value,stat,action in [
+      ('layers','Programs',routes|length,'','browsePrograms()'),
+      ('Organizations','Program entries',browser.choices|length,'',"go('Explore')"),
+      ('pin','Shortlisted','','pins',"$('saved').scrollIntoView()"),
+      ('Contributions','Active PRs','','prs',"go('Contributions')"),
+      ('Applications','Applications','','applications',"go('Applications')")] %}
+      <button onclick="{{ action }}"><span>{{ icon(symbol) }}</span><b {% if stat %}data-stat="{{ stat }}"{% endif %}>{{ value }}</b><small>{{ label }}</small></button>
+    {% endfor %}
+  </section>
+  <div id="pulse"></div>
+  <div id="continue"></div>
+  <div class="highlights">
+    <section aria-labelledby="common-title" class="shared panel">
+      <h2 id="common-title">Shared paid opportunities</h2>
+      <p>Communities in multiple stipend programs, {{ cycle.years[1] }}–{{ cycle.end }}.</p>
+      <div class="shared-list">
+        {% for name, entries in shared %}
+        <article>
+          <span class="monogram" aria-hidden="true">{{ name[0] }}</span>
+          <h3>{{ name }}</h3>
+          <div class="links">
+            {% for program, index in entries.items() %}
+            {% set rank = rankings[program][index].rank %}
+            <button aria-label="Open {{ name }} in {{ routes[program][0] }}" onclick="openMatch('{{ program }}',{{ index }})">
+              {{ routes[program][0] }} {{ '#' ~ rank if rank else '↗' }}
+            </button>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <small>Ranks apply within each program. Check eligibility for {{ cycle.current }}.</small>
+    </section>
+    <section class="panel dates">
+      <div class="row"><h2>Upcoming deadlines</h2><button class="text-action" onclick="go('Calendar')">Calendar {{ icon('arrow') }}</button></div>
+      <div data-next></div>
+    </section>
+  </div>
+  <section id="saved" class="panel" tabindex="-1"><div class="row"><h2>My shortlist</h2>
+    <button class="text-action" onclick="compareSaved()">Compare projects {{ icon('arrow') }}</button></div>
+    <div class="links" data-shortlist><small>Save a project in Explore or a program tab to see it here.</small></div>
+  </section>
+  <div class="row" id="programList" tabindex="-1">
+    <h2>Browse programs</h2>
+    <div class="links"><button onclick="go('Programs')">Funding &amp; deadlines</button>
+    <button onclick="exportHistory()">{{ icon('download') }} Export all matches</button></div>
+  </div>
+  <div class="links" id="programFilters" aria-label="Program filters" role="group">
+    <button data-filter="all" aria-pressed="true">All programs</button>
+    <button data-filter="stipend" aria-pressed="false">Stipends</button>
+    <button data-filter="mixed" aria-pressed="false">Mixed funding</button>
+    <button data-filter="repeat" aria-pressed="false">3+ years</button>
+    <small role="status" id="programCount"></small>
+  </div>
+  <p class="sub">{{ browser.coverage }} ranked · {{ browser.choices | length - browser.coverage }} research only. Activity from January–March 2026, followed through April. Ranks do not predict selection.</p>
+  <h3>Recurring hosts and projects</h3>
+  <p class="sub">Listed every year from {{ cycle.years[1] }} through {{ cycle.end }} in the same program. Past listings do not confirm future openings.</p>
+  {% for recurring in [true, false] %}
+  {% if not recurring %}<h3>Other programs and directories</h3>{% endif %}
+  <div class="grid">
+    {% for program, route in routes.items() if (program in history) == recurring %}
+    {% set label, title, kind, note = route %}
+    <article class="route" data-repeat="{{ 'yes' if recurring else 'no' }}" data-pay="{{ browser.funding[title][0] }}">
+      <div class="row">
+        <span class="pill">{{ browser.funding[title][0] }}</span>
+        <small data-program="{{ program }}"></small>
+      </div>
+      <h3>{{ label }}</h3>
+      {% set proof = browser.fundingEvidence[program] %}
+      {% if proof.review is defined %}
+      <small><a href="{{ proof.source }}" target="_blank" rel="noopener noreferrer">{{ proof.review }} · {{ proof.year }}</a> · reviewed {{ proof.checked }}</small>
+      {% endif %}
+      {% if proof.verification == "Manual check only" %}
+      <small class="pill warn">Automatic source check unavailable</small>
+      {% endif %}
+      {% if recurring %}
+      {% set rows = history[program] %}
+      <div class="total">{{ rows | length }}<small>{{ 'verified match' if rows | length == 1 else kind | lower }} · {{ cycle.years[1] }}–{{ cycle.end }}</small></div>
+      <small>{{ rows[:3] | map(attribute='name') | join(' / ') }}</small>
+      {% else %}
+      <small>{{ note }}</small>
+      {% endif %}
+      <button class="{{ 'primary' if recurring else '' }}" onclick="go('{{ program }}')">Open {{ label }} →</button>
+    </article>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</template>

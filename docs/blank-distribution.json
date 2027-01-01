@@ -1,0 +1,30 @@
+{
+  "edition": "blank",
+  "digest": "058d5419c51f42b08ad02559d50f29798b3464907b20fe4b46c8d44cfe74a30e",
+  "decisions": {
+    "directory": {
+      "decision": "removed",
+      "evidence": "Excluded catalog, organization histories, identities, legacy mappings and listings. Only original planner fields are retained. See docs/sources.md and osbuddy/edition.py.",
+      "reviewer": "Codex (local package inspection)",
+      "date": "2026-12-28"
+    },
+    "events": {
+      "decision": "removed",
+      "evidence": "Excluded all project samples, GitHub event records and aggregate snapshots. See docs/sources.md and osbuddy/edition.py.",
+      "reviewer": "Codex (local package inspection)",
+      "date": "2026-12-28"
+    },
+    "programs": {
+      "decision": "removed",
+      "evidence": "Excluded rosters, program routes, awards, calendars, funding checks and reviewed data. Resource hyperlinks only. See docs/sources.md and osbuddy/edition.py.",
+      "reviewer": "Codex (local package inspection)",
+      "date": "2026-12-28"
+    },
+    "credits": {
+      "decision": "removed",
+      "evidence": "Excluded the research plan, images and dataset documentation. The ZIP retains the OS Buddy MIT copyright and permission notice in LICENSE. See docs/sources.md and osbuddy/edition.py.",
+      "reviewer": "Codex (local package inspection)",
+      "date": "2026-12-28"
+    }
+  }
+}

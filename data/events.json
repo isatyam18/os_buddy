@@ -1,0 +1,110 @@
+[
+  {
+    "program": "kde",
+    "title": "Applications close",
+    "when": "2027-01-14",
+    "source": "https://mentorship.kde.org/sok/",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "Date only"
+  },
+  {
+    "program": "kde",
+    "title": "Projects announced",
+    "when": "2027-01-21",
+    "source": "https://mentorship.kde.org/sok/",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "Date only"
+  },
+  {
+    "program": "kde",
+    "title": "Work starts",
+    "when": "2027-01-23",
+    "source": "https://mentorship.kde.org/sok/",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "Date only"
+  },
+  {
+    "program": "django",
+    "title": "Applications open",
+    "when": "2027-02-01",
+    "source": "https://djangonaut.space/sessions/",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "Anywhere on Earth (UTC−12)"
+  },
+  {
+    "program": "cncf",
+    "title": "Applications open",
+    "when": "2027-02-03T00:00:00Z",
+    "source": "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2027/01-Mar-May/README.md",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "UTC"
+  },
+  {
+    "program": "cncf",
+    "title": "Applications close",
+    "when": "2027-02-16T23:59:00Z",
+    "source": "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2027/01-Mar-May/README.md",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "UTC"
+  },
+  {
+    "program": "gs",
+    "title": "Organizations announced",
+    "when": "2027-02-18T18:00:00Z",
+    "source": "https://developers.google.com/open-source/gsoc/timeline",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "UTC"
+  },
+  {
+    "program": "django",
+    "title": "Applications close",
+    "when": "2027-02-23",
+    "source": "https://djangonaut.space/sessions/",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "Anywhere on Earth (UTC−12)"
+  },
+  {
+    "program": "gs",
+    "title": "Applications open",
+    "when": "2027-03-15T18:00:00Z",
+    "source": "https://developers.google.com/open-source/gsoc/timeline",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "UTC"
+  },
+  {
+    "program": "gs",
+    "title": "Applications close",
+    "when": "2027-03-30T18:00:00Z",
+    "source": "https://developers.google.com/open-source/gsoc/timeline",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "UTC"
+  },
+  {
+    "program": "gs",
+    "title": "Projects announced",
+    "when": "2027-04-29T18:00:00Z",
+    "source": "https://developers.google.com/open-source/gsoc/timeline",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "UTC"
+  },
+  {
+    "program": "gs",
+    "title": "Coding starts",
+    "when": "2027-05-24",
+    "source": "https://developers.google.com/open-source/gsoc/timeline",
+    "status": "Confirmed",
+    "checked": "2026-12-28",
+    "timezone": "Date only"
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Season of KDE",
+    "date": "2027-01-14",
+    "window": "Dec 15 – Jan 14 • time unspecified",
+    "action": "Discuss an idea with the mentor before applying. Work runs Jan 23 – Mar 20 and overlaps GSoC preparation.",
+    "url": "https://mentorship.kde.org/sok/",
+    "stage": "Watching"
+  },
+  {
+    "title": "CNCF / LFX spring",
+    "date": "2027-02-16",
+    "window": "Planned Feb 3 00:00 – Feb 16 23:59 UTC",
+    "action": "Choose a listed project and complete its LFX tasks. Full-time Mar 8 – May 28 overlaps GSoC coding. Skip unless you can commit.",
+    "url": "https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2027/01-Mar-May/README.md",
+    "stage": "Watching"
+  },
+  {
+    "title": "Djangonaut Space 8",
+    "date": "2027-02-23",
+    "window": "Feb 1 – 23 • Anywhere on Earth",
+    "action": "Prepare a Django contribution example and learning goal. Eight weeks starting March 22 overlap GSoC applications.",
+    "url": "https://djangonaut.space/sessions/",
+    "stage": "Watching"
+  },
+  {
+    "title": "Google Summer of Code",
+    "date": "2027-03-30",
+    "window": "Mar 15 – 30 • both 18:00 UTC",
+    "action": "Verify age 18+, student or beginner status, work and residence rules and prior participation. Confirm the org on Feb 18. Check for earlier internal deadlines.",
+    "url": "https://developers.google.com/open-source/gsoc/timeline",
+    "stage": "Preparing"
+  },
+  {
+    "title": "Outreachy",
+    "date": "",
+    "window": "Watch for a new intake",
+    "action": "Check underrepresentation criteria, academic calendar and time commitments before applying. Follow initial application, contribution and final application stages.",
+    "url": "https://www.outreachy.org/docs/applicant/",
+    "stage": "Watching"
+  },
+  {
+    "title": "Summer of Bitcoin",
+    "date": "",
+    "window": "Recheck the 2027 cycle",
+    "action": "Check student eligibility and choose a development or design track. Review challenge requirements before budgeting time. The linked schedule shows 2026.",
+    "url": "https://www.summerofbitcoin.org/how-it-works",
+    "stage": "Watching"
+  },
+  {
+    "title": "KubeStellar IFoS",
+    "window": "Rolling • unpaid internship",
+    "action": "Review multi-cluster Kubernetes tasks. Check intake and availability before committing.",
+    "url": "https://kubestellar.io/en/programs/ifos",
+    "stage": "Watching"
+  },
+  {
+    "title": "Open Mainframe Project",
+    "window": "Mentorship via LFX",
+    "action": "Look for a listed mainframe project, check student requirements and run its setup tutorial.",
+    "url": "https://openmainframeproject.org/community/mentorship-program/",
+    "stage": "Watching"
+  },
+  {
+    "title": "LF Decentralized Trust",
+    "window": "Mentorship via LFX",
+    "action": "Review current projects and prerequisites. Prior cycles are examples only.",
+    "url": "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/latest/for-mentees/for-mentee-applicants/",
+    "stage": "Watching"
+  },
+  {
+    "title": "FOSS Hack India",
+    "window": "Hackathon • 2026 reference",
+    "action": "Check for a new edition and review team, licensing and existing-project rules before starting.",
+    "url": "https://fossunited.org/fosshack/2026",
+    "stage": "Watching"
+  },
+  {
+    "title": "Summer of Haskell",
+    "window": "GSoC community route",
+    "action": "Check for current ideas and try a package test. Do not count the same GSoC application twice.",
+    "url": "https://summer.haskell.org/",
+    "stage": "Watching"
+  },
+  {
+    "title": "LFX project directory",
+    "window": "Multiple terms and projects",
+    "action": "Filter for current openings. Check each workload, prerequisite and required task in the listing.",
+    "url": "https://mentorship.lfx.linuxfoundation.org/",
+    "stage": "Watching"
+  },
+  {
+    "title": "Hacktoberfest",
+    "window": "Contribution event",
+    "action": "Check current event rules before contributing. A PR alone did not qualify for 2026 rewards.",
+    "url": "https://hacktoberfest.com/",
+    "stage": "Watching"
+  },
+  {
+    "title": "MLH Fellowship",
+    "window": "Fellowship • track dependent",
+    "action": "Confirm a current open-source placement and location requirements before applying.",
+    "url": "https://fellowship.mlh.com/",
+    "stage": "Watching"
+  }
+]

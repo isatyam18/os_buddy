@@ -1,0 +1,74 @@
+{
+  "bitcoin|funding|https://guide.summerofbitcoin.org/about/is-it-a-paid-internship": {
+    "digest": "36c14c1a042060119042a7054ea49f6c0d21d53f7e3cf1ebab2a09b70c96bf8b",
+    "checked": "2026-12-28T02:59:38.898085+00:00"
+  },
+  "cncf|event|https://github.com/cncf/mentoring/blob/main/programs/lfx-mentorship/2027/01-Mar-May/README.md": {
+    "digest": "21f36acd0aff659644867c51d962a8cf588ee87a73085929edd988994bbe3934",
+    "checked": "2026-12-28T02:59:38.899794+00:00"
+  },
+  "cncf|funding|https://contribute.cncf.io/blog/2026/06/26/strengthening-lfx-mentoring/": {
+    "digest": "0d46ba18e68898bd27313fe23124c1f78093aa351dbaa3d066b7738c9817d7e4",
+    "checked": "2026-12-28T02:59:38.901097+00:00"
+  },
+  "django|event|https://djangonaut.space/sessions/": {
+    "digest": "45065e4943c1acdbfdb93e3c891e53b9b646f5b470cc7d64087402405507a151",
+    "checked": "2026-12-28T02:59:38.902251+00:00"
+  },
+  "django|funding|https://djangonaut.space/sessions/2027-session-8/": {
+    "digest": "52f9c3471d66a4a7ed7dd0739775fa7f65a0520a4bd8497b057a1c8bfa7326c4",
+    "checked": "2026-12-28T02:59:40.130321+00:00"
+  },
+  "gs|event|https://developers.google.com/open-source/gsoc/timeline": {
+    "digest": "38236cff35ec774549358378497a7444f4ec87638b4a9fac211ebd873db47a27",
+    "checked": "2026-12-28T02:59:40.293027+00:00"
+  },
+  "gs|funding|https://developers.google.com/open-source/gsoc/help/student-stipends/": {
+    "digest": "dc9c8463f50b0bea92503338c4331997795570c9d4ebd0610a92f443acf657dd",
+    "checked": "2026-12-28T02:59:40.711890+00:00"
+  },
+  "hack|funding|https://fossunited.org/fosshack/2026": {
+    "digest": "2564ad417281fe2627475b2fb60612f0bff1135f2b70a6f1e1e07010e0ae9e2f",
+    "checked": "2026-12-28T02:59:41.206360+00:00"
+  },
+  "haskell|funding|https://summer.haskell.org/": {
+    "digest": "b98266e7c37178b86874525460bf9ee0f71e9942240db7a3f531c6d65fa32fc2",
+    "checked": "2026-12-28T02:59:41.856080+00:00"
+  },
+  "ifos|funding|https://kubestellar.io/en/programs/ifos": {
+    "digest": "5f082b98de57c42a6c8f17caa1ebf9fa5dc863843d3d6fa0e7524c0cb37401d0",
+    "checked": "2026-12-28T02:59:42.192960+00:00"
+  },
+  "kde|event|https://mentorship.kde.org/sok/": {
+    "digest": "37a57204eff39470c8b88feed4e33182a2aa7bea9aebc09f3a7339e81cee5227",
+    "checked": "2026-12-28T02:59:42.368731+00:00"
+  },
+  "kde|funding|https://mentorship.kde.org/sok/": {
+    "digest": "c7c2a737bfba9467cdf782671357cf99bc80ef7b30aa12e2435ff772f9ffeeb2",
+    "checked": "2026-12-28T02:59:43.774078+00:00"
+  },
+  "lfdt|funding|https://lf-decentralized-trust-mentorships.github.io/mentorship-program/main/": {
+    "digest": "e0b3f62e05f3e2507ad529b5cb49c3f61f612f4292424c0f97ffc554a8124608",
+    "checked": "2026-12-28T02:59:44.033379+00:00"
+  },
+  "lfx|funding|https://contribute.cncf.io/blog/2026/06/26/strengthening-lfx-mentoring/": {
+    "digest": "0d46ba18e68898bd27313fe23124c1f78093aa351dbaa3d066b7738c9817d7e4",
+    "checked": "2026-12-28T02:59:44.683771+00:00"
+  },
+  "mainframe|funding|https://mentorship.linuxfoundation.org/programs": {
+    "digest": "db4c82375b88e340f258460134c732013a449c1784f62b7afd6166045adac71b",
+    "checked": "2026-12-28T02:59:44.692000+00:00"
+  },
+  "mlh|funding|https://fellowship.mlh.com/programs/software-engineering": {
+    "digest": "b3ad7c8947736f25734a0f9c238ab06edf36e499ceb83562c4af3560816666f2",
+    "checked": "2026-12-28T02:59:44.696399+00:00"
+  },
+  "oct|funding|https://hacktoberfest.com/": {
+    "digest": "8365cb4191ccc128e5930ffa7c3de3f7c6f15134c1e39b4f66f2582c8306fbbb",
+    "checked": "2026-12-28T02:59:44.973019+00:00"
+  },
+  "out|funding|https://www.outreachy.org/": {
+    "digest": "b2f92e517d8af6b1ff27bee14de04c9746d97c07f52ef977a3ba179b8bbb1135",
+    "checked": "2026-12-28T02:59:45.375043+00:00"
+  }
+}

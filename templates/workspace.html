@@ -1,0 +1,74 @@
+<template id="Progress-panel">
+  <div class="row"><h2>Weekly progress</h2><button onclick="go('Contributions')">View contributions</button></div>
+  <form class="strip links" id="goalForm">
+    <label>Weekly target in hours<input required type="number" min="1" max="168" id="goal"></label>
+    <button>Set goal</button>
+  </form>
+  <div class="stats" id="totals"></div><div id="analytics"></div>
+  <div class="strip">
+    <div class="row"><h3>Last 12 weeks</h3><small>Monday to Sunday · darker means more activity</small></div>
+    <div id="heat" role="group" aria-label="Activity by day. Arrow keys move between dates. Enter selects."></div>
+    <p id="heatLabel" role="status">Select a day for details. Counts include logged sessions and PR opening dates.</p>
+    <form class="filters" id="logForm">
+      <label>Date<input type="date" required id="day"></label>
+      <label>Hours worked<input type="number" min=".25" max="24" step=".25" required id="duration"></label>
+      <label>What did you work on?<input required maxlength="120" id="work"></label>
+      <button class="primary">Log session</button>
+    </form>
+    <div id="sessions"></div>
+  </div>
+  <h2>Suggested next projects</h2>
+  <p>Based on saved Explore preferences, your shortlist and prior contributions. Limited evidence appears only for shortlisted projects or prior work.</p>
+  <div id="recommended" class="grid"></div>
+</template>
+<template id="Activity-panel">
+  <h2>Repository activity</h2>
+  <p>Sample up to 24 human-authored PRs from the latest 100. A check uses up to 25 requests and is cached for 10 minutes.</p>
+  <form class="strip links" id="sampleForm">
+    <label>GitHub repository<input id="repository" placeholder="owner/repository" required maxlength="140"></label>
+    <label>Opened within<select id="windowDays"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="180">180 days</option></select></label>
+    <button class="primary">Check activity</button>
+  </form>
+  <div id="activityResult" role="status"></div>
+  <p>Merge rate uses closed PRs only. Turnaround measures the first submitted human review by someone other than the author, among the first 100 reviews per PR. Distinct authors indicate activity. Reviewers may not be mentors. These measures cannot predict admission or count applicants.</p>
+</template>
+<template id="Proposals-panel">
+  <div class="row"><h2>Proposal workshop</h2><button onclick="go('Applications',-1)">New application</button></div>
+  <p>Use the program’s template and check its AI policy. Edits save locally as you type.</p>
+  <label>Application<select id="draftSelect"></select></label>
+  <div id="draftBody"></div>
+</template>
+<template id="Community-panel">
+  <h2>Contributor profile</h2>
+  <form id="profileForm" class="links strip">
+    <label>Display name<input id="alias" maxlength="60" required></label>
+    <label>Public GitHub username (optional)<input id="handle" pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,38}"></label>
+    <button>Save profile</button>
+  </form>
+  <div id="badges" role="status"></div>
+  <h2>Suggest a data correction</h2>
+  <p>Prepare a local review file for a maintainer. Exports include your profile and the correction only. Nothing is sent automatically.</p>
+  <form class="strip" id="correctionForm">
+    <div class="filters">
+      <label>Program<select id="communityProgram">{% for k,v in routes.items() %}<option value="{{k}}">{{v[0]}}</option>{% endfor %}</select></label>
+      <label>Organization<input id="communityOrg" required maxlength="140"></label>
+      <label>Year<input id="communityYear" type="number" min="2005" max="2100" required></label>
+    </div>
+    <label>Official public source URL<input type="url" pattern="https://.+" required id="sourceLink" maxlength="400"></label>
+    <label>What should change and why?<textarea id="correction" required maxlength="1600"></textarea></label>
+    <button class="primary">Save correction</button>
+  </form>
+  <div id="queue"></div>
+  <h2>Program data review</h2>
+  <p>Review all 14 sources by program. Current tracks, hosts and tagged repositories are separate from annual records. A single appearance does not establish recurrence.</p>
+  <div id="updateSummary" role="status">Run python updates.py, then open Community on the Python server.</div>
+</template>
+<template id="Sync-panel">
+  <h2>Local sync</h2>
+  <p><a href="?private=1" target="_blank" rel="noopener">Open a private workspace</a> for a clean session without saving browser records. Use an encrypted backup to keep changes.</p>
+  <div class="links"><button onclick="recoverPrevious()">Recover previous browser save</button><button onclick="clearPlanner()">Clear browser data</button></div>
+  <p>Keep a snapshot on this Python server. Only save on a computer you trust. Check the encryption status below. The browser keeps local records after disconnect. Clear them before switching users.</p>
+  <div class="strip" id="connection" role="status"></div>
+  <p>A temporary profile is tied to this browser cookie for up to 30 days. For another browser, sign in with the same GitHub account on the same server. Save a JSON backup first.</p>
+  <button onclick="backup()">Save backup</button>
+</template>

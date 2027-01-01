@@ -1,0 +1,35 @@
+{% macro external(url, text) -%}
+<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ text }} ↗</a>
+{%- endmacro %}
+
+{% for program, rows in history.items() %}
+<template id="method-{{ program }}">
+  <details class="method">
+    <summary>How these rankings work · {{ rankings[program] | selectattr('rank') | list | length }} of {{ rows | length }} scored</summary>
+    <p>Compare scores within {{ routes[program][0] }} only. Each factor uses a 0–100 scale. Small samples count less. Missing factors contribute a neutral 50. Ranking requires at least four known signals and 20 sampled PRs. Ties share a rank.</p>
+    <p>We use discussion counts, reviews by another account in seven days and merges in 30 days. GSoC also includes discussion replies. Funding is a filter. Limited evidence is provisional. Capacity uses {{ cycle.end }} project counts where available. These signals cannot identify mentors or measure your acceptance odds.</p>
+    <p>Baseline GitHub activity covers January–March 2026 openings followed through April. A sample may represent one subproject. {{ external('docs/ranking-methodology.md','Full formula and sources') }}</p>
+  </details>
+</template>
+{% endfor %}
+<template id="community-card">
+  <article class="match">
+    <div class="row"><span class="pill"></span><button aria-pressed="false">Save</button></div>
+    <h3></h3><small class="topic"></small>
+    <div class="grade">
+      <div class="row"><strong></strong><small class="coverage"></small></div>
+      {% for key, label in labels.items() %}
+      <div class="row"><span>{{ label }} <small>{{ 'filter' if key == 'funding' else weights[key] ~ '%' }}</small></span>
+        <b data-factor="{{ key }}"></b></div>
+      {% endfor %}
+      <details><summary>View evidence</summary><small class="evidence"></small></details>
+    </div>
+    <div class="proof"></div>
+    <div class="links project"></div>
+    <div class="links">
+      <button data-target="Contributions">Log work</button>
+      <button data-target="Applications">Add idea</button>
+      <button data-target="Contacts">Contact log</button>
+    </div>
+  </article>
+</template>

@@ -1,0 +1,146 @@
+[
+  {
+    "date": "2026-12-28",
+    "title": "Set your limits",
+    "action": "Check GSoC eligibility and exam dates. Block two 2-hour build sessions, 1 hour for review and 1 for community work. Keep up to 2 hours for blockers.",
+    "done": false
+  },
+  {
+    "date": "2027-01-03",
+    "title": "Compare two projects",
+    "action": "Try Mesa and Joplin for contrasting stacks, or substitute a better match. Read two recent merged PRs per repo. Record review quality, setup time and one tractable issue each.",
+    "done": false
+  },
+  {
+    "date": "2027-01-10",
+    "title": "Choose a primary and a backup",
+    "action": "Run one focused test in each repo and score both. If pursuing KDE, discuss one idea with its mentor this week and reserve time to apply by Jan 12.",
+    "done": false
+  },
+  {
+    "date": "2027-01-17",
+    "title": "Reproduce one issue",
+    "action": "Check existing PRs, assignment rules and the AI policy. Record versions, exact steps, expected and observed results. Ask a specific question if scope is unclear.",
+    "done": false
+  },
+  {
+    "date": "2027-01-24",
+    "title": "Send a small, complete change",
+    "action": "Write a failing test or a reproducible example, make the smallest fix and run relevant checks. Link the issue and evidence in the PR.",
+    "done": false
+  },
+  {
+    "date": "2027-01-31",
+    "title": "Respond to review",
+    "action": "Check CI, address feedback and summarize what changed. If waiting, verify a different report. Review the CNCF term and Jan 28 info session if interested.",
+    "done": false
+  },
+  {
+    "date": "2027-02-07",
+    "title": "Go deeper in the same module",
+    "action": "Trace a related edge case. Discuss scope before coding. Choose at most one extra application this month and check schedule conflicts.",
+    "done": false
+  },
+  {
+    "date": "2027-02-14",
+    "title": "Finish a second useful contribution",
+    "action": "Submit a test, fix or detailed review. If pursuing CNCF, finish portal tasks and submit early. Save confirmation.",
+    "done": false
+  },
+  {
+    "date": "2027-02-18",
+    "title": "Verify the GSoC list at 18:00 UTC",
+    "action": "Open the official directory. Record the exact participating org or umbrella, idea link and requirements. If neither pick appears, look for a listed project using the same skills.",
+    "done": false
+  },
+  {
+    "date": "2027-02-21",
+    "title": "Choose one idea",
+    "action": "Read the current template and contact rules. Share your reproduction or prototype and one design trade-off in the designated channel. Submit Djangonaut early if relevant.",
+    "done": false
+  },
+  {
+    "date": "2027-02-28",
+    "title": "Test the hardest assumption",
+    "action": "Build a small proof of concept. Capture a before-and-after example. Confirm deliverables, size and weekly availability with the mentor.",
+    "done": false
+  },
+  {
+    "date": "2027-03-07",
+    "title": "Write your first draft",
+    "action": "Compare two archived proposals for structure. Write your own technical plan with milestones, tests, risks and a smaller fallback. Follow the current organization template.",
+    "done": false
+  },
+  {
+    "date": "2027-03-14",
+    "title": "Get feedback",
+    "action": "Share via the requested channel before any internal deadline. Resolve feedback, list exam breaks and separate core work from stretch goals.",
+    "done": false
+  },
+  {
+    "date": "2027-03-21",
+    "title": "Validate the application",
+    "action": "Open the GSoC portal from March 15. Check fields, link access, time estimates and the organization’s requirements. Save a submission-ready copy.",
+    "done": false
+  },
+  {
+    "date": "2027-03-27",
+    "title": "Submit early",
+    "action": "Submit in the official portal. Reopen the application and record confirmation. March 30 at 18:00 UTC is the official cutoff.",
+    "done": false
+  },
+  {
+    "date": "2027-04-29",
+    "title": "Keep contributing through results",
+    "action": "Each week, follow up on reviews and work on one useful task. Check selection on April 29. If unsuccessful, ask for feedback where welcomed and keep a monthly maintenance goal.",
+    "done": false
+  },
+  {
+    "date": "2027-05-23",
+    "title": "Agree on a delivery schedule",
+    "action": "If selected, use community bonding to agree on communication, evaluation criteria and the first milestone. Coding starts May 24. Otherwise publish a short contribution retrospective.",
+    "done": false
+  },
+  {
+    "date": "2027-04-04",
+    "title": "Review open PRs",
+    "action": "Check review requests and CI. Fix one problem, summarize the results and record a follow-up date.",
+    "done": false
+  },
+  {
+    "date": "2027-04-11",
+    "title": "Help another contributor",
+    "action": "Test a pending patch or reproduce a reported bug. Share the environment and results if useful.",
+    "done": false
+  },
+  {
+    "date": "2027-04-18",
+    "title": "Publish a small example",
+    "action": "Turn one verified lesson into a runnable example, test or documentation improvement if the project welcomes it.",
+    "done": false
+  },
+  {
+    "date": "2027-04-25",
+    "title": "Prepare for either result",
+    "action": "Review May availability, ongoing work and exam dates. Pick one maintenance task you can continue regardless of selection.",
+    "done": false
+  },
+  {
+    "date": "2027-05-02",
+    "title": "Confirm your next step",
+    "action": "If selected, confirm availability and onboarding with the mentor. Otherwise choose a follow-up issue based on feedback.",
+    "done": false
+  },
+  {
+    "date": "2027-05-09",
+    "title": "Recheck your development environment",
+    "action": "Update your branch and run relevant tests. Resolve setup issues before starting the next change.",
+    "done": false
+  },
+  {
+    "date": "2027-05-16",
+    "title": "Write a milestone checklist",
+    "action": "List the first deliverable, acceptance tests, dependencies and risks. If selected, review these with your mentor.",
+    "done": false
+  }
+]

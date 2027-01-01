@@ -1,0 +1,29 @@
+{
+  "directory": [
+    "catalog",
+    "historyData",
+    "identities",
+    "legacy",
+    "listings"
+  ],
+  "events": [
+    "projectSamples",
+    "snapshot"
+  ],
+  "programs": [
+    "events",
+    "funding",
+    "fundingChecks",
+    "monitorBaseline",
+    "programs",
+    "reviewed",
+    "routes"
+  ],
+  "credits": [
+    "plan"
+  ],
+  "localSchema": [
+    "schema",
+    "contract"
+  ]
+}

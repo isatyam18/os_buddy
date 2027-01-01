@@ -1,0 +1,71 @@
+{
+  "Google Summer of Code": [
+    "Stipend",
+    "2027 India totals in USD are $750 small, $1,500 medium and $3,000 large. Payment depends on successful evaluations.",
+    "https://developers.google.com/open-source/gsoc/help/student-stipends/"
+  ],
+  "Outreachy": [
+    "Stipend",
+    "US$7,000 total for selected interns. Check eligibility and availability for 30 hours per week.",
+    "https://www.outreachy.org/"
+  ],
+  "Summer of Bitcoin": [
+    "Stipend",
+    "2026 India reference was US$3,000 equivalent in BTC. Recheck 2027 terms.",
+    "https://guide.summerofbitcoin.org/about/is-it-a-paid-internship"
+  ],
+  "Open Mainframe Project": [
+    "Historical unpaid",
+    "The seven matching 2026 LFX listings were labelled unpaid, including Zowe. Verify each new term.",
+    "https://mentorship.linuxfoundation.org/programs"
+  ],
+  "MLH Fellowship": [
+    "Varies by listing",
+    "An educational stipend is available in select programs. Confirm your track and offer before budgeting.",
+    "https://fellowship.mlh.com/programs/software-engineering"
+  ],
+  "CNCF / LFX spring": [
+    "Varies by listing",
+    "Some placements are unpaid. Verify funding in the project listing.",
+    "https://contribute.cncf.io/blog/2026/06/26/strengthening-lfx-mentoring/"
+  ],
+  "LFX project directory": [
+    "Varies by listing",
+    "Directory of opportunities. Verify the stipend for each listing.",
+    "https://contribute.cncf.io/blog/2026/06/26/strengthening-lfx-mentoring/"
+  ],
+  "LF Decentralized Trust": [
+    "Varies by listing",
+    "Some 2026 projects were explicitly unpaid. Eligible placements pay in two stages subject to evaluations.",
+    "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/main/"
+  ],
+  "Summer of Haskell": [
+    "Through GSoC",
+    "Haskell is seeking GSoC 2027 ideas. Payment depends on GSoC acceptance and its rules. No independent award is assumed.",
+    "https://summer.haskell.org/"
+  ],
+  "FOSS Hack India": [
+    "Prize only",
+    "The 2026 jury allocated cash prizes among winners. Participation alone did not earn a stipend.",
+    "https://fossunited.org/fosshack/2026"
+  ],
+  "KubeStellar IFoS": [
+    "Unpaid",
+    "The internship is explicitly unpaid."
+  ],
+  "Season of KDE": [
+    "No stipend advertised",
+    "The 2027 schedule lists certificates and merchandise. It makes no cash stipend commitment.",
+    "https://mentorship.kde.org/sok/"
+  ],
+  "Djangonaut Space 8": [
+    "No stipend advertised",
+    "Session 8 describes eight weeks of mentoring. The announcement makes no participant payment commitment.",
+    "https://djangonaut.space/sessions/2027-session-8/"
+  ],
+  "Hacktoberfest": [
+    "No stipend advertised",
+    "The 2026 event did not advertise a participant stipend. Check the next edition’s reward rules separately.",
+    "https://hacktoberfest.com/"
+  ]
+}

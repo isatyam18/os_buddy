@@ -1,0 +1,132 @@
+{
+  "out": {
+    "Bioconductor": [
+      1,
+      1
+    ],
+    "Debian": [
+      1
+    ],
+    "Fedora": [
+      3
+    ],
+    "Firefox": [
+      1
+    ],
+    "Git": [
+      3
+    ],
+    "GNOME": [
+      1
+    ],
+    "Linux Kernel": [
+      1
+    ],
+    "OCaml": [
+      1
+    ],
+    "OpenStack": [
+      2,
+      1
+    ],
+    "Servo": [
+      1,
+      1
+    ],
+    "Wikimedia Foundation": [
+      1,
+      3
+    ]
+  },
+  "cncf": {
+    "Antrea": [
+      1
+    ],
+    "Cilium": [
+      1
+    ],
+    "Harbor": [
+      3,
+      2,
+      1
+    ],
+    "Jaeger": [
+      2,
+      2,
+      2
+    ],
+    "Karmada": [
+      3,
+      1
+    ],
+    "Knative": [
+      1
+    ],
+    "KubeArmor": [
+      1
+    ],
+    "KubeEdge": [
+      4,
+      5,
+      4
+    ],
+    "Kubernetes": [
+      5,
+      2,
+      3
+    ],
+    "Kyverno": [
+      3,
+      2,
+      3
+    ],
+    "LitmusChaos": [
+      1
+    ],
+    "Meshery": [
+      5,
+      4,
+      4
+    ],
+    "OpenKruise": [
+      4,
+      3,
+      2
+    ],
+    "OpenTelemetry": [
+      1,
+      2,
+      2
+    ],
+    "Prometheus": [
+      2
+    ],
+    "TUF": [
+      1
+    ],
+    "Volcano": [
+      4,
+      4,
+      4
+    ],
+    "WasmEdge": [
+      3,
+      1,
+      1
+    ]
+  },
+  "lfdt": {
+    "Hyperledger Cacti": [
+      1
+    ],
+    "Hyperledger Fabric": [
+      5
+    ],
+    "Solang": [
+      1
+    ],
+    "Web3j": [
+      1
+    ]
+  }
+}

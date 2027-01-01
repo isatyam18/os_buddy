@@ -1,0 +1,86 @@
+{
+  "gs": [
+    "GSoC",
+    "Google Summer of Code",
+    "Organizations",
+    "Google’s mentoring organizations matched by name or slug. Program ranks use only these recurring organizations. The separate directory includes company projects."
+  ],
+  "out": [
+    "Outreachy",
+    "Outreachy",
+    "Communities",
+    "A community qualifies if it appears in at least one official cohort in each year. Check personal eligibility before investing time."
+  ],
+  "cncf": [
+    "CNCF LFX",
+    "CNCF / LFX spring",
+    "Projects",
+    "CNCF term rosters within LFX. Multiple terms count once per year. Funding varies by placement. TUF and WasmEdge include their expanded display names."
+  ],
+  "lfdt": [
+    "LF Decentralized Trust",
+    "LF Decentralized Trust",
+    "Project families",
+    "Matched project families across Hyperledger and LF Decentralized Trust mentorships. The scope of each mentorship changes by year."
+  ],
+  "mainframe": [
+    "Open Mainframe",
+    "Open Mainframe Project",
+    "Projects",
+    "Verified across summer mentorship announcements. Project tools may differ by term."
+  ],
+  "django": [
+    "Djangonaut Space",
+    "Djangonaut Space 8",
+    "Projects",
+    "Verified examples from team introductions for sessions 2, 4 and 6. Other sessions may cover additional projects."
+  ],
+  "kde": [
+    "Season of KDE",
+    "Season of KDE",
+    "Projects",
+    "Verified across KDE’s annual selected project announcements."
+  ],
+  "bitcoin": [
+    "Summer of Bitcoin",
+    "Summer of Bitcoin",
+    "Communities",
+    "Partial coverage. Bitcoin Design is documented in community mentoring threads and the 2026 organization list."
+  ],
+  "mlh": [
+    "MLH Fellowship",
+    "MLH Fellowship",
+    "Fellowship",
+    "I could not verify comparable public project rosters for all three years. Check each track before applying."
+  ],
+  "ifos": [
+    "KubeStellar IFoS",
+    "KubeStellar IFoS",
+    "Single host",
+    "KubeStellar runs a rolling internship. There is no separate annual host directory to compare here."
+  ],
+  "hack": [
+    "FOSS Hack India",
+    "FOSS Hack India",
+    "Hackathon",
+    "The event covers participating teams and projects. I could not verify a three-year mentor roster."
+  ],
+  "haskell": [
+    "Summer of Haskell",
+    "Summer of Haskell",
+    "Community route",
+    "Check the Haskell community through the GSoC directory. This route can share an application with GSoC."
+  ],
+  "lfx": [
+    "LFX directory",
+    "LFX project directory",
+    "Directory",
+    "The LFX portal covers multiple programs. Use the CNCF, LF Decentralized Trust and Open Mainframe tabs for verified histories."
+  ],
+  "oct": [
+    "Hacktoberfest",
+    "Hacktoberfest",
+    "Open event",
+    "Participating repositories can change throughout the event. No comparable three-year host roster was verified."
+  ]
+}

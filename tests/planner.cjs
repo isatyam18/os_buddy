@@ -1,0 +1,84 @@
+// Regression coverage for v5 workflows with synthetic local records.
+const engines=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+async function run(){
+  const engine=process.env.OSB_BROWSER||'chromium';
+  const browser=await engines[engine].launch(engine==='chromium'?{channel:'chrome'}:{});
+  try{
+    const p=await browser.newPage({reducedMotion:'reduce'});
+    p.setDefaultTimeout(6000);
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    const click=name=>p.getByRole('button',{name,exact:true}).first().click();
+    const go=t=>p.evaluate(t=>go(t),t);
+    await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    await p.locator('.shared').waitFor();
+    await p.keyboard.press('Control+k');
+    await p.fill('#global','Progres');
+    await p.keyboard.press('Enter');
+    await p.locator('#range').waitFor();
+    await p.selectOption('#range','custom');
+    await p.fill('#fromDay','2020-01-02');
+    await p.fill('#toDay','2020-01-01');
+    await p.locator('#toDay').blur();
+    assert.match(await p.innerText('#rangeResult'),/valid period/);
+    await go('Dashboard');
+    await click('Personalize');
+    await p.fill('#setupForm [name=hours]','8');
+    await click('Apply preferences');
+    await p.evaluate(()=>writePending);
+    assert.equal(await p.evaluate(()=>valid(data)&&data.goal===8),true);
+    await go('Contributions');
+    await click('Create entry');
+    await p.fill('[name=title]','Example task');
+    await p.keyboard.press('Escape');
+    await click('Keep editing');
+    await p.goBack();
+    await click('Save draft');
+    await p.locator('.shared').waitFor();
+    await p.reload();
+    await p.locator('.shared').waitFor();
+    await go('Contributions');
+    await click('Create entry');
+    assert.equal(await p.inputValue('[name=title]'),'Example task');
+    await p.selectOption('[name=stage]','In progress');
+    await p.fill('[name=date]','2020-01-01');
+    await click('Save entry');
+    await p.selectOption('[aria-label="Filter by status"]','In progress');
+    await p.selectOption('[data-stage]','In review');
+    await p.locator('[data-stage]').waitFor();
+    assert.equal(await p.inputValue('[aria-label="Filter by status"]'),'');
+    await go('Dashboard');
+    await p.evaluate(()=>attentionPanel());
+    await p.locator('#sheetBody button').filter({hasText:'Example task'}).click();
+    assert.equal(await p.inputValue('[name=title]'),'Example task');
+    await click('Cancel');
+    await p.evaluate(()=>{data.picks=choices.slice(0,5).map(c=>pickKey(c.id,c.index));go('Dashboard');});
+    await p.setViewportSize({width:375,height:800});
+    await click('Compare projects');
+    assert.equal(await p.locator('#comparison thead th').count(),3);
+    assert.equal(await p.evaluate(()=>compared.length),5);
+    await click('Next pair →');
+    await p.selectOption('#compareMode','Personal fit');
+    await p.getByLabel('Remember comparison in planner').check();
+    await p.evaluate(()=>writePending);
+    await p.reload();
+    await p.locator('.shared').waitFor();
+    await go('Explore');
+    assert.equal(await p.evaluate(()=>compared.length),5);
+    await click('Profile');
+    await click('Log contribution');
+    assert.ok(await p.inputValue('[name=org]'));
+    await click('Cancel');
+    for(const t of await p.evaluate(()=>ui.pages)){
+      await go(t);
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,t);
+      assert.ok(await p.locator('#view h1').count(),t);
+    }
+    assert.deepEqual(errors,[]);
+    console.log(engine+' planner workflows passed');
+  }finally{await browser.close();}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,202 @@
+{
+  "Django core": {
+    "PRs": 134,
+    "merged30d": 7,
+    "reviews7d": 25,
+    "sampleRepo": "https://github.com/django/django",
+    "subproject": false,
+    "mentions": null
+  },
+  "LitmusChaos": {
+    "PRs": 13,
+    "merged30d": 0,
+    "reviews7d": 1,
+    "sampleRepo": "https://github.com/litmuschaos/litmus",
+    "subproject": false,
+    "mentions": null
+  },
+  "Meshery": {
+    "PRs": 266,
+    "merged30d": 44,
+    "reviews7d": 74,
+    "sampleRepo": "https://github.com/meshery/meshery",
+    "subproject": false,
+    "mentions": 1
+  },
+  "Prometheus": {
+    "PRs": 103,
+    "merged30d": 15,
+    "reviews7d": 23,
+    "sampleRepo": "https://github.com/prometheus/prometheus",
+    "subproject": false,
+    "mentions": 5
+  },
+  "KubeEdge": {
+    "PRs": 13,
+    "merged30d": 2,
+    "reviews7d": 0,
+    "sampleRepo": "https://github.com/kubeedge/kubeedge",
+    "subproject": false,
+    "mentions": 6
+  },
+  "Harbor": {
+    "PRs": 47,
+    "merged30d": 7,
+    "reviews7d": 20,
+    "sampleRepo": "https://github.com/goharbor/harbor",
+    "subproject": false,
+    "mentions": null
+  },
+  "TUF": {
+    "PRs": 1,
+    "merged30d": 0,
+    "reviews7d": 0,
+    "sampleRepo": "https://github.com/theupdateframework/python-tuf",
+    "subproject": true,
+    "mentions": null
+  },
+  "Hyperledger Cacti": {
+    "PRs": 4,
+    "merged30d": 1,
+    "reviews7d": 3,
+    "sampleRepo": "https://github.com/hyperledger-cacti/cacti",
+    "subproject": false,
+    "mentions": null
+  },
+  "Volcano": {
+    "PRs": 42,
+    "merged30d": 9,
+    "reviews7d": 17,
+    "sampleRepo": "https://github.com/volcano-sh/volcano",
+    "subproject": false,
+    "mentions": null
+  },
+  "Bitcoin Design": {
+    "PRs": 1,
+    "merged30d": 0,
+    "reviews7d": 0,
+    "sampleRepo": "https://github.com/BitcoinDesign/Guide",
+    "subproject": true,
+    "mentions": null
+  },
+  "Kyverno": {
+    "PRs": 198,
+    "merged30d": 36,
+    "reviews7d": 44,
+    "sampleRepo": "https://github.com/kyverno/kyverno",
+    "subproject": false,
+    "mentions": 3
+  },
+  "Antrea": {
+    "PRs": 67,
+    "merged30d": 9,
+    "reviews7d": 16,
+    "sampleRepo": "https://github.com/antrea-io/antrea",
+    "subproject": false,
+    "mentions": null
+  },
+  "OCaml": {
+    "PRs": 39,
+    "merged30d": 8,
+    "reviews7d": 10,
+    "sampleRepo": "https://github.com/ocaml/ocaml",
+    "subproject": false,
+    "mentions": null
+  },
+  "Hyperledger Fabric": {
+    "PRs": 10,
+    "merged30d": 1,
+    "reviews7d": 1,
+    "sampleRepo": "https://github.com/hyperledger/fabric",
+    "subproject": false,
+    "mentions": null
+  },
+  "Karmada": {
+    "PRs": 53,
+    "merged30d": 17,
+    "reviews7d": 26,
+    "sampleRepo": "https://github.com/karmada-io/karmada",
+    "subproject": false,
+    "mentions": 5
+  },
+  "Cilium": {
+    "PRs": 177,
+    "merged30d": 36,
+    "reviews7d": 54,
+    "sampleRepo": "https://github.com/cilium/cilium",
+    "subproject": false,
+    "mentions": null
+  },
+  "Kubernetes": {
+    "PRs": 380,
+    "merged30d": 42,
+    "reviews7d": 74,
+    "sampleRepo": "https://github.com/kubernetes/kubernetes",
+    "subproject": false,
+    "mentions": null
+  },
+  "Servo": {
+    "PRs": 315,
+    "merged30d": 72,
+    "reviews7d": 102,
+    "sampleRepo": "https://github.com/servo/servo",
+    "subproject": false,
+    "mentions": null
+  },
+  "Knative": {
+    "PRs": 30,
+    "merged30d": 3,
+    "reviews7d": 3,
+    "sampleRepo": "https://github.com/knative/serving",
+    "subproject": true,
+    "mentions": null
+  },
+  "OpenKruise": {
+    "PRs": 18,
+    "merged30d": 6,
+    "reviews7d": 3,
+    "sampleRepo": "https://github.com/openkruise/kruise",
+    "subproject": false,
+    "mentions": 1
+  },
+  "KubeArmor": {
+    "PRs": 18,
+    "merged30d": 1,
+    "reviews7d": 7,
+    "sampleRepo": "https://github.com/kubearmor/KubeArmor",
+    "subproject": false,
+    "mentions": null
+  },
+  "Zowe": {
+    "PRs": 4,
+    "merged30d": 1,
+    "reviews7d": 1,
+    "sampleRepo": "https://github.com/zowe/zowe-cli",
+    "subproject": true,
+    "mentions": null
+  },
+  "OpenTelemetry": {
+    "PRs": 67,
+    "merged30d": 10,
+    "reviews7d": 22,
+    "sampleRepo": "https://github.com/open-telemetry/opentelemetry-collector",
+    "subproject": true,
+    "mentions": null
+  },
+  "WasmEdge": {
+    "PRs": 54,
+    "merged30d": 5,
+    "reviews7d": 16,
+    "sampleRepo": "https://github.com/WasmEdge/WasmEdge",
+    "subproject": false,
+    "mentions": 10
+  },
+  "Jaeger": {
+    "PRs": 71,
+    "merged30d": 13,
+    "reviews7d": 33,
+    "sampleRepo": "https://github.com/jaegertracing/jaeger",
+    "subproject": false,
+    "mentions": 2
+  }
+}

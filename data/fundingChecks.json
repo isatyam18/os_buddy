@@ -1,0 +1,79 @@
+{
+  "gs": {
+    "year": 2026,
+    "checked": "2026-12-26",
+    "source": "https://developers.google.com/open-source/gsoc/help/student-stipends/"
+  },
+  "out": {
+    "year": 2026,
+    "checked": "2026-12-26",
+    "source": "https://www.outreachy.org/"
+  },
+  "cncf": {
+    "year": 2026,
+    "checked": "2026-12-26",
+    "source": "https://contribute.cncf.io/blog/2026/06/26/strengthening-lfx-mentoring/"
+  },
+  "lfdt": {
+    "year": 2026,
+    "source": "https://lf-decentralized-trust-mentorships.github.io/mentorship-program/main/",
+    "checked": "2026-12-28",
+    "review": "Paid and unpaid projects"
+  },
+  "mainframe": {
+    "year": 2026,
+    "checked": "2026-12-26",
+    "source": "https://mentorship.linuxfoundation.org/programs"
+  },
+  "django": {
+    "year": 2027,
+    "source": "https://djangonaut.space/sessions/2027-session-8/",
+    "checked": "2026-12-28",
+    "review": "No cash terms published"
+  },
+  "kde": {
+    "year": 2027,
+    "source": "https://mentorship.kde.org/sok/",
+    "checked": "2026-12-28",
+    "review": "Noncash benefits listed"
+  },
+  "bitcoin": {
+    "year": 2026,
+    "checked": "2026-12-26",
+    "source": "https://guide.summerofbitcoin.org/about/is-it-a-paid-internship"
+  },
+  "mlh": {
+    "year": 2026,
+    "source": "https://fellowship.mlh.com/programs/software-engineering",
+    "checked": "2026-12-28",
+    "review": "Conditional stipend"
+  },
+  "ifos": {
+    "year": 2026,
+    "checked": "2026-12-26",
+    "source": "https://kubestellar.io/en/programs/ifos"
+  },
+  "hack": {
+    "year": 2026,
+    "source": "https://fossunited.org/fosshack/2026",
+    "checked": "2026-12-28",
+    "review": "Competition prizes"
+  },
+  "haskell": {
+    "year": 2027,
+    "source": "https://summer.haskell.org/",
+    "checked": "2026-12-28",
+    "review": "Application route only"
+  },
+  "lfx": {
+    "year": 2026,
+    "checked": "2026-12-26",
+    "source": "https://contribute.cncf.io/blog/2026/06/26/strengthening-lfx-mentoring/"
+  },
+  "oct": {
+    "year": 2026,
+    "source": "https://hacktoberfest.com/",
+    "checked": "2026-12-28",
+    "review": "No cash terms published"
+  }
+}

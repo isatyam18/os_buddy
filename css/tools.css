@@ -1,0 +1,29 @@
+.quick,.filters,.chips,.event,.compare-scroll table {margin:14px 0}
+.quick,.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px;align-items:end}
+.quick button{text-align:left;border-radius:12px;padding:15px;font-size:16px;background:#fff;min-height:94px}
+.quick span{display:block;color:#486760;font-weight:400;margin-top:6px;font-size:14px}
+.filters label {font-weight:600;min-width:0;margin:0}
+.filters :is(select,input):not([type=checkbox]){display:block;margin-top:6px;width:100%;min-height:45px}
+.filters button{min-height:45px}
+.chips{border:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chips legend{font-weight:bold;margin-bottom:8px}
+.chips label,.links label,.filters label:has(input[type=checkbox]){display:flex;gap:6px;align-items:center}
+.chips label{padding:6px 10px;border:1px solid #abc6bd;background:white;border-radius:8px;font-size:14px;cursor:pointer}
+.chips label:has(:checked),#suggestions button[aria-pressed=true]{background:#124d46;color:white}
+.chips input[type=checkbox]{margin:0;accent-color:#147360;width:16px;height:16px}
+.event{border-bottom:1px solid #c6d9d1;padding:10px 0}
+.event h3{margin:4px 0;font-size:17px}
+.event>div{max-width:100%;overflow-wrap:anywhere}
+.compare-scroll{overflow:auto;max-width:100%;background:white;border-radius:10px}
+.compare-scroll table{border-collapse:collapse;min-width:100%;text-align:left}
+.compare-scroll :is(td,th){padding:10px;border-bottom:1px solid #d3e0dd;min-width:160px;max-width:280px;overflow-wrap:anywhere;vertical-align:top}
+.compare-scroll th:first-child{position:sticky;left:0;background:#edf6f1;min-width:115px}
+.compare-scroll button{padding:2px 7px;min-height:28px}
+#lookupResults article,#suggestions article{overflow-wrap:anywhere}
+@media(max-width:680px){
+ .quick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick button{padding:11px;font-size:14px;min-height:114px}
+ .quick span{font-size:13px}
+ .compare-scroll th:first-child{min-width:90px;font-size:13px}
+ .compare-scroll :is(td,th){min-width:130px}
+}

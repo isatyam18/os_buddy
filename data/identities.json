@@ -1,0 +1,10 @@
+{
+  "aliases": {
+    "gs/KDE Community": "KDE",
+    "gs/OpenVINO Toolkit": "OpenVINO",
+    "gs/Project Mesa": "Mesa",
+    "out/GNOME": "GNOME Foundation",
+    "django/Django core": "Django Software Foundation"
+  },
+  "parents": {}
+}

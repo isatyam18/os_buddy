@@ -1,0 +1,153 @@
+{
+  "Plan": {
+    "title": "Milestone",
+    "hours": "Actual hours",
+    "date": "Personal target",
+    "action": "Steps",
+    "notes": "Notes"
+  },
+  "Organizations": {
+    "title": "Organization",
+    "company": "Company connection",
+    "area": "Area",
+    "stack": "Stack",
+    "stage": [
+      "Explore",
+      "Trial",
+      "Primary",
+      "Backup",
+      "Parked"
+    ],
+    "route": "Program or historical reference",
+    "verified": [
+      "Unchecked",
+      "Listed for GSoC 2027",
+      "Absent from list",
+      "Other program"
+    ],
+    "repo": "Repository URL",
+    "guide": "Contribution guide URL",
+    "idea": "Current idea URL",
+    "fit": [
+      "",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "setup": [
+      "",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "scope": [
+      "",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "review": [
+      "",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "channel": "Community URL",
+    "action": "First experiment",
+    "notes": "Evidence and community channel"
+  },
+  "Contributions": {
+    "title": "Issue or change",
+    "org": "Organization",
+    "kind": [
+      "Fix",
+      "Test",
+      "Feature",
+      "Docs",
+      "Review",
+      "Reproduction",
+      "Other"
+    ],
+    "stage": [
+      "Investigating",
+      "In progress",
+      "Draft PR",
+      "In review",
+      "Changes requested",
+      "Merged",
+      "Closed",
+      "Completed"
+    ],
+    "opened": "PR opened date",
+    "last": "Last activity date",
+    "ci": [
+      "Unchecked",
+      "Passing",
+      "Failing",
+      "Pending",
+      "Not applicable"
+    ],
+    "issue": "Issue URL",
+    "pr": "PR URL",
+    "date": "Next follow-up",
+    "action": "Next action",
+    "notes": "Test evidence, CI and feedback"
+  },
+  "Programs": {
+    "title": "Program",
+    "stage": [
+      "Watching",
+      "Preparing",
+      "Submitted",
+      "Selected",
+      "Declined",
+      "Skipped"
+    ],
+    "date": "Closing date",
+    "window": "Window and time zone",
+    "url": "Official URL",
+    "action": "Next action",
+    "notes": "Eligibility, requirements and receipt"
+  },
+  "Applications": {
+    "title": "Project idea",
+    "org": "Organization and program",
+    "stage": [
+      "Research",
+      "Discussing",
+      "Drafting",
+      "Feedback",
+      "Ready",
+      "Submitted",
+      "Selected",
+      "Declined"
+    ],
+    "idea": "Idea URL",
+    "draft": "Draft URL",
+    "date": "Next internal deadline",
+    "action": "Next action",
+    "notes": "Mentor, feedback and submission receipt"
+  },
+  "Contacts": {
+    "title": "Community or mentor",
+    "org": "Organization",
+    "stage": [
+      "To ask",
+      "Waiting",
+      "Answered",
+      "Resolved"
+    ],
+    "thread": "Thread URL",
+    "date": "Next check",
+    "action": "Question or follow-up",
+    "notes": "Last contact, response and decision"
+  }
+}

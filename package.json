@@ -1,0 +1,12 @@
+{
+  "name": "os-buddy-browser-tests",
+  "private": true,
+  "scripts": {
+    "benchmark": "node tests/benchmark.cjs",
+    "test": "node tests/browser.cjs && node tests/experience.cjs && node tests/planner.cjs && node tests/integrity.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

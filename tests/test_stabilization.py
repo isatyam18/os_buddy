@@ -30,6 +30,25 @@ class Stabilization(unittest.TestCase):
         self.root = Path(self.enterContext(TemporaryDirectory()))
         self.enterContext(redirect_stdout(io.StringIO()))
 
+    def test_null_review_never_creates_an_unchecked_archive(self):
+        for flags in ([], ["--blank"]):
+            with (
+                patch("sys.argv", ["release.py", "--check-public", *flags]),
+                patch(
+                    "release.json.loads",
+                    side_effect=[
+                        json.loads(
+                            (release.ROOT / "docs/source-inventory.json").read_text(encoding="utf8")
+                        ),
+                        None,
+                    ],
+                ),
+                patch("release.package") as pack,
+                self.assertRaisesRegex(ValueError, "review object"),
+            ):
+                release.main()
+            pack.assert_not_called()
+
     def test_archive_scope_and_tampering(self):
         manifest = json.loads((release.ROOT / "docs/blank-distribution.json").read_text(encoding="utf8"))
         archive = self.root / "blank.zip"
@@ -37,18 +56,20 @@ class Stabilization(unittest.TestCase):
         with ZipFile(archive) as z:
             files = {k: z.read(k) for k in z.namelist()}
         self.assertEqual(set(files), {"index.html", "LICENSE", *release.ASSETS})
+        self.assertIn(b"All rights reserved in new original work", files["LICENSE"])
         self.assertIn(b"MIT License", files["LICENSE"])
+        self.assertIn(b"Copyright (c) 2026 OS Buddy contributors", files["LICENSE"])
         for changes in [
             {"data/plan.json": b"[]"},
             {"LICENSE": b"other"},
             {"index.html": (release.ROOT / "index.html").read_bytes()},
         ]:
             with self.assertRaises(ValueError):
-                release.require_review(release.ROOT, manifest, blank_payload=files | changes)
+                release.require_review(files | changes, manifest, blank=True)
         with self.assertRaises(ValueError):
-            release.require_review(release.ROOT, manifest)
+            release.require_review(files, manifest)
         with self.assertRaises(ValueError):
-            release.require_review(release.ROOT, manifest | {"edition": "full"}, blank_payload=files)
+            release.require_review(files, manifest | {"edition": "full"}, blank=True)
         with (
             patch("sys.argv", ["release.py", "--blank", "--check-public"]),
             patch("release.package") as pack,

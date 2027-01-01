@@ -1,8 +1,8 @@
 # OS Buddy
 
-Find an open-source community, compare mentorship programs and track your contributions from the first issue to a merged pull request.
+I built OS Buddy to choose where to contribute to open source. It brings program research, project comparisons and my weekly contribution tracker into one dashboard.
 
-[Quick start](#run-the-python-app) · [First steps](#your-first-ten-minutes) · [Rankings](#how-rankings-work) · [Backups](#keep-your-progress) · [Refresh data](#refresh-all-14-program-tabs) · [Contributing](#for-contributors)
+[Open the dashboard](https://isatyam18.github.io/os_buddy/) · [Run locally](#run-the-python-app) · [First steps](#your-first-ten-minutes) · [Rankings](#how-rankings-work) · [Backups](#keep-your-progress) · [Refresh data](#refresh-all-14-program-tabs) · [How it works](#how-it-works)
 
 ![OS Buddy dashboard showing project discovery, shared paid opportunities and upcoming deadlines](docs/dashboard.png)
 
@@ -115,9 +115,9 @@ The last three checks show current information even for a past year. A repositor
 | Compare three GSoC rosters | `python refresh.py --through 2026` |
 | Preview proposed corrections | `python review.py preview .agent/suggestions.json` |
 
-Use **Ctrl+C** to stop a daily check. Review proposed changes against the source before applying them. See the [data pipeline](docs/data-pipeline.md) and [maintainer instructions](CONTRIBUTING.md).
+Use **Ctrl+C** to stop a daily check. Review proposed changes against the source before applying them. See the [data pipeline](docs/data-pipeline.md) and [maintenance notes](docs/maintenance.md).
 
-## For contributors
+## How it works
 
 Python, FastAPI and Jinja2 load data, calculate rankings and render the dashboard. JavaScript handles browser interactions and local saves. Edit the source files, then run `python app.py build` to regenerate `index.html`.
 
@@ -166,14 +166,14 @@ The browser suites use temporary profiles and synthetic records. The final comma
 
 ## Distribution scope
 
-**The full research dashboard is for local use while redistribution rights remain unresolved.** Keep the source repository, research archives, screenshots and Git history private. See the [source review](docs/sources.md) before sharing any build.
+The repository and dashboard are public. Pages currently serves the root of `main`. A push to that branch can update the site without passing the manual release checks. **Data redistribution review is still open.** See the [source review](docs/sources.md) before sharing any build.
 
 Run `python release.py` to create `dist/os-buddy-preview.zip` for local review. Extract the whole archive before opening `index.html`. The full release check, `python release.py --check-public`, remains blocked pending clearance.
 
 The separate [blank package](docs/blank-distribution.json) omits research data and uses its own browser storage. The manual Pages workflow requires the full dashboard review and never substitutes the blank package. See [deployment checks](docs/deployment.md).
 
-## License and community
+## Rights and credits
 
-The [MIT license](LICENSE) covers OS Buddy’s original software. The [data license](DATA_LICENSE.md) covers eligible original documentation and analysis. Third-party material retains its own terms.
+I reserve all rights in my new original work after [`b1eb907`](https://github.com/isatyam18/os_buddy/tree/b1eb9073b5d10de52446790bcd934e09d8c93951), unless stated otherwise. Earlier MIT and CC BY 4.0 grants remain in effect for the material they covered. Third-party sources keep their own terms.
 
-[Contributing guide](CONTRIBUTING.md) · [Architecture](docs/architecture.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Report a security issue privately](SECURITY.md)
+[Software notice](LICENSE) · [Documentation and data](DATA_LICENSE.md) · [Source credits](ATTRIBUTIONS.md) · [Architecture](docs/architecture.md) · [Personal roadmap](ROADMAP.md) · [Security](SECURITY.md)

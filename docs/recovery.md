@@ -7,4 +7,4 @@
 5. If two tabs edited the same item, export both copies and reconcile manually. Retry only after resolving the storage issue. A stale revision is rejected.
 6. For quota errors, free browser space without clearing OS Buddy. For a size limit, export before removing old records. Use an encrypted backup when possible.
 
-History is bounded by saves, not days. A profile change may clear local history. Browser data removal and server deletion are separate. Keep independent backups.
+History retains up to four prior saves. A profile change may clear local history. Browser data removal and server deletion are separate. Keep independent backups.

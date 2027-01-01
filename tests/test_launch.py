@@ -126,32 +126,27 @@ class Launch(unittest.TestCase):
                 signals("Loading", "funding", key)
 
     def test_release_gate(self):
-        from release import PUBLIC, SOURCES, require_review, review_digest
+        from release import PUBLIC, SOURCES, payload_digest, require_review
 
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            (root / "index.html").write_text("changed", encoding="utf8")
-            with self.assertRaises(ValueError):
-                require_review(root, {"digest": None, "decisions": {}})
-            for name in PUBLIC:
-                (root / name).parent.mkdir(exist_ok=True, parents=True)
-                (root / name).write_text("fixture", encoding="utf8")
-            decision = {
-                "digest": review_digest(root),
-                "decisions": {
-                    key: {
-                        "decision": "removed",
-                        "evidence": "synthetic fixture",
-                        "reviewer": "test",
-                        "date": "2025-01-01",
-                    }
-                    for key in SOURCES
-                },
-            }
-            require_review(root, decision)
-            (root / "index.html").write_text("new edition", encoding="utf8")
-            with self.assertRaises(ValueError):
-                require_review(root, decision)
+        payload = {name: b"fixture" for name in ("index.html", *PUBLIC)}
+        with self.assertRaises(ValueError):
+            require_review(payload, {"digest": None, "decisions": {}})
+        decision = {
+            "digest": payload_digest(payload),
+            "decisions": {
+                key: {
+                    "decision": "removed",
+                    "evidence": "synthetic fixture",
+                    "reviewer": "test",
+                    "date": "2025-01-01",
+                }
+                for key in SOURCES
+            },
+        }
+        require_review(payload, decision)
+        payload["index.html"] = b"new edition"
+        with self.assertRaises(ValueError):
+            require_review(payload, decision)
 
     def test_season(self):
         report: dict = dict(

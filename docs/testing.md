@@ -1,8 +1,9 @@
 # Verification
 
-Use a development environment with the single runtime requirements file. The checks workflow lists the optional development tools and their versions.
+Start in the [project environment](../README.md#run-the-python-app). Install Chrome and Node.js. The [checks workflow](../.github/workflows/checks.yml) pins the development tools. Run these commands from the project root in PowerShell.
 
 ```powershell
+python -m pip install coverage==7.15.2 mypy==1.16.1 ruff==0.17.0
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy
@@ -21,7 +22,7 @@ python tests/browser_server.py
 
 Use Chrome by default. For Playwright Firefox or WebKit install the engine and set `OSB_BROWSER` to `firefox` or `webkit`. Browser profiles and fixtures are synthetic. Benchmark timings include rendering and layout in a private workspace, excluding network and disk. Compare repeated runs on the same machine.
 
-Before public use, check real phones, keyboard-only navigation, screen readers, zoom, storage-denial recovery and configured OAuth with a dedicated test account. Review public-package contents separately.
+Check zoom, keyboard-only navigation and blocked storage separately. The tests compare the checked-in offline page with a fresh render before packaging.
 
 ## Manual checks still required
 

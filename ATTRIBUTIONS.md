@@ -1,6 +1,6 @@
 # OS Buddy credits and sources
 
-OS Buddy contributors created the planner, scoring implementation and original analysis. This independent project does not speak for any listed program. A source link identifies where information came from. It does not establish permission to republish the source.
+OS Buddy is a personal project by [@isatyam18](https://github.com/isatyam18). This independent project does not speak for any listed program. A source link identifies where information came from. It does not establish permission to republish the source.
 
 ## Program information
 
@@ -27,7 +27,7 @@ OS Buddy contributors created the planner, scoring implementation and original a
 - [yashisrani’s program directory](https://github.com/yashisrani/List-of-OpenSource-Programs) and [satwiksps’s GSoC proposal archive](https://github.com/satwiksps/GSoC_archive_2026) helped identify research leads. Authors retain rights to their proposals.
 - The Python app uses [FastAPI](https://github.com/fastapi/fastapi), [Jinja](https://github.com/pallets/jinja), [Uvicorn](https://github.com/encode/uvicorn) and [HTTPX](https://github.com/encode/httpx). These packages are installed separately and retain their own licenses.
 
-For a missing credit or incorrect source, open an issue in the [OS Buddy repository](https://github.com/isatyam18/os_buddy) with the relevant program, year, public source and requested correction. Omit private or sensitive information.
+For each correction, record the program, year, public source and change in the local review record. Keep private messages and personal information out of the record.
 
 ## Adaptations and original notices
 

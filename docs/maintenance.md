@@ -1,17 +1,11 @@
-# Contributing to OS Buddy
+# Personal maintenance notes
 
-Follow the [code of conduct](CODE_OF_CONDUCT.md). Use the [security policy](SECURITY.md) for vulnerability reports.
+I use these steps to update the dataset and rebuild OS Buddy. Start with the [local setup](../README.md#run-the-python-app) and use synthetic records when testing. Keep private notes and credentials outside the project. Record sources and license requirements in [Attributions](../ATTRIBUTIONS.md).
 
-Submit only work you have the right to share under the [code license](LICENSE) or [documentation and data terms](DATA_LICENSE.md), as applicable. Add new sources and required credits to [Attributions](ATTRIBUTIONS.md). Flag any unclear permissions for review before including external content.
+## Where to start
 
-Start with the [Python setup](README.md). Work on a small change and use synthetic examples. Keep private notes, backups, tokens and exports out of the project.
+Use the [source map](../README.md#how-it-works) and [architecture guide](architecture.md) to locate the code. Edit templates and Python sources, then rebuild the generated `index.html` with `python app.py build`. Use UTC timestamps ending in Z for exact event times and YYYY-MM-DD for date-only events.
 
-## Project map
-
-- `app.py` reads JSON and renders shared templates for FastAPI and the offline build. The Python server also exposes public search through `github_search.py`.
-- `discovery.py` prepares skill tags. Edit `templates/tools.html`, `css/tools.css` and `js/tools.js` for Explore, GitHub and Calendar. Check official dates before changing `data/events.json`. Use UTC timestamps ending in Z for precise times or YYYY-MM-DD for date-only events.
-- `ranking.py` calculates program scores, ties and shared paid routes.
-- `templates/` contains the page shell, dashboard and community cards. The generated `index.html` is included for offline use.
 - `data/routes.json` maps program IDs to the display name, tracker title, category and notes. Keep tracker titles aligned with `programs.json` and `funding.json`.
 - `data/historyData.json` holds yearly source links. `listings.json` contains program project counts. `catalog.json` and `snapshot.json` supply the original research directory and GSoC evidence. `projectSamples.json` supplies non-GSoC repository samples.
 - `data/plan.json` and `schema.json` define the starting plan and form fields.
@@ -29,13 +23,13 @@ The script recognizes identifiers from existing source links. New candidates nee
 
 ## Annual data review
 
-Run `python updates.py --year 2026` to refresh [all 14 program views](README.md#refresh-all-14-program-tabs). Append `--watch` for a daily check while the command stays open. Ctrl+C stops it. Look in Community or `.agent/updates.json`. Reopen Community after each refresh.
+Run `python updates.py --year 2026` to refresh [all 14 program views](../README.md#refresh-all-14-program-tabs). Append `--watch` for a daily check while the command stays open. Ctrl+C stops it. Look in Community or `.agent/updates.json`. Reopen Community after each refresh.
 
 `updates.py` combines annual and current records. `program_sources.py` defines coverage labels, additional parsers and LFX pagination. Keep coverage keys aligned with `data/routes.json`. Haskell shares the GSoC response. Open Mainframe shares the LFX catalog. An incomplete directory must not replace the previous successful data. Check candidates, missing names and aliases against source pages before editing rankings or dates. The latest report keeps one selected year at a time.
 
 Use synthetic responses in `tests/test_updates.py` when changing parsers. After a real refresh, set `OSB_TEST_ROSTERS=1` in the browser test environment to check all 14 panels on the running local server.
 
-Community contributors can export a correction JSON file. Review its source, year, name and proposed change manually. Never import arbitrary files directly into the dataset. Credit a public handle only with its owner's consent.
+The Community tab exports local corrections as JSON. Review its source, year, name and proposed change manually. Never import arbitrary files directly into the dataset. Credit a public handle only with its owner's consent.
 
 ## Review format
 
@@ -68,21 +62,9 @@ Preview with `python review.py preview .agent/changes.json`. Apply an individual
 
 For a cycle rollover, update the reviewed comparison end in `cycle.py`, check three-year links, archive metrics, event dates, funding provenance and overlay years together. Keep the 219-entry archive and data/legacy.json fixed. The Directory displays reviewed program ranks alongside the archive. Verify new public claims against primary sources.
 
-## Local release review
-
-Python handles OAuth and SQLite in `accounts.py`, repository samples in `activity.py` and roster refreshes in `updates.py`. Edit `templates/workspace.html`, `js/workspace.js` and `css/workspace.css` for the five new views.
-
-After building and testing, run `python release.py`. The preview at `dist/os-buddy-preview.zip` includes the generated page, allowlisted scripts and styles, the ranking guide, license notices and attributions. Extract it before opening the page. Live services require Python. Check data redistribution rights and security before any public release. The archive command publishes nothing.
-
 ## Verification
 
-Install the app and test dependencies with `python -m pip install -r requirements.txt`. Run `python app.py build` followed by `python -m unittest discover -s tests -v`. The test suite compares the generated page with the local app.
-
-For the optional quality suite, install the tool versions in `.github/workflows/checks.yml`. Run `ruff check .`, `ruff format --check .`, `mypy`, `python -m coverage run -m unittest discover -s tests` and `python -m coverage report`. The configured coverage floor is 90%. Review Python runtime pins with pip-audit and use npm audit for the browser test lockfile.
-
-The optional browser test needs Node.js, Playwright and Chrome. Run `npm ci --ignore-scripts` then `python tests/browser_server.py` to use a temporary database, or add `--rosters` after refreshing all public sources. Run `node tests/browser.cjs` for the offline page or `node tests/browser.cjs http://127.0.0.1:8000/` for a running local server. Both use synthetic records in a fresh profile and mock the public PR response.
-
-Check keyboard focus, mobile layout, missing data, ties, filtering, saved entries and recovery from a backup. Report broken links with the affected program and year.
+Run the [local checks](testing.md) with synthetic records. The coverage floor is 90%. Review dependency pins and GitHub Actions revisions manually. Run the dependency audits in [checks.yml](../.github/workflows/checks.yml) before changing a pin. Use the [deployment guide](deployment.md) to verify a local package.
 
 ## Activity evidence
 
@@ -93,7 +75,3 @@ python measurements.py example/project --events .agent/events.json --period 2026
 ```
 
 The period includes the opening day and excludes the end day. Supply at least 30 days of follow-up. For an activity review use the standard change fields with kind **activity**. Its value contains PRs, reviews7d, merged30d, start, end and sampleRepo. Include a public source, verify the cohort and preview the changes. Single-repository overrides receive the subproject discount. Keep public discussion and capacity measurements separate. The original raw archive is not bundled.
-
-## Release verification
-
-Use a fresh browser profile. For optional Firefox and WebKit checks install the corresponding Playwright browsers and set OSB_BROWSER to firefox or webkit before running npm test. Test account switching with synthetic profiles. Validate the private-mode warning, keyboard navigation and recovery. Keep CI pins updated through reviewed Dependabot PRs and test the extracted release offline.

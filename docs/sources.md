@@ -1,6 +1,6 @@
 # Distribution review · 28 December 2026
 
-**Full research preview stays private.** This review covers the public data inputs, rendered planner and downloadable bundle. The findings record what the linked notices cover. They do not establish unrestricted rights to an entire dataset. OS Buddy’s [data license](../DATA_LICENSE.md) covers original contributions only. See [credits](../ATTRIBUTIONS.md) for individual source pages.
+**The full public dashboard has unresolved redistribution questions.** This review covers the public data inputs, rendered planner and downloadable bundle. The findings record what the linked notices cover. They do not establish unrestricted rights to an entire dataset. OS Buddy’s [data license](../DATA_LICENSE.md) covers original contributions only. See [credits](../ATTRIBUTIONS.md) for individual source pages.
 
 ## Sources with reuse terms
 
@@ -31,10 +31,10 @@ The blank review in `docs/blank-distribution.json` resolves the four groups by e
 | Directory | Empty catalog, histories, choices and legacy mappings. No roster files. |
 | Events | Empty snapshots and measurements. No event payloads or contributor records. |
 | Programs | Empty routes, funding evidence, rankings and calendar. Resource links remain. |
-| Credits | No research plan, dataset files, copied pages or screenshots. The original MIT notice travels in LICENSE. |
+| Credits | No research plan, dataset files, copied pages or screenshots. LICENSE includes the current rights notice and the original MIT text for previously licensed code. |
 
-The blank renderer in `osbuddy/edition.py` reads the planner schema and contract. The packager in `release.py` checks inventory coverage, the exact asset list, serialized planner data and the reviewed digest before writing the ZIP. Digest inputs include file paths and contents with normalized line endings. ZIP metadata is excluded. The manual workflow uses this edition for preview and release ZIPs. Pages requires the full review. The SHA-256 sidecar checks the resulting ZIP bytes.
+The blank renderer in `osbuddy/edition.py` reads the planner schema and contract. The packager in `release.py` checks inventory coverage, the exact asset list, serialized planner data and the reviewed digest before writing the ZIP. Digest inputs include file paths and contents with normalized line endings. ZIP metadata is excluded. The manual workflow uses this edition for preview and release ZIPs. The manual Pages job requires the full review. Publishing directly from a branch bypasses this check. The SHA-256 sidecar checks the resulting ZIP bytes.
 
 ## Full research preview
 
-Keep the full review in `docs/distribution.json` separate. Each group needs a disposition of `permitted` or `removed`, evidence, a reviewer and a date. Bind those records to the full preview digest only after resolving the issues above. Keep private correspondence out of Git. Review source history and images separately before changing repository visibility.
+Keep the full review in `docs/distribution.json` separate. Each group needs a disposition of `permitted` or `removed`, evidence, a reviewer and a date. Bind those records to the full preview digest only after resolving the issues above. Keep private correspondence out of Git. Review the public history and screenshots separately. The digest covers only packaged files.

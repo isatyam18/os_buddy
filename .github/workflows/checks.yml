@@ -29,7 +29,7 @@ jobs:
       - run: mypy
       - run: python -m coverage run -m unittest discover -s tests
       - run: python -m coverage report
-      - run: python release.py --blank
+      - run: python release.py
       - run: python release.py --blank --check-public
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
@@ -37,8 +37,6 @@ jobs:
       - run: node tests/blank.cjs "$RUNNER_TEMP/blank"
       - run: npm test
       - run: python tests/browser_server.py
-
-
       - run: npx --no-install playwright install --with-deps firefox webkit
 
       - run: npm test

@@ -321,12 +321,6 @@ article h3 {
   font-size: 29px;
   font-weight: bold;
 }
-.routebar {
-  margin-bottom: 22px;
-}
-.routebar button {
-  padding: 8px 10px;
-}
 .proof {
   display: flex;
   gap: 10px;
@@ -367,19 +361,9 @@ h2 {
 button {
   overflow-wrap: anywhere;
 }
-.routebar {
-  gap: 6px;
-}
 @media (max-width: 570px) {
   .stats div {
     min-width: 115px;
-  }
-  .routebar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-  .routebar button {
-    flex: none;
   }
   .tools > * {
     min-width: 100%;
@@ -543,12 +527,6 @@ button:disabled {
 }
 .match details a {
   overflow-wrap: anywhere;
-}
-.routebar {
-  flex-wrap: wrap;
-}
-.routebar button {
-  min-height: 36px;
 }
 @media (max-width: 760px) {
   .stats {

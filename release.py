@@ -44,11 +44,6 @@ PUBLIC = (
 SOURCES = {"directory", "events", "programs", "credits"}
 
 
-def review_digest(root):
-    # Hash extracted content rather than ZIP metadata. Normalize Git line endings.
-    return payload_digest({name: (root / name).read_bytes() for name in ("index.html", *PUBLIC)})
-
-
 def payload_digest(payload):
     digest = hashlib.sha256()
     for name, body in sorted(payload.items()):
@@ -57,7 +52,7 @@ def payload_digest(payload):
     return digest.hexdigest()
 
 
-def require_review(root, review, *, blank_payload=None):
+def require_review(payload, review, *, blank=False):
     decisions = review.get("decisions", {})
     if (
         not isinstance(decisions, dict)
@@ -76,30 +71,28 @@ def require_review(root, review, *, blank_payload=None):
     for entry in decisions.values():
         if date.fromisoformat(entry["date"]) > date.today():
             raise ValueError("Review date must not be in the future")
-    if blank_payload is not None:
+    if blank:
         if review.get("edition") != "blank" or any(
             v["decision"] != "removed" for v in decisions.values()
         ):
             raise ValueError("Expected explicit blank edition exclusions")
-        if set(blank_payload) != {"index.html", "LICENSE", *ASSETS}:
+        if set(payload) != {"index.html", "LICENSE", *ASSETS}:
             raise ValueError("Unexpected blank edition files")
-        page = blank_payload["index.html"].decode()
+        page = payload["index.html"].decode()
         browser = json.loads(page.split('id="planner-data">')[1].split("</script>")[0])
         if browser != blank_context()["browser"] or not browser["emptyEdition"]:
             raise ValueError("Unexpected blank edition data")
-        expected = payload_digest(blank_payload)
     else:
         if review.get("edition", "full") != "full":
             raise ValueError("Wrong review edition")
-        expected = review_digest(root)
-    if review.get("digest") != expected:
+        if set(payload) != {"index.html", *PUBLIC}:
+            raise ValueError("Unexpected full edition files")
+    if review.get("digest") != payload_digest(payload):
         raise ValueError("Preview changed since redistribution review.")
 
 
 def package(dest: Path, blank=False, *, review=None):
     html = templates.get_template("index.html").render(**blank_context()) if blank else render_page()
-    if not blank and html != (ROOT / "index.html").read_text(encoding="utf-8"):
-        raise ValueError("Rebuild index.html before packaging.")
     assets = set(re.findall(r'(?:href|src)="((?:css|js)/[^"]+)"', html))
     if assets != set(ASSETS):
         raise ValueError("Review changed public assets before packaging.")
@@ -114,8 +107,11 @@ def package(dest: Path, blank=False, *, review=None):
     }
     if blank:
         payload["index.html"] = html.encode()
+    elif payload["index.html"].decode("utf8").replace("\r\n", "\n") != html:
+        raise ValueError("Rebuild index.html before packaging.")
+    # Check the exact in-memory files we will archive, even during a concurrent build.
     if review is not None:
-        require_review(ROOT, review, blank_payload=payload if blank else None)
+        require_review(payload, review, blank=blank)
     with ZipFile(temp, "w") as archive:
         for name, body in sorted(payload.items()):
             member = ZipInfo(name)
@@ -140,7 +136,11 @@ def package(dest: Path, blank=False, *, review=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-public", action="store_true")
-    parser.add_argument("--blank", action="store_true", help="Also prepare a local data-free planner")
+    parser.add_argument(
+        "--blank",
+        action="store_true",
+        help="Build both editions locally, or check only the blank edition with --check-public",
+    )
     args = parser.parse_args()
     review = None
     if args.check_public:
@@ -154,6 +154,8 @@ def main():
             raise ValueError("Unreviewed data inputs")
         record = "blank-distribution.json" if args.blank else "distribution.json"
         review = json.loads((ROOT / "docs" / record).read_text(encoding="utf8"))
+        if not isinstance(review, dict):
+            raise ValueError("Expected a distribution review object")
     if not (args.blank and args.check_public):
         digest = package(ROOT / "dist" / "os-buddy-preview.zip", review=review)
         print("Local research preview digest", digest)

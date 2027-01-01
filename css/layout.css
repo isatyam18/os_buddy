@@ -125,9 +125,9 @@ body.dark{
   color-scheme:dark;--canvas:#0e1c26;--paper:#192d39;--rule:#354b57;
   --ink:#f0f7f9;--muted:#b1c7ce;--tint:#1e403f;--green:#83e4c6
 }
-.dark :is(dialog,select,textarea,input,button,.btn,.stats,.compare-scroll,.quick button,.compare-scroll th:first-child){background:var(--paper);color:var(--ink);border-color:var(--rule)}
-.dark button:hover,.dark .quick button:hover{background:var(--tint);color:var(--green)}
-.dark :is(.text-action,.quick span,.stats div,.stats b){color:var(--green)}
+.dark :is(dialog,select,textarea,input,button,.btn,.stats,.compare-scroll,.compare-scroll th:first-child){background:var(--paper);color:var(--ink);border-color:var(--rule)}
+.dark button:hover{background:var(--tint);color:var(--green)}
+.dark :is(.text-action,.stats div,.stats b){color:var(--green)}
 .dark .stats div,.dark .event,.dark .proof{border-color:var(--rule)}
 .dark .hero-copy .text-action{background:transparent;color:#134942}
 .dark .hero-copy .text-action:hover{background:#fff}
@@ -205,7 +205,6 @@ body.dark{
   .monogram{grid-row:span 2}
   #saved{margin-top:13px;padding:12px 16px}
   #programFilters{gap:6px}
-  .routebar{flex-wrap:nowrap;overflow-x:auto;padding:4px}
   #view :is(input,textarea,select){font-size:16px}
   .grid{grid-template-columns:minmax(0,1fr)}
 }

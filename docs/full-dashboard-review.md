@@ -21,14 +21,14 @@ No request has been sent. Keep correspondence private. A provider can only grant
 
 [Program contact](https://developers.google.com/open-source/gsoc/contact) · gsoc-support@google.com
 
-> I maintain OS Buddy, an independent open-source contribution planner. May we publish a free GitHub Pages dashboard that includes organization names, participation years, technology and topic tags, project counts and public resource links from the GSoC archives? Visitors can download the site data and export filtered results. We calculate our own rankings and will credit the sources. We exclude submitted proposals, logos and personal contact details. Please identify applicable terms, attribution requirements, any restricted fields and whether periodic updates are allowed.
+> I maintain OS Buddy, my personal planner for open-source contributions. May I publish a free GitHub Pages dashboard that includes organization names, participation years, technology and topic tags, project counts and public resource links from the GSoC archives? Visitors can download the site data and export filtered results. I calculate my own rankings and will credit the sources. I exclude submitted proposals, logos and personal contact details. Please identify applicable terms, attribution requirements, any restricted fields and whether periodic updates are allowed.
 
 ### GSoC Organizations API
 
 [API contact](https://api.gsocorganizations.dev/) · contact@gsocorganizations.dev
 
-> May OS Buddy display, aggregate and redistribute historical organization participation and project counts from your API in a free public GitHub Pages dashboard, including embedded JSON, filtered CSV exports and periodic refreshes? Could you confirm the license for your compilation, any upstream restrictions and the attribution you require? We can link to your service and identify our own modifications.
+> May OS Buddy display, aggregate and redistribute historical organization participation and project counts from your API in a free public GitHub Pages dashboard, including embedded JSON, filtered CSV exports and periodic refreshes? Could you confirm the license for your compilation, any upstream restrictions and the attribution you require? I can link to your service and identify my modifications.
 
 ## Release conditions
 
-Record the evidence or documented replacements for each group in the full review manifest. Rebuild, inspect and bind the reviewed digest using the [deployment procedure](deployment.md). Keep the repository private and verify Pages plan eligibility separately. Never reuse the blank digest for a full site.
+Record the evidence or documented replacements for each group in the full review manifest. Rebuild, inspect and bind the reviewed digest using the [deployment procedure](deployment.md). The source repository and Pages site are public. Existing publication does not resolve these questions. Review the deployed content and remove or replace material without sufficient permission. Never reuse the blank digest for a full site.

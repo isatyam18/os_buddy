@@ -1,13 +1,14 @@
-# Maintenance roadmap
+# Personal roadmap
 
-## Local preview
+## Current dashboard
 
-The dashboard, discovery, board, progress and appearance updates are available locally. Run the [interface tests](README.md#test-the-interface-locally) after rebuilding. Check real phones, keyboard-only navigation and assistive technology before public release.
+The [live dashboard](https://isatyam18.github.io/os_buddy/) serves the static build. GitHub search and SQLite sync require the Python app. Run the [interface tests](README.md#test-the-interface-locally) after rebuilding. Check real phones, keyboard-only navigation and assistive technology before each release.
 
-## Before public distribution
+## Release priorities
 
+- Move Pages from branch publishing to the [reviewed workflow](docs/deployment.md) after clearing the full package.
 - Resolve the remaining [source register](docs/sources.md) decisions and remove any material without established permission.
-- Validate a fresh checkout in CI. Enable private reporting, protected environments and branch checks.
+- Validate a fresh checkout in CI. Check security reporting and deployment protections.
 - Test optional OAuth with dedicated accounts, two browser profiles and a backed-up test database.
 
 ## Each cycle

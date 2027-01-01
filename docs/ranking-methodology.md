@@ -43,4 +43,4 @@ Live repository samples do not rewrite historical PR evidence. Activity uses Git
 
 Only programs with a documented stipend route and verified three-year records qualify. OS Buddy matches exact community names or an explicit community mapping, including GNOME and GNOME Foundation. Each program counts at most once. A parent foundation and a related project do not automatically match. Each button opens the relevant program and its own evidence.
 
-The separate 219-entry Directory retains its earlier weights, four-year funding history, 2025–26 capacity calculation and personal trial scores. Its in-app explanation describes that model. Those legacy totals do not feed the program rankings.
+The Directory combines 183 GSoC 2026 organizations, 35 company projects and one cloud practice entry. This 219-entry archive retains its earlier weights, four-year funding history, 2025–26 capacity calculation and personal trial scores. Its in-app explanation describes that model. Those legacy totals do not feed the program rankings.

@@ -82,6 +82,10 @@ class PlannerTests(unittest.TestCase):
             page = client.get("/")
             self.assertEqual(page.status_code, 200)
             self.assertEqual(page.text, (app.ROOT / "index.html").read_text(encoding="utf8"))
+            credits = client.get("/ATTRIBUTIONS.md")
+            self.assertEqual(credits.status_code, 200)
+            self.assertEqual(credits.content, (app.ROOT / "ATTRIBUTIONS.md").read_bytes())
+            self.assertTrue(credits.headers["content-type"].startswith("text/plain"))
             for url in ("/js/dashboard.js", "/css/site.css", "/docs/ranking-methodology.md"):
                 self.assertEqual(client.get(url).status_code, 200)
             for url in ("/.agent/memory.md", "/.git/config", "/app.py", "/data/catalog.json"):

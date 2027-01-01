@@ -228,6 +228,11 @@ def methodology():
     return FileResponse(ROOT / "docs/ranking-methodology.md", media_type="text/plain")
 
 
+@app.get("/ATTRIBUTIONS.md")
+def attributions():
+    return FileResponse(ROOT / "ATTRIBUTIONS.md", media_type="text/plain")
+
+
 @app.get("/health")
 def health():
     return {"ok": True, "responses": dict(COUNTS), "cache_hits": cached_page.cache_info().hits}

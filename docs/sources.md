@@ -24,7 +24,7 @@
 
 ## Reviewed blank release
 
-The [blank review](blank-distribution.json) resolves the four groups by exclusion for this package only. No external permission was inferred from public access. The [inventory](source-inventory.json) maps each group to local files.
+The blank review in `docs/blank-distribution.json` resolves the four groups by exclusion for this package only. No external permission was inferred from public access. The inventory in `docs/source-inventory.json` maps each group to local files.
 
 | Group | Verified treatment |
 |---|---|
@@ -33,8 +33,8 @@ The [blank review](blank-distribution.json) resolves the four groups by exclusio
 | Programs | Empty routes, funding evidence, rankings and calendar. Resource links remain. |
 | Credits | No research plan, dataset files, copied pages or screenshots. The original MIT notice travels in LICENSE. |
 
-The [blank renderer](../osbuddy/edition.py) reads the planner schema and contract. The [packager](../release.py) checks inventory coverage, the exact asset list, serialized planner data and the reviewed digest before writing the ZIP. Digest inputs include file paths and contents with normalized line endings. ZIP metadata is excluded. The manual workflow accepts only this reviewed edition. The SHA-256 sidecar checks the resulting ZIP bytes.
+The blank renderer in `osbuddy/edition.py` reads the planner schema and contract. The packager in `release.py` checks inventory coverage, the exact asset list, serialized planner data and the reviewed digest before writing the ZIP. Digest inputs include file paths and contents with normalized line endings. ZIP metadata is excluded. The manual workflow uses this edition for preview and release ZIPs. Pages requires the full review. The SHA-256 sidecar checks the resulting ZIP bytes.
 
 ## Full research preview
 
-Keep [the full review](distribution.json) separate. Each group needs a disposition of `permitted` or `removed`, evidence, a reviewer and a date. Bind those records to the full preview digest only after resolving the issues above. Keep private correspondence out of Git. Review source history and images separately before changing repository visibility.
+Keep the full review in `docs/distribution.json` separate. Each group needs a disposition of `permitted` or `removed`, evidence, a reviewer and a date. Bind those records to the full preview digest only after resolving the issues above. Keep private correspondence out of Git. Review source history and images separately before changing repository visibility.

@@ -10,7 +10,7 @@ You can share and adapt covered material, including commercially. Credit the cre
 
 For example, an adapted chart could use this credit.
 
-> Adapted from [OS Buddy](https://github.com/isatyam18/os-buddy) by OS Buddy contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered to stipend programs and recalculated the weights.
+> Adapted from [OS Buddy](https://github.com/isatyam18/os_buddy) by OS Buddy contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Filtered to stipend programs and recalculated the weights.
 
 ## Scope and exceptions
 

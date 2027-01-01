@@ -30,19 +30,27 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - id: version
         run: python -c "from osbuddy import VERSION; print('tag=v'+VERSION)" >> "$GITHUB_OUTPUT"
+      - name: Check full research package for Pages
+        if: inputs.destination == 'pages'
+        run: |
+          test "${{ vars.OSB_PUBLICATION == 'enabled' }}" = true
+          python release.py --check-public
+          cd dist
+          sha256sum -c os-buddy-preview.zip.sha256
+          python -m zipfile -e os-buddy-preview.zip "$RUNNER_TEMP/site"
       - run: python release.py --blank --check-public
+        if: inputs.destination != 'pages'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: inputs.destination != 'pages'
         with:
           name: preview
           path: |
             dist/os-buddy-blank.zip
             dist/os-buddy-blank.zip.sha256
-      - run: python -m zipfile -e dist/os-buddy-blank.zip site
-        if: inputs.destination == 'pages'
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: inputs.destination == 'pages'
         with:
-          path: site
+          path: ${{ runner.temp }}/site
   pages:
     needs: package
     if: inputs.destination == 'pages' && vars.OSB_PUBLICATION == 'enabled'

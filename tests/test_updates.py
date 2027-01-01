@@ -129,3 +129,15 @@ class PublicData(unittest.TestCase):
                         z.read(name), (Path(__file__).resolve().parents[1] / name).read_bytes()
                     )
                 self.assertIsNone(z.testzip())
+                page = z.read("index.html").decode()
+                self.assertIn('href="ATTRIBUTIONS.md"', page)
+                data = json.loads(page.split('id="planner-data">')[1].split("</script>")[0])
+                self.assertFalse(data.get("emptyEdition"))
+                self.assertEqual(len(data["catalog"]), len(read_data("catalog")))
+                self.assertEqual(set(data["routes"]), set(read_data("routes")))
+                self.assertGreater(data["coverage"], 0)
+                self.assertEqual(sum(c["rank"] is not None for c in data["choices"]), data["coverage"])
+                self.assertEqual(
+                    sum(bool(c.get("slug")) for c in data["catalog"]),
+                    len([s for s in data["snapshot"] if s.get("profile")]),
+                )

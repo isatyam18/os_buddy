@@ -1,15 +1,24 @@
+import asyncio
+import io
+import json
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 from urllib.parse import parse_qs, urlsplit
 
 import httpx
 from fastapi.testclient import TestClient
 
-import accounts
-from activity import summarize
 from app import app
+from osbuddy import accounts, activity
+from osbuddy.activity import summarize
+from osbuddy.cycle import read
+from osbuddy.storage import TABLES, validate
+from scripts import measurements
+from scripts.measurements import aggregate
 
 
 class Workspace(unittest.TestCase):
@@ -58,7 +67,7 @@ class Workspace(unittest.TestCase):
                 return httpx.Response(200, json=profile)
 
             with patch(
-                "accounts.httpx.Client",
+                "osbuddy.accounts.httpx.Client",
                 side_effect=lambda **kw: real_client(transport=httpx.MockTransport(serve), **kw),
             ):
                 response = browser.get(callback, follow_redirects=False)
@@ -83,7 +92,7 @@ class Workspace(unittest.TestCase):
         self.client.post("/api/logout")
         self.assertFalse(self.client.get("/api/snapshot").json()["connected"])
 
-    @patch("accounts.identity", return_value=("github:42", "example"))
+    @patch("osbuddy.accounts.identity", return_value=("github:42", "example"))
     def test_account_sync_and_callback_replay(self, identity):
         for i, browser in enumerate([self.client, self.browser()]):
             url = browser.post("/api/login").json()["url"]
@@ -129,7 +138,7 @@ class Workspace(unittest.TestCase):
             "/.os_buddy/planner.sqlite3",
             "/accounts.py",
             "/.agent/updates.json",
-            "/dist/os-buddy-preview.zip",
+            "/docs/distribution.json",
         ):
             self.assertEqual(self.client.get(path).status_code, 404)
         self.assertEqual(
@@ -138,3 +147,143 @@ class Workspace(unittest.TestCase):
         response = self.client.get("/")
         self.assertIn("frame-ancestors 'none'", response.headers["content-security-policy"])
         self.assertEqual(response.headers["content-encoding"], "gzip")
+
+
+class ActivityAndDates(unittest.TestCase):
+    def test_dates(self):
+        for row in read("events"):
+            self.assertTrue(row["source"].startswith("https://"))
+            self.assertTrue(row["checked"])
+        for day in ["2027-02-30", "2027-1-01", "20270210"]:
+            with self.assertRaises(ValueError):
+                validate(
+                    {
+                        **{k: [] for k in TABLES},
+                        "version": 2,
+                        "sessions": [dict(day=day, hours=1, work="x")],
+                    }
+                )
+
+    def test_cohort(self):
+        start = datetime(2026, 1, 1, tzinfo=UTC)
+        end = start + timedelta(days=90)
+        row = dict(
+            repo="example/demo",
+            number=1,
+            created_at=start.isoformat(),
+            first_peer_review=(start + timedelta(days=7)).isoformat(),
+            merged_at=None,
+            bot=False,
+        )
+        self.assertEqual(
+            aggregate([row], start, end, end + timedelta(days=30)), dict(PRs=1, reviews7d=1, merged30d=0)
+        )
+        with self.assertRaises(ValueError):
+            aggregate([row], start, end, end)
+        with self.assertRaises(ValueError):
+            aggregate([row, row], start, end, end + timedelta(days=31))
+
+    def test_coalesce_and_partial(self):
+        async def run():
+            query = activity.Activity(target="demo/partial")
+            req = httpx.Request("GET", "https://example.org")
+            item = dict(
+                number=1,
+                state="open",
+                merged_at=None,
+                user=dict(login="dev", type="User"),
+                created_at=datetime.now(UTC).isoformat(),
+            )
+            mock = AsyncMock(
+                side_effect=[
+                    httpx.Response(200, request=req, json=[item]),
+                    httpx.Response(429, request=req),
+                ]
+            )
+            with patch("osbuddy.activity.httpx.AsyncClient.get", mock):
+                a, b = await asyncio.gather(activity.activity(query), activity.activity(query))
+            self.assertEqual(a, b)
+            self.assertEqual(mock.await_count, 2)
+            self.assertTrue(a["partial"])
+            self.assertEqual(a["review_sample"], 0)
+
+        asyncio.run(run())
+
+
+class MeasurementBoundaries(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(redirect_stdout(io.StringIO()))
+
+    def test_rolling_measurements_and_failure(self):
+        with patch(
+            "scripts.measurements.activity",
+            return_value=dict(checked="2026-01-01", total=4, rate=1, hours=3),
+        ) as call:
+
+            def collect():
+                return asyncio.run(measurements.rolling("demo/test", 90, self.root))
+
+            first = collect()
+            second = collect()
+            self.assertEqual(second["previous"]["total"], first["total"])
+            call.side_effect = httpx.ReadTimeout("timeout")
+            with self.assertRaises(httpx.ReadTimeout):
+                collect()
+            self.assertEqual(len(list(self.root.rglob("*.json"))), 2)
+
+    def test_cohort_boundaries(self):
+        start = datetime(2026, 1, 1, tzinfo=UTC)
+        end = start + timedelta(days=90)
+
+        def aggregate(rows):
+            return measurements.aggregate(rows, start, end, end + timedelta(days=30))
+
+        row = dict(
+            repo="demo/test",
+            number=1,
+            created_at=start.isoformat(),
+            bot=False,
+            first_peer_review=(start + timedelta(days=7)).isoformat(),
+            merged_at=(start + timedelta(days=30)).isoformat(),
+        )
+        self.assertEqual(
+            aggregate(
+                [
+                    row,
+                    row | {"number": 2, "created_at": end.isoformat()},
+                    row | {"number": 3, "bot": True},
+                ]
+            ),
+            dict(PRs=1, reviews7d=1, merged30d=1),
+        )
+        for rows in [[row, row], [row | {"merged_at": (start - timedelta(seconds=1)).isoformat()}]]:
+            with self.assertRaises(ValueError):
+                aggregate(rows)
+
+    def test_event_import_uses_utc_and_one_repository(self):
+        sample = self.root / "sample.json"
+        sample.write_text(
+            json.dumps(
+                [
+                    dict(
+                        repo="demo/test",
+                        number=1,
+                        created_at="2026-01-01T00:05:00Z",
+                        merged_at=None,
+                        first_peer_review=None,
+                        bot=False,
+                    )
+                ]
+            )
+        )
+        cmd = ["measurements.py", "demo/test", "--events", str(sample)]
+        with patch("sys.argv", cmd), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            measurements.main()
+        cmd += ["--period", "2026-01-01T05:30:00+05:30", "2026-04-01", "2026-05-01"]
+        with patch("sys.argv", cmd), redirect_stdout(io.StringIO()) as output:
+            measurements.main()
+            self.assertEqual(json.loads(output.getvalue())["PRs"], 1)
+        cmd[1] = "other/repo"
+        with patch("sys.argv", cmd), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            measurements.main()

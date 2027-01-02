@@ -118,7 +118,7 @@ kbd{position:absolute;right:12px;pointer-events:none;color:var(--muted);border:1
 #view .grade,#view .rank{background:var(--canvas)}
 #view .grade strong,.rank .row:first-child{color:var(--green)}
 footer{border-color:var(--rule);font-size:13px}
-footer .sub{margin-top:14px}
+#backups .links{display:flex;flex-wrap:wrap;gap:12px}
 footer .links{gap:12px}
 
 body.dark{

@@ -127,7 +127,7 @@ function dashboardPlus(root){
 }
 function goalAction(){
   const n=ui.objectives.indexOf(data.setup?.objective);
-  if(n===1)return go(emptyEdition?'Plan':'gs');
+  if(n===1)return go('gs');
   if(n===2){go('Explore');$('paidPick').value='100';showChoices();window.scrollTo(0,0);return;}
   if(n===3||n===4)return go(n===3?'Progress':'Contributions');
   issueSearch('');
@@ -256,7 +256,7 @@ function reportData(n){
 function transparency(){
   panel('Data & methodology',`<p>Historical participation · ${cycle.end-2}–${cycle.end}. Check each program’s current eligibility and closing date before applying.</p>
   <p>Activity is sampled. It cannot establish mentor identity, response guarantees or your chance of selection. Missing data is not a zero. Funding applies only under the linked program or listing terms.</p>
-  ${emptyEdition?'No research dataset is bundled.':methodology('gs')}
+  ${methodology('gs')}
   <details><summary>Funding sources and review dates</summary>${Object.entries(fundingEvidence).map(([id,e])=>'<p>'+link(e.source,esc(routes[id]?.[0]||id))+' · '+esc(e.checked||'Unknown')+'</p>').join('')}</details>
   <button onclick="reportData()">Prepare a local correction</button>`);
 }

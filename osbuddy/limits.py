@@ -1,16 +1,15 @@
 """Bound request bodies and per-process work without recording identifiers or payloads."""
 
 import logging
-from collections import Counter, defaultdict, deque
+from collections import defaultdict, deque
 from threading import Lock
 from time import monotonic
 
 from starlette.responses import JSONResponse
 
-from storage import RULES
+from osbuddy.storage import RULES
 
 LOG = logging.getLogger("uvicorn.error")
-COUNTS: Counter = Counter()
 BUDGET = {
     "activity": 4,
     "github": 10,
@@ -40,7 +39,6 @@ class RequestLimits:
             return await self.app(scope, receive, send)
 
         async def reject(status, message):
-            COUNTS[status] += 1
             return await JSONResponse(
                 {"detail": message},
                 status_code=status,
@@ -87,7 +85,6 @@ class RequestLimits:
         async def record(message):
             if message["type"] == "http.response.start":
                 status = message["status"]
-                COUNTS[status] += 1
                 if status >= 500:
                     LOG.warning("OS Buddy %s returned %d", endpoint, status)
             await send(message)

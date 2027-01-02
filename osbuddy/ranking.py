@@ -3,7 +3,7 @@
 from math import floor
 from statistics import mean
 
-from cycle import END, read
+from osbuddy.cycle import END, read
 
 WEIGHTS = {"funding": 0, "competition": 20, "response": 25, "merge": 30, "capacity": 25}
 LABELS = {

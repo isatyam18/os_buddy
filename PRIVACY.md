@@ -22,7 +22,7 @@ Set `OSB_DATA_KEY` to a persistent Fernet key through a trusted secret manager *
 
 ### Optional GitHub setup
 
-The app works without credentials. To enable sign-in, configure a GitHub OAuth app for the local server, using `http://127.0.0.1:8000/auth/callback` as the callback. Set `OSB_GITHUB_CLIENT_ID` and `OSB_GITHUB_CLIENT_SECRET` in the server process using a trusted secret manager. Restart Python and use the same host and port. Never put credentials in the project, browser or static bundle.
+The app works without credentials. To enable sign-in, configure a GitHub OAuth app for the local server, using `http://127.0.0.1:8000/auth/callback` as the callback. Set `OSB_GITHUB_CLIENT_ID` and `OSB_GITHUB_CLIENT_SECRET` in the server process using a trusted secret manager. Restart Python and use the same host and port. Never put credentials in the project, browser or static site.
 
 Sign-in uses [GitHub’s OAuth flow](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) with a one-use state and PKCE. It requests no additional scopes. The server uses the token for identity lookup and discards it. It stores a GitHub ID and session login. No tracker data is sent to GitHub for sync.
 
@@ -45,3 +45,14 @@ External links open third-party websites. Check their policies before sharing in
 The browser stores the last backup request time in localStorage outside private mode. Clear browser data removes this timestamp. Search terms remain local. Shared project links contain a public program ID and community name. A local file URL can include a private folder path. Do not share it.
 
 **Download server copy** exports an unencrypted snapshot. **Keep local edits for next save** changes the revision and profile association after confirmation. Check the account before saving. Replacing an existing server copy requires another explicit action.
+
+## Recovery and conflicts
+
+1. Stop editing in other tabs. Export any unsynced work first.
+2. Open the storage indicator and select **Storage & recovery**. The current workspace and the stored copy can differ. Both exports here are plain JSON.
+3. If initialization failed, export the stored copy as-is. Default records on screen are temporary. Keep the original file private.
+4. Inspect the counts of a prior save. Restore only when ready to replace your workspace and unfinished drafts. Use Sync separately for server history.
+5. If two tabs edited the same item, export both copies and reconcile manually. Retry only after resolving the storage issue. A stale revision is rejected.
+6. For quota errors, free browser space without clearing OS Buddy. For a size limit, export before removing old records. Use an encrypted backup when possible.
+
+History retains up to four prior saves. A profile change may clear local history. Browser data removal and server deletion are separate. Keep independent backups.

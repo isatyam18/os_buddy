@@ -77,6 +77,12 @@ async function run(){
       assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,t);
       assert.ok(await p.locator('#view h1').count(),t);
     }
+    const rendered = await p.evaluate(()=>{
+      data.Contributions=Array.from({length:10000},(_,i)=>({title:'Synthetic '+i,uid:'r'+i,stage:'In progress',org:'Example'}));
+      go('Contributions');
+      return document.querySelectorAll('article').length;
+    });
+    assert.ok(rendered>0 && rendered<=24);
     assert.deepEqual(errors,[]);
     console.log(engine+' planner workflows passed');
   }finally{await browser.close();}

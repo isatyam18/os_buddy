@@ -4,7 +4,7 @@ function openProjectLink() {
   const target = new URLSearchParams(location.hash.slice(1)).get('project');
   if (!target) return;
   const match = allMatches().find(({id,i}) => pickKey(id,i) === target);
-  if (!match) { $('results').textContent = 'Project unavailable in this edition.'; return; }
+  if (!match) { $('results').textContent = 'Project unavailable.'; return; }
   openingLink = true;
   try { openMatch(match.id,match.i); } finally { openingLink = false; }
 }
@@ -55,7 +55,7 @@ $('global').oninput = function () {
     out.append(b);
   }
   for(const name of ui.pages)result('Page · '+name+(name==='Organizations'?' / Directory':''),()=>go(name));
-  for(const [label,fn] of [['Log contribution',()=>go('Contributions',-1)],['Add session',()=>{go('Progress');$('duration').focus();}],['Export backup',()=>{$('backupBtn').focus();closeSearch();}],['Preferences',()=>{go('Dashboard');personalize();}],['Data and methodology',()=>{closeSearch();transparency();}]])result('Action · '+label,fn);
+  for(const [label,fn] of [['Log contribution',()=>go('Contributions',-1)],['Add session',()=>{go('Progress');$('duration').focus();}],['Export backup',openBackups],['Preferences',()=>{go('Dashboard');personalize();}],['Data and methodology',()=>{closeSearch();transparency();}]])result('Action · '+label,fn);
   for(const i of recent)result('Recent · '+choices[i].name,()=>openMatch(choices[i].id,choices[i].index));
   for(const [k,r] of Object.entries(routes)) result(r[0]+' · '+r[1],()=>go(k));
   for(const t of tabs.filter(t=>t!=='Organizations')) data[t].forEach((o,i)=>result(t+' · '+o.title,()=>go(t,i)));
@@ -110,6 +110,11 @@ $('nav').onclick=e=>{
   const target=e.target.closest('button');
   if(target) go(target.dataset.tab);
 };
+function openBackups() {
+  closeMenu();
+  closeSearch();
+  $('backups').showModal();
+}
 function closeMenu() {
   if ($('drawer').open) $('drawer').close();
 }

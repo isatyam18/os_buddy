@@ -21,7 +21,7 @@
     "route": "Program or historical reference",
     "verified": [
       "Unchecked",
-      "Listed for GSoC 2027",
+      "Listed for GSoC {year}",
       "Absent from list",
       "Other program"
     ],

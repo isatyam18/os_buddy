@@ -9,23 +9,22 @@ from urllib.parse import urlsplit
 
 import uvicorn
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-import accounts
-import activity
-from cycle import CYCLE, YEARS
-from cycle import read as read_data
-from discovery import SKILLS, discover
-from evidence import apply_review
-from github_search import router
-from limits import COUNTS, RequestLimits
-from presentation import interface
-from program_sources import COVERAGE, CURRENT
-from ranking import FUNDING, LABELS, WEIGHTS, funding_map, rank_program, shared_paid
+from osbuddy import VERSION, accounts, activity
+from osbuddy.cycle import CYCLE, YEARS
+from osbuddy.cycle import read as read_data
+from osbuddy.discovery import SKILLS, discover
+from osbuddy.evidence import apply_review
+from osbuddy.github_search import router
+from osbuddy.limits import RequestLimits
+from osbuddy.presentation import interface
+from osbuddy.program_sources import COVERAGE, CURRENT
+from osbuddy.ranking import FUNDING, LABELS, WEIGHTS, funding_map, rank_program, shared_paid
 
 ROOT = Path(__file__).resolve().parent
 templates = Environment(
@@ -153,6 +152,10 @@ def context(review=None):
         "weights": WEIGHTS,
         "factorNames": LABELS,
     }
+    options = browser["schema"]["Organizations"]["verified"]
+    browser["schema"]["Organizations"]["verified"] = [
+        label.replace("{year}", str(CYCLE["current"])) for label in options
+    ]
     browser["ui"] = interface(browser["schema"])
     browser["choices"] = discover(history, rankings, browser["catalog"])
     browser["programEvents"] = events
@@ -194,6 +197,7 @@ def context(review=None):
         rankings=rankings,
         skills=SKILLS,
         cycle=CYCLE,
+        version=VERSION,
         shared=shared_paid(history, categories),
         weights=WEIGHTS,
         labels=LABELS,
@@ -228,14 +232,26 @@ def methodology():
     return FileResponse(ROOT / "docs/ranking-methodology.md", media_type="text/plain")
 
 
-@app.get("/ATTRIBUTIONS.md")
-def attributions():
-    return FileResponse(ROOT / "ATTRIBUTIONS.md", media_type="text/plain")
+def credits_section(readme: str) -> str:
+    """Extract the final README section for local display and GitHub Pages."""
+    heading = "## Credits and acknowledgements"
+    lines = readme.splitlines()
+    if lines.count(heading) != 1:
+        raise ValueError("Expected one README credits section")
+    body = lines[lines.index(heading) + 1 :]
+    if not any(line.strip() for line in body) or any(line.startswith(("# ", "## ")) for line in body):
+        raise ValueError("README credits must be nonempty and last")
+    return "\n".join([heading, *body]) + "\n"
+
+
+@app.get("/README.md")
+def credits():
+    return PlainTextResponse(credits_section((ROOT / "README.md").read_text(encoding="utf8")))
 
 
 @app.get("/health")
 def health():
-    return {"ok": True, "responses": dict(COUNTS), "cache_hits": cached_page.cache_info().hits}
+    return {"ok": True}
 
 
 @app.get("/api/updates")
@@ -253,7 +269,10 @@ def update_status():
             key: {
                 "complete": group["complete"],
                 "scope": COVERAGE[key],
-                "checks": [c["kind"] + " · " + c["status"] for c in checks if c["program"] == key],
+                "checks": [
+                    {"kind": c["kind"], "status": c["status"], "checked": c.get("checked")}
+                    for c in checks if c["program"] == key
+                ],
                 "funding": group.get("funding", {}),
                 "current": key in CURRENT,
                 "errors": group.get("errors", []),
@@ -275,7 +294,7 @@ def build():
     temporary = target.with_suffix(".html.tmp")
     temporary.write_text(page, encoding="utf-8", newline="\n")
     temporary.replace(target)
-    print("Built index.html. Keep css/, js/ and docs/ alongside it.")
+    print("Built index.html. Keep css/, js/, docs/, README.md and LICENSE alongside it.")
 
 
 if __name__ == "__main__":

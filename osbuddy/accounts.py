@@ -16,9 +16,9 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from starlette.concurrency import run_in_threadpool
 
-import storage
+from osbuddy import storage
 from osbuddy.snapshots import apply_delta, encoded_size
-from storage import TABLES as TABLES
+from osbuddy.storage import TABLES as TABLES
 
 router = APIRouter()
 DB = Path.home() / ".os_buddy" / "planner.sqlite3"

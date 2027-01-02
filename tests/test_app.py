@@ -5,7 +5,7 @@ import unittest
 from fastapi.testclient import TestClient
 
 import app
-from ranking import WEIGHTS, rank_program, shared_paid
+from osbuddy.ranking import WEIGHTS, rank_program, shared_paid
 
 
 class PlannerTests(unittest.TestCase):
@@ -79,14 +79,17 @@ class PlannerTests(unittest.TestCase):
 
     def test_local_app_and_static_site(self):
         with TestClient(app.app) as client:
+            self.assertEqual(client.get("/health").json(), {"ok": True})
             page = client.get("/")
             self.assertEqual(page.status_code, 200)
             self.assertEqual(page.text, (app.ROOT / "index.html").read_text(encoding="utf8"))
-            credits = client.get("/ATTRIBUTIONS.md")
+            credits = client.get("/README.md")
             self.assertEqual(credits.status_code, 200)
-            self.assertEqual(credits.content, (app.ROOT / "ATTRIBUTIONS.md").read_bytes())
+            self.assertTrue(credits.text.startswith("## Credits and acknowledgements"))
+            self.assertIn("Outreachy", credits.text)
+            self.assertNotIn("## Run the Python app", credits.text)
             self.assertTrue(credits.headers["content-type"].startswith("text/plain"))
-            for url in ("/js/dashboard.js", "/css/site.css", "/docs/ranking-methodology.md"):
+            for url in ("/js/dashboard.js", "/css/base.css", "/docs/ranking-methodology.md"):
                 self.assertEqual(client.get(url).status_code, 200)
             for url in ("/.agent/memory.md", "/.git/config", "/app.py", "/data/catalog.json"):
                 self.assertEqual(client.get(url).status_code, 404)

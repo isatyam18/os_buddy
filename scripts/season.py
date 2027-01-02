@@ -2,12 +2,12 @@
 
 import argparse
 import json
+import shutil
 from datetime import UTC, datetime
 from pathlib import Path
-from zipfile import ZipFile
 
-from cycle import END, ROOT, read
-from evidence import apply_review, public_url
+from osbuddy.cycle import END, ROOT, read
+from osbuddy.evidence import apply_review, public_url
 
 
 def packet(year: int, report: dict, write=False, folder: Path = ROOT / ".agent"):
@@ -36,9 +36,10 @@ def packet(year: int, report: dict, write=False, folder: Path = ROOT / ".agent")
     if write:
         target = folder / "seasons" / datetime.now(UTC).strftime("%Y%m%dT%H%M%S%f")
         target.mkdir(parents=True)
-        with ZipFile(target / f"{END}.zip", "x") as archive:
-            for path in sorted((ROOT / "data").glob("*.json")):
-                archive.write(path, path.name)
+        snapshot = target / str(END)
+        snapshot.mkdir()
+        for path in sorted((ROOT / "data").glob("*.json")):
+            shutil.copyfile(path, snapshot / path.name)
         (target / f"{year}-review.json").write_text(json.dumps(output, indent=2), encoding="utf8")
     return output
 
@@ -50,7 +51,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     path = ROOT / ".agent" / "rosters" / f"{args.year}.json"
     if not path.exists():
-        parser.error("Run updates.py --year for the new period first")
+        parser.error("Run python -m scripts.updates --year for the new period first")
     result = packet(args.year, json.loads(path.read_text(encoding="utf8")), args.write)
     for program, group in result.items():
         print(program, sum(r["review"] == "verify" for r in group["previous"]), "possible matches")

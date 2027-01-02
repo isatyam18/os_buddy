@@ -4,8 +4,8 @@ import re
 from datetime import date, datetime, timedelta
 from urllib.parse import urlsplit
 
-from cycle import END, YEARS
-from ranking import CATEGORIES
+from osbuddy.cycle import END, YEARS
+from osbuddy.ranking import CATEGORIES
 
 
 def public_url(value):

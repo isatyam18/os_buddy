@@ -110,15 +110,6 @@ function insights(){
 }
 function enhanceView(){
   const view=$('view');
-  if(emptyEdition&&['Dashboard','Explore','Programs','Organizations'].includes(tab)){
-    view.insertAdjacentHTML('afterbegin','<p class="panel">Blank workspace · no research data included. Use the directory and program tracker to add your own entries.</p>');
-    if(tab==='Dashboard'){
-      view.querySelector('#introGuide').hidden=true;
-      view.querySelector('.shared').hidden=true;
-      view.querySelector('#programList').hidden=true;
-      view.querySelector('.home-tools button').hidden=true;
-    }
-  }
   if(!view.querySelector('h1')){
     const h=document.createElement('h1');h.className='sr-only';h.textContent=tab;view.prepend(h);
   }

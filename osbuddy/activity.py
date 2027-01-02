@@ -10,7 +10,7 @@ import httpx
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from github_search import REPO
+from osbuddy.github_search import REPO
 
 router = APIRouter()
 

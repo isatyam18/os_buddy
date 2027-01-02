@@ -6,8 +6,8 @@ import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from activity import Activity, activity
-from cycle import ROOT
+from osbuddy.activity import Activity, activity
+from osbuddy.cycle import ROOT
 
 
 def aggregate(rows, start, end, observed):

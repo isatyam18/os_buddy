@@ -5,7 +5,7 @@ import httpx
 from fastapi.testclient import TestClient
 
 from app import app, context
-from discovery import repository, skill_tags
+from osbuddy.discovery import repository, skill_tags
 
 SAMPLE = {
     "title": "Check an edge case",
@@ -22,7 +22,7 @@ class SearchTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app.build_middleware_stack())
         self.mock = AsyncMock()
-        stub = patch("github_search.fetch_page", self.mock)
+        stub = patch("osbuddy.github_search.fetch_page", self.mock)
         stub.start()
         self.addCleanup(stub.stop)
 

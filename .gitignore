@@ -22,7 +22,6 @@ exports/
 .aws/
 .cache/
 node_modules/
-dist/
 coverage/
 test-results/
 playwright-report/
@@ -43,5 +42,4 @@ proposal.md
 htmlcov/
 .ruff_cache/
 .mypy_cache/
-*.zip
 *.enc

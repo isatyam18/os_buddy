@@ -26,6 +26,7 @@ LFX = "https://mentorship.linuxfoundation.org/api/programs"
 KDE = "https://mentorship.kde.org"
 DJANGO = "https://djangonaut.space"
 ALIASES = {
+    "cncf": {"the update framework (tuf)": "tuf"},
     "lfdt": {"fabric": "hyperledger fabric", "cacti": "hyperledger cacti"},
     "django": {"django": "django core", "djangocms": "django cms"},
 }

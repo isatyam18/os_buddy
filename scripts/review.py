@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from app import context, templates
-from cycle import ROOT
+from osbuddy.cycle import ROOT
 from osbuddy.maintenance import atomic, writer
 
 FILE = ROOT / "data/reviewed.json"

@@ -10,11 +10,11 @@ from html import unescape
 
 import httpx
 
-from cycle import END, read
-from evidence import apply_review
-from monitor import monitor
+from osbuddy.cycle import END, ROOT, read
+from osbuddy.evidence import apply_review
 from osbuddy.maintenance import atomic, fetch_page, writer
-from program_sources import (
+from osbuddy.monitor import monitor
+from osbuddy.program_sources import (
     COVERAGE,
     CURRENT,
     DJANGO,
@@ -26,11 +26,76 @@ from program_sources import (
     normalize,
     parse,
 )
-from refresh import ROOT, SITE, compare, roster
 
 DEST = ROOT / ".agent" / "updates.json"
 TERMS = ("01-Mar-May", "02-Jun-Aug", "03-Sep-Nov")
-ALIASES = {"cncf": {"the update framework (tuf)": "tuf"}}
+
+
+SITE = "https://summerofcode.withgoogle.com"
+
+
+def roster(rows):
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("Missing roster")
+    result = {}
+    for row in rows:
+        slug, name = row["slug"], row["name"]
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", slug) or slug in result or slug in {".", ".."}:
+            raise ValueError("Invalid or duplicate organization")
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Missing organization name")
+        result[slug] = name
+    return result
+
+
+def compare(years, curated):
+    latest = max(years)
+    common = set.intersection(*(set(items) for items in years.values()))
+    known, review = set(), []
+    for entry in curated:
+        slugs = {url.rstrip("/").split("/")[-1] for urls in entry["refs"].values() for url in urls}
+        known.update(slugs)
+        missing = [year for year, items in years.items() if not slugs.intersection(items)]
+        if missing:
+            review.append({"name": entry["name"], "unmatched_years": missing})
+    candidates = [
+        {
+            "name": years[latest][slug],
+            "sources": [f"{SITE}/programs/{year}/organizations/{slug}" for year in years],
+        }
+        for slug in sorted(common - known)
+    ]
+    return {
+        "counts": {year: len(items) for year, items in years.items()},
+        "curated_matches": len(curated) - len(review),
+        "review": review,
+        "new_candidates": candidates,
+    }
+
+
+def compare_gsoc(end, parser):
+    years = {}
+    try:
+        with httpx.Client(timeout=20, trust_env=False) as client:
+            for year in range(end - 2, end + 1):
+                response = client.get(f"{SITE}/api/program/{year}/organizations/")
+                response.raise_for_status()
+                years[year] = roster(response.json())
+    except (httpx.HTTPError, TypeError, KeyError, ValueError):
+        parser.exit(
+            1,
+            f"Could not verify the {year} roster. Check connectivity and publication dates. No report written.\n",
+        )
+    curated = json.loads((ROOT / "data/historyData.json").read_text(encoding="utf-8"))["gs"]
+    report = compare(years, curated)
+    dest = ROOT / ".agent" / f"gsoc-{end}.json"
+    dest.parent.mkdir(exist_ok=True)
+    atomic(dest, json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    print(report["counts"])
+    print(
+        f"{report['curated_matches']} matched, {len(report['review'])} need review, "
+        f"{len(report['new_candidates'])} new candidates. See .agent/{dest.name}"
+    )
 
 
 def sources(year):
@@ -62,8 +127,7 @@ def extract(program, response):
         names = re.findall(r"(?m)^### +(.+)$", body)
     if not names or any(not s.strip() or len(s) > 240 for s in names):
         raise ValueError("Review roster format")
-    normalized = {name.strip().casefold(): name.strip() for name in names}
-    return {ALIASES.get(program, {}).get(k, k): v for k, v in normalized.items()}
+    return normalize(program, names)
 
 
 def refresh(year, client, dest=DEST, minimum_ratio=0.5):
@@ -128,33 +192,6 @@ def _refresh(year, client, dest, minimum_ratio):
                 report["programs"][key]["sources"][LFX] = normalize(key, programs.get(key, []))
             except (ValueError, AttributeError):
                 fail(key, LFX, "No verified term records or incomplete LFX directory")
-    suggestions = []
-    for key in ("lfx", "mainframe"):
-        group = report["programs"][key]
-        if group["complete"]:
-            group["funding"] = {title: programs["funding"][title] for title in programs[key]}
-    if report["programs"]["mainframe"]["complete"] and year == END:
-        for row in history["mainframe"]:
-            statuses = {
-                status
-                for title, status in report["programs"]["mainframe"]["funding"].items()
-                if re.search(r"\b" + re.escape(row["name"]) + r"\b", title, re.I)
-            }
-            if len(statuses) == 1 and "Unknown" not in statuses:
-                value = statuses.pop()
-                if value != row.get("funding", {}).get("status"):
-                    suggestions.append(
-                        dict(
-                            kind="funding",
-                            program="mainframe",
-                            name=row["name"],
-                            year=year,
-                            value=value,
-                            source="https://mentorship.linuxfoundation.org/programs",
-                            checked=report["checked"][:10],
-                        )
-                    )
-    report["suggestions"] = suggestions
     gs = report["programs"]["gs"]["sources"]
     if gs:
         url, names = next(iter(gs.items()))
@@ -199,6 +236,33 @@ def _refresh(year, client, dest, minimum_ratio):
             known = {o["name"].casefold(): o["name"] for o in history.get(key, [])}
             group["unmatched"] = sorted(known[n] for n in known.keys() - current.keys())
             group["candidates"] = sorted(current[n] for n in current.keys() - known.keys())
+    suggestions = []
+    for key in ("lfx", "mainframe"):
+        group = report["programs"][key]
+        if group["complete"]:
+            group["funding"] = {title: programs["funding"][title] for title in programs[key]}
+    if report["programs"]["mainframe"]["complete"] and year == END:
+        for row in history["mainframe"]:
+            statuses = {
+                status
+                for title, status in report["programs"]["mainframe"]["funding"].items()
+                if re.search(r"\b" + re.escape(row["name"]) + r"\b", title, re.I)
+            }
+            if len(statuses) == 1 and "Unknown" not in statuses:
+                value = statuses.pop()
+                if value != row.get("funding", {}).get("status"):
+                    suggestions.append(
+                        dict(
+                            kind="funding",
+                            program="mainframe",
+                            name=row["name"],
+                            year=year,
+                            value=value,
+                            source="https://mentorship.linuxfoundation.org/programs",
+                            checked=report["checked"][:10],
+                        )
+                    )
+    report["suggestions"] = suggestions
     dest.parent.mkdir(exist_ok=True, parents=True)
     tmp = dest.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, indent=2), encoding="utf8")
@@ -217,14 +281,25 @@ def _refresh(year, client, dest, minimum_ratio):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--year", type=int, default=END)
+    years = cli.add_mutually_exclusive_group()
+    years.add_argument("--year", type=int, default=END)
+    years.add_argument(
+        "--through", type=int, metavar="YEAR", help="Compare three GSoC rosters ending in YEAR"
+    )
     cli.add_argument("--monitor", action="store_true", help="Compare funding and calendar sources")
     cli.add_argument("--minimum-ratio", type=float, default=0.5)
     cli.add_argument("--watch", action="store_true")
     args = cli.parse_args()
+    if args.through is not None:
+        if args.watch or args.monitor or args.minimum_ratio != 0.5:
+            cli.error("--through only compares GSoC rosters")
+        if not 2024 <= args.through <= date.today().year + 1:
+            cli.error("Choose an end year from 2024 through next year.")
+        return compare_gsoc(args.through, cli)
     if not 2024 <= args.year <= date.today().year + 1:
         cli.error("Choose a year from 2024 through next year.")
     while True:
+        checks = []
         with httpx.Client(timeout=20, trust_env=False) as client:
             report = refresh(args.year, client, minimum_ratio=args.minimum_ratio)
             if args.monitor or args.watch:
@@ -237,7 +312,8 @@ def main():
             print(key, len(group["last_good"]["records"]) if group["complete"] else "incomplete")
         print("Review .agent/updates.json. Curated rankings unchanged.", flush=True)
         if not args.watch:
-            raise SystemExit(int(bool(report["failed"])))
+            failed = bool(report["failed"]) or any(c["status"] == "unverified" for c in checks)
+            raise SystemExit(int(failed))
         time.sleep(86400)
 
 

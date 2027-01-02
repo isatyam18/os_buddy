@@ -1,19 +1,27 @@
+import hashlib
+import io
 import json
+import random
 import sqlite3
 import unittest
+from contextlib import redirect_stdout
+from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+import httpx
 from cryptography.fernet import Fernet
 from fastapi.testclient import TestClient
 
-import accounts
-import storage
 from app import app, cached_page, context, read_data, render_page
-from cycle import END
-from ranking import WEIGHTS
-from review import execute
+from osbuddy import accounts, storage
+from osbuddy.cycle import END, YEARS
+from osbuddy.evidence import apply_review
+from osbuddy.ranking import CATEGORIES, WEIGHTS
+from osbuddy.snapshots import apply_delta
+from scripts import review
+from scripts.review import execute
 
 
 def planner():
@@ -211,12 +219,9 @@ class Reliability(unittest.TestCase):
         )
 
     def test_activity_window(self):
-        from datetime import UTC, datetime
         from unittest.mock import AsyncMock
 
-        import httpx
-
-        from activity import cache
+        from osbuddy.activity import cache
 
         cache.clear()
 
@@ -247,7 +252,7 @@ class Reliability(unittest.TestCase):
                 ),
             ]
         )
-        with patch("activity.httpx.AsyncClient.get", pages):
+        with patch("osbuddy.activity.httpx.AsyncClient.get", pages):
             for _ in range(2):
                 result = self.client.post(
                     "/api/activity", json={"target": "demo/project", "days": 180}
@@ -270,3 +275,113 @@ class Reliability(unittest.TestCase):
         hits = cached_page.cache_info().hits
         render_page()
         self.assertGreater(cached_page.cache_info().hits, hits)
+
+
+class ReviewRecovery(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.enterContext(redirect_stdout(io.StringIO()))
+
+    def test_review_recovery_and_conflict(self):
+        target = self.root / "data/reviewed.json"
+        target.parent.mkdir()
+        target.write_text("[]")
+        archive = self.root / "local/reviews"
+        archive.mkdir(parents=True)
+        marker = archive.parent / "pending-review.json"
+        marker.write_text("[]")
+        with self.assertRaises(ValueError):
+            review.execute("apply", [], target, archive)
+        marker.write_text(json.dumps([hashlib.sha256(b"[]").hexdigest()]))
+        review.execute("apply", [], target, archive)
+        self.assertFalse(marker.exists())
+        self.assertTrue((self.root / "index.html").exists())
+        with self.assertRaises(ValueError):
+            review.execute("bad", [], target, archive)
+        with self.assertRaises(ValueError):
+            review.execute("rollback", {}, target, archive)
+
+    def test_evidence_lifecycle(self):
+        history: dict[str, list[dict]] = {"gs": []}
+        events: list[dict] = []
+        url = "https://example.org/"
+
+        def apply(kind, value, year=END):
+            apply_review(
+                history,
+                {"gs": True},
+                events,
+                [
+                    dict(
+                        kind=kind,
+                        program="gs",
+                        name="Example",
+                        year=year,
+                        value=value,
+                        source=url,
+                        checked="2026-12-01",
+                    )
+                ],
+            )
+
+        community = dict(topic="Tools", url=url, refs={str(y): [url] for y in YEARS})
+        for bad in [
+            {},
+            community | {"refs": {}},
+            community | {"refs": dict.fromkeys(community["refs"], [])},
+        ]:
+            with self.assertRaises(ValueError):
+                apply("community", bad)
+        apply("community", community)
+        apply("funding", next(iter(CATEGORIES)))
+        apply("capacity", 12)
+        row = history["gs"][0]
+        self.assertEqual(row["capacity"], 12)
+        sample = dict(
+            PRs=3, reviews7d=2, merged30d=1, start="2026-01-01", end="2026-04-01", sampleRepo=url
+        )
+        for invalid in [
+            {},
+            sample | {"end": "2026-03-31"},
+            sample | {"reviews7d": 4},
+            sample | {"merged30d": True},
+        ]:
+            with self.assertRaises(ValueError):
+                apply("activity", invalid)
+        apply("activity", sample)
+        self.assertEqual(row["activity"]["PRs"], 3)
+        apply("event", f"{END}-01-01")
+        apply("event", f"{END}-01-02T00:00:00Z")
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["previous"], f"{END}-01-01")
+        for kind, value, year in [
+            ("event", "invalid", END),
+            ("capacity", 42, END - 1),
+            ("funding", "invalid", END),
+        ]:
+            with self.assertRaises(ValueError):
+                apply(kind, value, year)
+        apply("retire", True)
+        self.assertFalse(history["gs"])
+        with self.assertRaises(ValueError):
+            apply("retire", True)
+
+
+class SnapshotDeltas(unittest.TestCase):
+    def test_generated_deltas(self):
+        rng = random.Random(1701)
+        for _ in range(100):
+            original = [dict(uid=str(i), title=str(i)) for i in range(rng.randrange(20))]
+            keep = rng.sample(original, rng.randrange(len(original) + 1))
+            added = [dict(uid="added", title="example")]
+            expected = keep + added
+            rng.shuffle(expected)
+            ops = {
+                "order": [r["uid"] for r in expected],
+                "put": added,
+                "remove": [r["uid"] for r in original if r not in keep],
+            }
+            result = apply_delta(
+                {"Contacts": original}, {"meta": {}, "changes": {"Contacts": ops}}, ["Contacts"]
+            )
+            self.assertEqual(result["Contacts"], expected)

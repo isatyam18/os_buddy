@@ -10,8 +10,8 @@ from pathlib import Path
 
 import httpx
 
-from cycle import read
-from evidence import apply_review, public_url
+from osbuddy.cycle import read
+from osbuddy.evidence import apply_review, public_url
 from osbuddy.maintenance import fetch_page
 
 # Watch noncash benefits and program context separately from payment language.

@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id),
   gs = 'https://developers.google.com/open-source/gsoc/timeline',
   rating = ['', '1', '2', '3', '4', '5'];
 const {
-  emptyEdition=false, ui, cycle, contract, legacy, coverage,
+  ui, cycle, contract, legacy, coverage,
   choices,
   programEvents,
   catalog,
@@ -34,7 +34,7 @@ function enrich(d) {
   }
   d.version = 2;
 }
-const key = emptyEdition?'os_buddy.blank.v1':'os_buddy.local.v1',
+const key = 'os_buddy.local.v1',
   tabs = Object.keys(schema),
   labels = {
     kind: 'Contribution type',

@@ -26,7 +26,7 @@ def run():
             [
                 sys.executable,
                 "-c",
-                "import app,accounts,sys,uvicorn,pathlib; accounts.DB=pathlib.Path(sys.argv[1]); "
+                "import app,sys,uvicorn,pathlib; from osbuddy import accounts; accounts.DB=pathlib.Path(sys.argv[1]); "
                 "uvicorn.run(app.app,host='127.0.0.1',port=int(sys.argv[2]),access_log=False)",
                 str(Path(tmp) / "test.sqlite"),
                 str(port),

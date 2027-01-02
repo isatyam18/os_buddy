@@ -9,7 +9,7 @@ from functools import lru_cache
 from cryptography.fernet import Fernet, InvalidToken
 from fastapi import HTTPException
 
-from cycle import read
+from osbuddy.cycle import read
 
 RULES = read("contract")
 TABLES = tuple(RULES["tables"])
@@ -40,7 +40,7 @@ def decode(value):
     return json.loads(value)
 
 
-def validate(planner):
+def validate(planner, *, legacy=False):
     if not isinstance(planner, dict) or planner.get("version") != RULES["version"]:
         raise ValueError()
     if any(
@@ -109,6 +109,7 @@ def validate(planner):
             if not isinstance(uid, str) or not 0 < len(uid) <= RULES["maxId"] or uid in ids:
                 raise ValueError()
             ids.add(uid)
+    daily: dict[str, float] = {}
     for s in planner.get("sessions", []):
         if (
             type(s.get("hours")) not in (int, float)
@@ -118,6 +119,10 @@ def validate(planner):
             raise ValueError()
         if date.fromisoformat(s["day"]).isoformat() != s["day"]:
             raise ValueError()
+        day = s["day"]
+        daily[day] = daily.get(day, 0) + s["hours"]
+        if not legacy and daily[day] > RULES["maxHours"]:
+            raise ValueError("Daily hours exceed the planner limit")
     for c in planner.get("corrections", []):
         if not all(
             isinstance(c.get(k), str) for k in ("program", "org", "year", "source", "change")
@@ -218,7 +223,7 @@ def migrate(db: sqlite3.Connection):
             legacy = db.execute("SELECT owner,rev,body FROM snapshots").fetchall()
             for owner, rev, body in legacy:
                 planner = decode(body)
-                validate(planner)
+                validate(planner, legacy=True)
                 write(db, owner, rev, planner)
         db.execute("PRAGMA user_version=1")
         db.commit()

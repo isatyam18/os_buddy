@@ -25,7 +25,7 @@ async function run() {
     const click = async (name) => {
       const button = p.getByRole('button', { name, exact: true }).first();
       if (await p.locator('#openNav').isVisible() &&
-          await p.locator('#nav button').evaluateAll((nodes,label)=>nodes.some(n=>n.textContent===label),name) &&
+          await p.locator('#sidebar button').evaluateAll((nodes,label)=>nodes.some(n=>n.textContent.trim()===label),name) &&
           !await p.locator('#drawer').isVisible()) await p.locator('#openNav').click();
       await button.click();
     };
@@ -206,6 +206,7 @@ async function run() {
       .filter({ hasText: /^Merged$/ })
       .waitFor();
     const saved = p.waitForEvent('download');
+    await click('Backup & export');
     await click('Save backup');
     const backup = await (await saved).path();
     await click('Edit');
@@ -267,6 +268,7 @@ async function run() {
     await p.fill('#correction', 'Example correction');
     await click('Save correction');
     const fullBackup = p.waitForEvent('download');
+    await click('Backup & export');
     await click('Save backup');
     const snapshotPath = await (await fullBackup).path();
     await click('Remove correction');
@@ -382,6 +384,7 @@ async function run() {
       .getByText(/Prior work/)
       .first()
       .waitFor();
+    await click('Backup & export');
     await click('Encrypted backup');
     const encrypted = p.waitForEvent('download');
     await p.fill('#passkey', 'synthetic example password');

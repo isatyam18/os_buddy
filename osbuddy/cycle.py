@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 END = 2026
 CURRENT = END + 1
 YEARS = tuple(range(END - 2, END + 1))

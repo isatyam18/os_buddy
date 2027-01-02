@@ -413,25 +413,7 @@ function exportTool() {
       ...calendarRows.map((o) => [o.label, o.title, o.when, o.url]),
     ];
   if (rows.length === 1) return alert('No matching rows to export.');
-  download(
-    tab + '.csv',
-    '\ufeff' +
-      rows
-        .map((row) =>
-          row
-            .map(
-              (value) =>
-                '"' +
-                String(value ?? '')
-                  .replace(/^[\s]*[=+@-]/, "'$&")
-                  .replaceAll('"', '""') +
-                '"',
-            )
-            .join(','),
-        )
-        .join('\r\n'),
-    'text/csv;charset=utf-8',
-  );
+  exportCSV(tab + '.csv', rows);
 }
 
 function rememberExplore(){

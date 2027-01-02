@@ -141,8 +141,8 @@ function personalize(){
   panel('Your workspace',`<form id="setupForm">
     <label>Experience<select name="level">${opts(ui.experience,config.level)}</select></label>
     <label>Primary objective<select name="objective">${opts(ui.objectives,config.objective)}</select></label>
-    <div class="filters"><label>Weekly hours<input name="hours" required type="number" min="1" max="168" value="${data.goal||7}"></label>
-    <label>Review reminder after (days)<input name="wait" type="number" required min="1" max="90" value="${config.wait||7}"></label></div>
+    <div class="filters"><label>Weekly hours<input name="hours" required type="number" min="1" max="${contract.maxGoal}" value="${data.goal||7}"></label>
+    <label>Review reminder after (days)<input name="wait" type="number" required min="1" max="${contract.maxWait}" value="${config.wait||7}"></label></div>
     <details open><summary>Interests · leave blank for mixed stacks</summary>
     <div class="links">${skills.map(s=>`<label><input name="skill" type="checkbox" value="${esc(s)}" ${tags.includes(s)?'checked':''}> ${esc(s)}</label>`).join('')}</div></details>
     <fieldset><legend>Show on dashboard</legend>${Object.entries(ui.sections).map(([k,v])=>`<label><input name="visible" type="checkbox" value="${k}" ${config.hidden?.includes(k)?'':'checked'}> ${esc(v)}</label>`).join('')}</fieldset>
@@ -210,8 +210,7 @@ function fitCells(projects,skills){
   return '<tr><th>Matches</th>'+totals.map(n=>'<td>'+(n&&n===Math.max(...totals)?'<strong class="pill">'+n+' best fit</strong>':n)+'</td>').join('')+'</tr>';
 }
 function exportComparison(){
-  const cell=v=>'"'+String(v).replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
-  download('comparison.csv',exportRows.map(row=>row.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+  exportCSV('comparison.csv', exportRows);
 }
 matchMedia('(max-width:650px)').addEventListener('change',()=>{
   if($('comparison')&&$('topicPick'))$('comparison').innerHTML=comparePanel();

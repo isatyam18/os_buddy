@@ -12,6 +12,7 @@ const intro = {
     'Use the project’s preferred public channel. Check the docs and earlier threads first. Keep private details out of this log.',
 };
 function go(t,i){ navigate(t,i); }
+const tablePageSize = 24;
 let fundingFilter = '';
 function terms(o) {
   const name = routes[o.programId]?.[1] || o.title;
@@ -152,11 +153,11 @@ function renderContent() {
   }
   if(tab==='Contributions' && list.length){
     output+=workViews();
-    if(list.length>24){
-      const pages=Math.ceil(list.length/24);
+    if(list.length>tablePageSize){
+      const pages=Math.ceil(list.length/tablePageSize);
       page=Math.max(0,Math.min(page,pages-1));
       output+=`<div class="row pager" tabindex="-1"><strong>${list.length} entries · page ${page+1} of ${pages}</strong><div class="links"><button ${page?'':'disabled'} onclick="flipPage(-1)">Previous</button><button ${page+1<pages?'':'disabled'} onclick="flipPage(1)">Next</button></div></div>`;
-      list=list.slice(page*24,(page+1)*24);
+      list=list.slice(page*tablePageSize,(page+1)*tablePageSize);
     }else page=0;
     if(boardMode!=='List'){
       $('view').innerHTML=output+workPanel(list);
@@ -228,7 +229,7 @@ function edit(i,context) {
             ' name="' +
             k +
             '" ' +
-            (k === 'title' ? 'required' : k === 'hours' ? 'min=0 max=168 step=0.25' : '') +
+            (k === 'title' ? 'required' : k === 'hours' ? 'min=0 max='+contract.maxGoal+' step=0.25' : '') +
             ' ',
           val = esc(k === 'date' && o.officialDate !== undefined ? (o.reminder || '') : o[k]);
         return (
@@ -237,7 +238,7 @@ function edit(i,context) {
           (k === 'date' && o.officialDate !== undefined ? 'Personal reminder · official close ' + esc(o.officialDate || 'unconfirmed') : labels[k] ||
             (Array.isArray(v)
               ? k === 'verified'
-                ? 'GSoC 2027 status'
+                ? 'GSoC '+cycle.current+' status'
                 : k === 'ci'
                   ? 'CI checks'
                   : 'Stage'
@@ -343,20 +344,23 @@ function edit(i,context) {
   $('editor').scrollTop = 0;
 }
 function download(name, text, type) {
-  if (name.startsWith('oss-') && name !== 'oss-server.json' && !privateMode) {
-    try {localStorage.setItem(key+'.backup', new Date().toISOString());} catch {}
-    navigationSettings();
-  }
   let a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type }));
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+function downloadBackup(name, text, type) {
+  download(name, text, type);
+  if (!privateMode) {
+    try {localStorage.setItem(key+'.backup', new Date().toISOString());} catch {}
+    navigationSettings();
+  }
+}
 function backup() {
-  download(
+  downloadBackup(
     'oss-' + today() + '.json',
-    validateSnapshot({...data,syncBase:undefined}),
+    validateSnapshot({...data,syncBase:undefined}, data.sessions),
     'application/json',
   );
 }
@@ -394,13 +398,13 @@ async function lockedBackup() {
   try {
     const salt = crypto.getRandomValues(new Uint8Array(16)),
       iv = crypto.getRandomValues(new Uint8Array(12));
-    const plain = new TextEncoder().encode(validateSnapshot({ ...data, syncBase: undefined }));
+    const plain = new TextEncoder().encode(validateSnapshot({ ...data, syncBase: undefined }, data.sessions));
     const output = await crypto.subtle.encrypt(
       { name: 'AES-GCM', iv },
       await backupKey(password, salt),
       plain,
     );
-    download(
+    downloadBackup(
       'oss-locked-' + today() + '.json',
       JSON.stringify({
         format: 'osb-1',
@@ -429,9 +433,10 @@ async function restore(el) {
       );
       d = JSON.parse(new TextDecoder().decode(decrypted));
     }
+    if (valid(d,true) && overLimit(d.sessions)) return alert('Backup exceeds '+contract.maxHours+' hours on one day. Correct the sessions before restoring.');
     if (!valid(d)) throw Error();
     if (d.version !== 2) enrich(d);
-    if (!confirm('Replace all current entries with this backup?')) return;
+    if (!confirmRestore('Replace all current entries with this backup?')) return;
     delete d.syncBase;
     validateSnapshot(d);
     await replacePlanner(d);
@@ -441,6 +446,13 @@ async function restore(el) {
   } finally {
     el.value = '';
   }
+}
+function exportCSV(name, rows) {
+  const cell = value => '"' + String(value ?? '')
+    .replace(/^\s*[=+@-]/, "'$&")
+    .replaceAll('"', '""') + '"';
+  const body = rows.map(row => row.map(cell).join(',')).join('\r\n');
+  download(name, '\ufeff' + body, 'text/csv;charset=utf-8');
 }
 function csv() {
   if (workspaceTabs.includes(tab)) return workspaceCsv();
@@ -468,25 +480,7 @@ function csv() {
       ),
     ),
   ];
-  download(
-    tab + '.csv',
-    '\ufeff' +
-      rows
-        .map((r) =>
-          r
-            .map(
-              (v) =>
-                '"' +
-                String(v ?? '')
-                  .replace(/^[\s]*[=+@-]/, "'$&")
-                  .replaceAll('"', '""') +
-                '"',
-            )
-            .join(','),
-        )
-        .join('\r\n'),
-    'text/csv;charset=utf-8',
-  );
+  exportCSV(tab + '.csv', rows);
 }
 if (location.hash === '#Sync') tab = 'Sync';
 initialize().then(openProjectLink);

@@ -123,7 +123,7 @@ function recordStage(row,previous){
   if(previous===row.stage)return;
   let log=stageHistory(row);
   log.push({day:today(),stage:row.stage});
-  row.stageLog=JSON.stringify(log.slice(-80));
+  row.stageLog=JSON.stringify(log.slice(-contract.stageHistoryLimit));
 }
 function stageHistory(o){
   try{return JSON.parse(o.stageLog).filter(x=>typeof x?.day==='string'&&typeof x.stage==='string');}

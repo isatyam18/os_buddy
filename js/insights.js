@@ -29,7 +29,7 @@ function rememberView(){
   data.workView={...workView,filter,boardMode};persist();announce('View saved for your next visit');
 }
 function batchWork(){
-  const rows=data.Contributions.filter(o=>workMatches(o)&&(!filter||o.stage===filter)).sort((a,b)=>(a.date||'z').localeCompare(b.date||'z')).slice(page*24,(page+1)*24);
+  const rows=data.Contributions.filter(o=>workMatches(o)&&(!filter||o.stage===filter)).sort((a,b)=>(a.date||'z').localeCompare(b.date||'z')).slice(page*tablePageSize,(page+1)*tablePageSize);
   if(!rows.length)return notify('No matching entries.');
   panel('Schedule follow-ups',`<form id="batch"><label>Follow-up date<input type="date" name="day" required></label>
     ${rows.map((o,i)=>`<label><input name="row" type="checkbox" value="${i}"> ${esc(o.title)}</label>`).join('')}
@@ -52,7 +52,7 @@ function batchWork(){
 function recordNote(o,label){
   const log=stageHistory(o);
   log.push({day:today(),stage:label});
-  o.stageLog=JSON.stringify(log.slice(-80));
+  o.stageLog=JSON.stringify(log.slice(-contract.stageHistoryLimit));
 }
 function quickFields(i){
   const o=data.Contributions[i];

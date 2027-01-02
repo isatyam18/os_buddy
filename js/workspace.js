@@ -53,10 +53,10 @@ function shifted(iso, n) {
 function stats(pairs) {
   return pairs.map(([value, label]) => `<div><b>${esc(value)}</b>${esc(label)}</div>`).join('');
 }
+const sessionPageSize = 25;
 function progress() {
   const {sessions:entries,goal,now,monday,hours:weekly}=weekSummary();
-  const logged = new Map();
-  for (const e of entries) logged.set(e.day, (logged.get(e.day) || 0) + e.hours);
+  const logged = dailyHours(entries);
   const hours = (d) => logged.get(d) || 0;
   const prs = data.Contributions.filter((p) => p.pr);
   const days = new Map();
@@ -115,7 +115,7 @@ function progress() {
     e.preventDefault();
     const day = $('day').value,
       duration = Number($('duration').value);
-    if (hours(day) + duration > 24) return alert('Daily hours cannot exceed 24.');
+    if (hours(day) + duration > contract.maxHours) return alert('Daily hours cannot exceed '+contract.maxHours+'.');
     if(entries.length>=contract.maxRows)return notify('Session limit reached. Export your work before trimming the history.',null,true);
     sessionPage=0;
     data.sessions = [...entries, { day, hours: duration, work: $('work').value }];
@@ -123,7 +123,7 @@ function progress() {
     save();
     announce(reached?'Weekly goal reached!':'Session logged',null,reached);
   };
-  const size=25;
+  const size=sessionPageSize;
   sessionPage=Math.min(sessionPage,Math.max(0,Math.ceil(entries.length/size)-1));
   const end=entries.length-sessionPage*size,sessionStart=Math.max(0,end-size);
   $('sessions').innerHTML = entries.slice(sessionStart,end)
@@ -320,6 +320,13 @@ function proposals() {
   }
   select.onchange();
 }
+function monitorLabel(check, rosterTime) {
+  const time = Date.parse(check.checked);
+  const label = check.kind === 'event' ? 'Calendar' : 'Funding';
+  const date = Number.isFinite(time) ? new Date(time).toLocaleString() : 'date unknown';
+  const stale = !Number.isFinite(time) || time < Date.parse(rosterTime);
+  return label + ' (' + date + ') ' + check.status + (stale ? ' (stale)' : '');
+}
 function community() {
   const summary = $('updateSummary');
   if (localApp)
@@ -327,7 +334,7 @@ function community() {
       .then((report) => {
         if (!report.checked) return;
         summary.innerHTML =
-          '<p>Checked ' +
+          '<p>Roster checked ' +
           esc(new Date(report.checked).toLocaleString()) +
           '</p>' +
           Object.entries(report.programs)
@@ -361,7 +368,7 @@ function community() {
                   '</p>'
                 : '';
               return `<details class="strip"><summary>${esc(routes[k][0])} · ${cycle} · ${status}</summary>
-                  <p>${esc(v.scope)}</p><small>${(v.checks||[]).map(esc).join(' · ')}</small>${failure}${comparison}${records}</details>`;
+                  <p>${esc(v.scope)}</p><small>${(v.checks||[]).map(c=>esc(monitorLabel(c,report.checked))).join(' · ')}</small>${failure}${comparison}${records}</details>`;
             })
             .join('');
       })
@@ -480,8 +487,8 @@ async function syncPanel() {
       action('Keep local edits for next save', async () => {
         if (!confirm('Link these local records to ' + (info.login || 'the temporary profile') + '? Save both backups first. The next save will replace revision ' + info.revision + '.')) return;
         data.syncBase = {profile:info.profile, revision:info.revision};
-        await persist(true);
-        if (!storageBlocked && box.isConnected) render();
+        if (!await persist(true)) throw Error('Could not save this profile link in the browser. Export your work before retrying.');
+        if (box.isConnected) render();
       });
     }
     if (!other && revision === info.revision && !privateMode)
@@ -500,13 +507,14 @@ async function syncPanel() {
         await writePending;
         if (storageBlocked || (await transact((store, current) => current)) !== stored)
           throw Error('Resolve browser changes before syncing.');
+        if (overLimit(data.sessions)) throw Error('Correct daily session totals before syncing.');
         if (!valid(data) || new TextEncoder().encode(JSON.stringify({revision,profile:info.profile,planner:{...data,syncBase:undefined}})).length > contract.maxBytes)
           throw Error('Check record limits. Sync supports up to 3 MB. Save a backup before trimming.');
         const epoch = plannerEpoch;
         const response = await api('snapshot',syncPayload(info,{...data,syncBase:undefined}));
         if (epoch !== plannerEpoch) throw Error('Server saved. Local planner was replaced. Reopen Sync to compare.');
         data.syncBase = { profile: info.profile, revision: response.revision };
-        await persist();
+        if (!await persist()) throw Error('Server saved, but the browser could not save the revision. Reopen Sync to compare.');
         if (box.isConnected) render();
       });
     if (info.planner)
@@ -516,7 +524,7 @@ async function syncPanel() {
         if (latest.profile !== info.profile || latest.revision !== info.revision)
           throw Error('The saved profile changed. Reopen Sync to load the latest copy.');
         if (!valid(latest.planner)) throw Error('Invalid planner snapshot.');
-        if (!confirm('Replace this browser’s records with the displayed revision?')) return;
+        if (!confirmRestore('Replace this browser’s records with the displayed revision?')) return;
         await replacePlanner({
           ...latest.planner,
           syncBase: { profile: info.profile, revision: info.revision },
@@ -524,7 +532,7 @@ async function syncPanel() {
       });
     if (info.previous)
       action('Recover earlier revision', async () => {
-        if (!confirm('Replace local records with the previous server revision?')) return;
+        if (!confirmRestore('Replace local records with the previous server revision?')) return;
         const old = await api('previous', { profile: info.profile, revision: info.revision });
         if (!box.isConnected) return;
         await replacePlanner({
@@ -537,7 +545,7 @@ async function syncPanel() {
       action('Preview revision '+restore,async()=>{
         const prior=await api('previous',{profile:info.profile,revision:info.revision,restore});
         if(!box.isConnected||!valid(prior.planner))return;
-        if(confirm(summaryOf(prior.planner)+'\nReplace local records and drafts with this version?')){
+        if(confirmRestore(summaryOf(prior.planner)+'\nReplace local records with this version?')){
           await replacePlanner({...prior.planner,syncBase:{profile:info.profile,revision:info.revision}});
         }
       });
@@ -586,22 +594,5 @@ function workspaceCsv() {
       ...(data.corrections || []).map((o) => [o.program, o.org, o.year, o.source, o.change]),
     ];
   if (!rows) return alert('No table here. Use Save backup for a complete copy.');
-  download(
-    tab + '.csv',
-    rows
-      .map((row) =>
-        row
-          .map(
-            (v) =>
-              '"' +
-              String(v ?? '')
-                .replace(/^\s*[=+@-]/, "'$&")
-                .replaceAll('"', '""') +
-              '"',
-          )
-          .join(','),
-      )
-      .join('\r\n'),
-    'text/csv',
-  );
+  exportCSV(tab + '.csv', rows);
 }

@@ -10,16 +10,16 @@ from pathlib import Path
 
 import httpx
 
-from osbuddy.cycle import read
+from osbuddy.cycle import CURRENT, END, read
 from osbuddy.evidence import apply_review, public_url
 from osbuddy.maintenance import fetch_page
 
 # Watch noncash benefits and program context separately from payment language.
 CONTEXT = {
     "kde": r"\b(?:certificates?|merchandise|swag)\b",
-    "oct": r"\b(?:hacktoberfest 2026|rewards?|t-shirts?|stickers?)\b",
+    "oct": rf"\b(?:hacktoberfest {END}|rewards?|t-shirts?|stickers?)\b",
     "haskell": r"\b(?:google summer of code|gsoc)\b",
-    "django": r"\b(?:group mentoring program|2027 session 8)\b",
+    "django": rf"\b(?:group mentoring program|{CURRENT} session \d+)\b",
     "hack": r"\bprizes?\b",
 }
 

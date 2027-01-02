@@ -84,25 +84,7 @@ function exportHistory() {
       ];
     }),
   ];
-  download(
-    tab + '-history.csv',
-    '\ufeff' +
-      csvRows
-        .map((r) =>
-          r
-            .map(
-              (v) =>
-                '"' +
-                String(v ?? '')
-                  .replace(/^[\s]*[=+@-]/, "'$&")
-                  .replaceAll('"', '""') +
-                '"',
-            )
-            .join(','),
-        )
-        .join('\r\n'),
-    'text/csv;charset=utf-8',
-  );
+  exportCSV(tab + '-history.csv', csvRows);
 }
 
 function pinfo(id) {

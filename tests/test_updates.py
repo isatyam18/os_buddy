@@ -20,6 +20,69 @@ from scripts.updates import compare, refresh, roster
 
 
 class PublicData(unittest.TestCase):
+    def test_incomplete_roster_withholds_funding(self):
+        row = read("historyData")["mainframe"][0]
+        title = row["name"] + " SDK"
+        status = "Unpaid" if row.get("funding", {}).get("status") == "Stipend" else "Stipend"
+        directory_data = {"lfx": [title], "mainframe": [title], "funding": {title: status}}
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(updates, "sources", return_value=[("gs", "https://example.org")]),
+            patch.object(updates, "extra_sources", return_value=[]),
+            patch.object(updates, "directory", return_value=directory_data),
+            patch.object(
+                updates,
+                "fetch_page",
+                return_value=httpx.Response(
+                    200,
+                    request=httpx.Request("GET", "https://example.org"),
+                    json=[dict(name="Haskell", slug="haskell")],
+                ),
+            ),
+        ):
+            path = Path(tmp) / "updates.json"
+            previous = {"records": dict.fromkeys("abcde", "Example")}
+            path.write_text(
+                json.dumps({"year": END, "programs": {"mainframe": {"last_good": previous}}})
+            )
+            report = refresh(END, None, path)
+            group = report["programs"]["mainframe"]
+            self.assertFalse(group["complete"])
+            self.assertEqual(group["last_good"], previous)
+            self.assertEqual(report["suggestions"], [])
+            self.assertEqual(json.loads((path.parent / "suggestions.json").read_text()), [])
+            accepted = refresh(END, None, path, minimum_ratio=0.1)
+            self.assertEqual(accepted["suggestions"][0]["value"], status)
+
+    def test_separate_monitor_times(self):
+        with TemporaryDirectory() as tmp, patch("app.ROOT", Path(tmp)):
+            folder = Path(tmp) / ".agent"
+            folder.mkdir()
+            (folder / "updates.json").write_text(
+                json.dumps(dict(year=END, checked="2026-12-01", programs={"gs": {"complete": True}}))
+            )
+            (folder / "monitor.json").write_text(
+                json.dumps(
+                    {
+                        "a": dict(
+                            program="gs", kind="funding", status="unchanged", checked="2026-01-01"
+                        ),
+                        "b": dict(program="gs", kind="event", status="review", checked="2026-03-01"),
+                    }
+                )
+            )
+            report = TestClient(app).get("/api/updates").json()
+            self.assertEqual(report["checked"], "2026-12-01")
+            self.assertEqual(
+                [c["checked"] for c in report["programs"]["gs"]["checks"]], ["2026-01-01", "2026-03-01"]
+            )
+
+    def test_season_labels(self):
+        with patch.dict("app.CYCLE", current=2031):
+            labels = context()["browser"]["schema"]["Organizations"]["verified"]
+            self.assertIn("Listed for GSoC 2031", labels)
+            self.assertNotIn("Listed for GSoC 2027", labels)
+
     def test_refresh_preserves_complete_snapshot(self):
         fail = False
 
@@ -310,6 +373,16 @@ class UpdateFailures(unittest.TestCase):
                 with self.assertRaises(SystemExit) as result:
                     updates.main()
                 self.assertEqual(result.exception.code, int(failed))
+            with (
+                patch.object(
+                    updates,
+                    "monitor",
+                    return_value=[dict(program="gs", kind="funding", status="unverified")],
+                ),
+                self.assertRaises(SystemExit) as unverified,
+            ):
+                updates.main()
+            self.assertEqual(unverified.exception.code, 1)
         with (
             patch("sys.argv", ["updates.py", "--year", "2000"]),
             redirect_stderr(io.StringIO()),

@@ -63,25 +63,7 @@ function exportRanking() {
       return fields.map((k) => x[k]);
     }),
   ];
-  download(
-    'Directory.csv',
-    '\ufeff' +
-      rows
-        .map((r) =>
-          r
-            .map(
-              (v) =>
-                '"' +
-                String(v ?? '')
-                  .replace(/^[\s]*[=+@-]/, "'$&")
-                  .replaceAll('"', '""') +
-                '"',
-            )
-            .join(','),
-        )
-        .join('\r\n'),
-    'text/csv;charset=utf-8',
-  );
+  exportCSV('Directory.csv', rows);
 }
 
 let query = '',
@@ -130,7 +112,7 @@ function selectOrgs(list) {
             repeat: (historyData.gs||[]).some((r) => r.match === o.title),
             short: ['Primary', 'Backup', 'Trial'].includes(o.stage),
             start: starter.includes(o.title),
-            listed: o.verified === 'Listed for GSoC 2027',
+            listed: o.verified === 'Listed for GSoC '+cycle.current,
             repos: isRepo(o.repo),
           }[group])
       );
@@ -139,7 +121,7 @@ function selectOrgs(list) {
 }
 function controls() {
   return `<section class="strip"><div class="row"><strong>Historical research directory</strong>${link('https://summerofcode.withgoogle.com/programs/2026/organizations', 'Google archive')}</div>
-${rankingMenu()}<p>Company connections include projects started or supported by a company. They do not imply hiring, sponsorship or a 2027 slot. Past years match Google’s 2023–26 names or slugs. Renames may be missed.</p>
+${rankingMenu()}<p>Company connections include projects started or supported by a company. They do not imply hiring, sponsorship or a ${cycle.current} slot. Past years match Google’s 2023–26 names or slugs. Renames may be missed.</p>
 <div class="links"><input style="flex:2;min-width:180px" id="search" aria-label="Search organizations" placeholder="Search company, project or stack" value="${esc(query)}" oninput="searchOrgs(this)"><select style="flex:1;min-width:170px" aria-label="Directory" onchange="group=this.value;page=0;render()">${Object.entries(
     {
       '': 'All projects',
@@ -153,7 +135,7 @@ ${rankingMenu()}<p>Company connections include projects started or supported by 
       repeat: 'GSoC every year 2024–26',
       repos: 'GitHub repositories',
       short: 'My shortlist',
-      listed: 'Marked listed for 2027',
+      listed: 'Marked listed for '+cycle.current,
     },
   )
     .map(
@@ -222,6 +204,7 @@ function logWork(i, t) {
   go(t);
   edit(-1,{source:'directory/'+o.uid,defaults:{org:o.title,notes:[o.repo,o.guide].filter(Boolean).join('\n')}});
 }
+const prTimeoutMs = 12000;
 async function refreshPR(i, btn) {
   let o = data.Contributions[i],
     m = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/pull\/(\d+)\/?(?:[?#].*)?$/.exec(o.pr);
@@ -233,7 +216,7 @@ async function refreshPR(i, btn) {
     let r = await fetch('https://api.github.com/repos/' + m[1] + '/' + m[2] + '/pulls/' + m[3], {
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
-      signal: AbortSignal.timeout(12000),
+      signal: AbortSignal.timeout(prTimeoutMs),
     });
     if (!r.ok) throw Error();
     let p = await r.json();

@@ -41,9 +41,9 @@ The Community tab exports local corrections as JSON. Review its source, year, na
 
 `python -m scripts.updates --year 2026 --monitor` checks sources and writes local review material under `.agent/`. An incomplete roster retains the last good evidence. By default an empty roster or a drop below half of a same-year baseline of at least five records triggers review. Adjust `--minimum-ratio` between 0 and 1 where the program requires it. Confirm source changes directly before accepting a reduction.
 
-Page fetches retry transient network failures and selected gateway errors up to three total attempts. Respect rate limiting. Monitor checks and refresh writers take an OS lock. Timestamped reports preserve failures. Refresh does not publish rankings. Run checks locally to keep the reports.
+Fetches retry transient failures up to three times. A roster failure or an unverified monitored source returns exit code 1 in one-time mode. A changed source prints `review`. Check timestamps in `.agent/monitor.json` independently of the roster.
 
-Use `python -m scripts.review preview .agent/changes.json` before applying a reviewed change. Reviewed JSON is authoritative. A pending-review marker allows the next apply or rollback to repair the generated page after interruption if the JSON matches a recorded generation. If the marker reports unexpected content, preserve both files and inspect the difference first. Rebuild the page and run `python -m tests.test_distribution` before sharing.
+After an interruption, apply or rollback can repair the page from the reviewed JSON. If the pending-review marker reports unexpected content, preserve both files and investigate before continuing.
 
 ## Review format
 

@@ -2,8 +2,9 @@
 const historyKey=key+'.history';
 let accepted='',startupFailure=false,sessionPage=0;
 const byteSize=value=>new TextEncoder().encode(value).length;
-function validateSnapshot(snapshot){
-  if(!valid(snapshot))throw Error('Change rejected. Check required fields and the '+contract.maxRows+' row limit per list.');
+function validateSnapshot(snapshot, previousSessions = []){
+  if(!valid(snapshot, true))throw Error('Change rejected. Check required fields and the '+contract.maxRows+' row limit per list.');
+  if(overLimit(snapshot.sessions, previousSessions))throw Error('Daily hours cannot exceed '+contract.maxHours+'. Check your sessions.');
   const encoded=JSON.stringify(snapshot);
   if(byteSize(encoded)>contract.maxLocalBytes)throw Error('Local size limit reached. Export your records and trim the planner.');
   return encoded;
@@ -28,16 +29,17 @@ function writeVersion(store,latest,encoded,before,next){
   }
   store.put(encoded,key);
 }
+const storageWarningPercent = 80;
 function acknowledge(encoded){
   stored=encoded;base=JSON.parse(encoded);
   channel?.postMessage('saved');
   delete $('status').dataset.warning;
   const percent=Math.ceil(byteSize(encoded)*100/contract.maxLocalBytes);
-  $('status').textContent=percent>=80?'Local planner '+percent+'% full':'Saved in this browser';
+  $('status').textContent=percent>=storageWarningPercent?'Local planner '+percent+'% full':'Saved in this browser';
 }
 function blockStorage(err){
   storageBlocked=true;
-  const reason=err?.name==='QuotaExceededError'?'Storage quota reached':
+  const reason=err?.message?.startsWith('Daily hours')?err.message:err?.name==='QuotaExceededError'?'Storage quota reached':
     /conflict|changed/i.test(err?.message)?'Concurrent edits detected':'Browser save failed';
   $('status').dataset.warning='true';
   $('status').textContent=reason+' · export this tab';
@@ -85,7 +87,7 @@ async function recoveryCenter(){
         details.innerHTML=`<summary>${version.at?new Date(version.at).toLocaleString():'Previous browser save'}</summary><p>${esc(summaryOf(snap))}</p>`;
         restore.textContent='Restore this version';
         restore.onclick=async()=>{
-          if(!confirm('Replace current records and unfinished forms? Export first.'))return;
+          if(!confirmRestore('Replace current records? Export first.'))return;
           try{await replacePlanner(snap);}catch{notify('Recovery failed. Original data retained.',null,true);}
         };
         details.append(restore);box.append(details);

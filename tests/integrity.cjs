@@ -15,6 +15,43 @@ async function run(){
   await p.goto(url);await p.locator('.shared').waitFor();
   assert.equal(await p.evaluate(()=>localDay('2027-02-16T23:59:00Z')),'2027-02-17');
   assert.equal(await p.evaluate(()=>localDay('2027-02-16')),'2027-02-16');
+  assert.deepEqual(await p.evaluate(()=>{
+    const row=(uid,hours)=>({uid,day:'2026-01-01',work:'Test',hours});
+    const one={...data,sessions:[row('a',18)]}, two={...data,sessions:[row('b',12)]};
+    const merged=reconcile(data,one,two);
+    let rejected=false;
+    try{validateSnapshot(merged);}catch{rejected=true;}
+    return [valid(one),valid(two),valid(merged),rejected,valid({...one,sessions:[row('a',12),row('b',12)]}),
+      valid({...one,sessions:[row('a',12),{...row('b',16),day:'2026-01-02'}]})];
+  }),[true,true,false,true,true,true]);
+  assert.deepEqual(await p.evaluate(()=>{
+    const old=cycle.current;
+    try{
+      cycle.current=2031;group='listed';
+      const list=selectOrgs([old,2031].map(year=>({o:{title:'Fixture',verified:'Listed for GSoC '+year}})));
+      return [list.length,list[0].o.verified,controls().includes('Marked listed for 2031')];
+    }finally{cycle.current=old;group='';}
+  }),[1,'Listed for GSoC 2031',true]);
+  assert.deepEqual(await p.evaluate(()=>{
+    const roster='2026-12-01T00:00:00Z';
+    return ['2026-01-01',null,'2026-12-02'].map(checked=>monitorLabel({kind:'event',status:'review',checked},roster).includes('(stale)'));
+  }),[true,true,false]);
+  assert.deepEqual(await p.evaluate(()=>{
+    const original=download, originalWriter=exportCSV, copies=[];
+    try{
+      download=(name,body,type)=>copies.push({name,body,type});
+      const input=[['=x','  +x','@x','-1','a"b,c','line\nbreak',null]];
+      const expected="\ufeff\"'=x\",\"'  +x\",\"'@x\",\"'-1\",\"a\"\"b,c\",\"line\nbreak\",\"\"";
+      exportCSV=(name,rows)=>originalWriter(name,input);
+      go('Dashboard');csv();
+      go('Organizations');csv();
+      go('Calendar');$('past').checked=true;showCalendar();csv();
+      go('Progress');csv();
+      go('Contacts');csv();
+      exportComparison();
+      return [copies.length,copies.every(c=>c.body===expected&&c.type==='text/csv;charset=utf-8')];
+    }finally{download=original;exportCSV=originalWriter;go('Dashboard');}
+  }),[6,true]);
   await p.evaluate(async()=>{data.Contributions=['A','B','C'].map(title=>({title,stage:'In progress'}));await persist();go('Contributions')});
   const second=await ctx.newPage();await second.goto(url);await second.locator('.shared').waitFor();
   await second.evaluate(async()=>{data.Contributions.shift();await persist()});
@@ -78,6 +115,27 @@ async function run(){
   await p.evaluate(()=>sessionStorage.setItem(draftStore, JSON.stringify([...drafts,['bad',{}],null])));
   await p.reload();await p.locator('.shared').waitFor();
   assert.equal(await p.evaluate(()=>{manageDrafts();$('sheet').close();return drafts.size}),2);
+  assert.deepEqual(await p.evaluate(async()=>{
+    let prompt='';
+    const oldConfirm=window.confirm;
+    const input={files:[new Blob([JSON.stringify(data)])],value:'fixture'};
+    try{
+      window.confirm=message=>{prompt=message;return false;};
+      await restore(input);
+      return [prompt.includes('unfinished drafts'),drafts.size,input.value];
+    }finally{window.confirm=oldConfirm;}
+  }),[true,2,'']);
+  assert.deepEqual(await p.evaluate(async()=>{
+    const old=transact, before=structuredClone(data);
+    try{
+      transact=async()=>{throw Error('Storage failure')};
+      data.dark=!data.dark;
+      const request=save();
+      announce('Unexpected success');
+      const ok=await request;
+      return [ok,storageBlocked,$('messages').textContent.includes('Unexpected success')];
+    }finally{transact=old;storageBlocked=false;data=before;await persist();}
+  }),[false,true,false]);
   const result=await p.evaluate(async()=>{
     data.sessions=Array.from({length:contract.maxRows},(_,i)=>({uid:'s'+i,day:shifted('2025-12-01',-Math.floor(i/4)),work:'Test',hours:.25}));
     await persist();go('Progress');
@@ -96,6 +154,10 @@ async function run(){
   await p.evaluate(async()=>{await transact(store=>store.put('invalid test snapshot',key));});
   await p.reload();await p.locator('#versions button').first().waitFor();
   assert.equal(await p.evaluate(()=>storageBlocked),true);
+  const recovery=p.waitForEvent('download');
+  await p.getByRole('button',{name:'Export stored copy as-is'}).click();
+  await recovery;
+  assert.equal(await p.evaluate(()=>localStorage.getItem(key+'.backup')),null);
   assert.deepEqual(errors,[]);
   console.log(engine+' persistence regression checks passed');
  }finally{await b.close()}

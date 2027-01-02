@@ -16,7 +16,7 @@ Sync uses a 30-day session cookie. Disconnecting clears the session and deletes 
 
 Set `OSB_DATA_KEY` to a persistent Fernet key through a trusted secret manager **before** starting the server. Keep it separate from the SQLite file. A missing or incorrect key prevents reading encrypted records. Newly saved record bodies, planner metadata and the recovery copy use this key. Existing unencrypted accounts must be saved again. SQLite identifiers, session metadata and database structure remain readable.
 
-**Delete server data** removes the connected OS Buddy profile’s saved records, retained revisions and sessions. It cannot remove external backups or a GitHub account. **Clear browser data** affects this browser only. Disconnecting alone keeps browser records. Use a separate browser profile per person and clear local data before changing users.
+**Delete server data** removes the connected OS Buddy profile’s saved records, retained revisions and sessions. It cannot remove external backups or a GitHub account. **Clear browser data** affects this browser only. Clear browser data before changing users.
 
 **Encrypted backup** uses Web Crypto, PBKDF2-SHA256 with a fresh salt and 600,000 iterations, and AES-256-GCM. Use a long unique password. There is no password recovery. This protection is specific to the encrypted download. Ordinary exports and IndexedDB are not encrypted by OS Buddy.
 
@@ -32,7 +32,7 @@ Save on one browser and load on another signed into the same GitHub account on t
 
 Community corrections include your display name, public handle and submitted correction. Recognition uses local records and is self-reported. Proposal downloads contain your draft. Review files before sharing. Activity sends a public repository name to GitHub and retrieves public reviews through Python.
 
-Use **Save backup** to download a JSON copy. Record contents are unencrypted by default. CSV exports can include your notes. Keep both private. Only restore a backup you trust. Restoration replaces the current data after confirmation.
+Plain JSON and CSV downloads may contain private notes. Restore only trusted files. Restoring replaces saved data and discards unfinished forms.
 
 Clicking **Refresh PR** sends a public repository owner, repository name and PR number to the GitHub API. No GitHub credential is required. GitHub can see network information such as your IP address. Rate limits and offline errors can prevent refresh. The rest of the tracker still works locally.
 

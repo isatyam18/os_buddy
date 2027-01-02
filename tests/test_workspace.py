@@ -43,6 +43,30 @@ class Workspace(unittest.TestCase):
             planner=dict(version=2, **{name: [] for name in accounts.TABLES}),
         )
 
+    def test_daily_limit_full_and_delta(self):
+        self.client.post("/api/local", json={})
+        payload = self.sample()
+        sessions = [dict(day="2026-02-03", hours=12, work="sample", uid=str(i)) for i in range(3)]
+        payload["planner"]["sessions"] = sessions
+        self.assertEqual(self.client.post("/api/snapshot", json=payload).status_code, 422)
+        sessions[2]["day"] = "2026-02-04"
+        self.assertEqual(self.client.post("/api/snapshot", json=payload).status_code, 200)
+        delta = {
+            "meta": {"version": 2},
+            "changes": {
+                "sessions": {
+                    "put": [sessions[2] | {"day": "2026-02-03"}],
+                    "remove": [],
+                    "order": ["0", "1", "2"],
+                }
+            },
+        }
+        result = self.client.post(
+            "/api/snapshot", json=dict(revision=1, profile=payload["profile"], delta=delta)
+        )
+        self.assertEqual(result.status_code, 422)
+        self.assertEqual(self.client.get("/api/snapshot").json()["revision"], 1)
+
     def test_oauth_transport_and_malformed_profiles(self):
         real_client = httpx.Client
         for status, token, profile, expected in [

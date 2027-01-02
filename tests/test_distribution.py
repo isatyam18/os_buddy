@@ -1,3 +1,5 @@
+"""Discovery checks the build. Run python -m tests.test_distribution for strict review."""
+
 import hashlib
 import json
 import re
@@ -130,7 +132,7 @@ def read_review(payload):
     return review
 
 
-class Launch(unittest.TestCase):
+class Distribution(unittest.TestCase):
     def test_dashboard_review(self):
         files = site_files()
         review = read_review(files)

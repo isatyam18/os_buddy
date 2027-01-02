@@ -22,6 +22,7 @@
   "maxLocalBytes": 8000000,
   "maxBackupBytes": 12000000,
   "historyLimit": 4,
+  "stageHistoryLimit": 80,
   "maxComparisons": 5,
   "maxWait": 90,
   "maxGoal": 168

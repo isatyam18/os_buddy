@@ -55,7 +55,19 @@ let data = {
   },
   tab = 'Dashboard',
   filter = '';
-function valid(d) {
+function dailyHours(sessions = []) {
+  const totals = new Map();
+  for (const row of sessions) totals.set(row.day, (totals.get(row.day) || 0) + row.hours);
+  return totals;
+}
+function overLimit(sessions, previous = []) {
+  const old = dailyHours(previous);
+  for (const [day, hours] of dailyHours(sessions)) {
+    if (hours > Math.max(contract.maxHours, old.get(day) || 0)) return true;
+  }
+  return false;
+}
+function valid(d, allowExisting = false) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) return false;
   const strings = (o, keys) => o && keys.every((k) => typeof o[k] === 'string');
   if (d.syncBase && (!strings(d.syncBase, ['profile']) || !Number.isSafeInteger(d.syncBase.revision)))
@@ -75,6 +87,7 @@ function valid(d) {
       ))
   )
     return false;
+  if (!allowExisting && overLimit(d.sessions)) return false;
   if (d.profile !== undefined && !strings(d.profile, ['alias', 'handle'])) return false;
   if (
     d.corrections !== undefined &&
@@ -170,8 +183,8 @@ let stored = null,
   db;
 const channel =
   typeof BroadcastChannel === 'function' && !privateMode ? new BroadcastChannel(key) : null;
-function prepare(d) {
-  if (!valid(d)) throw Error('Invalid planner');
+function prepare(d, allowExisting = false) {
+  if (!valid(d, allowExisting)) throw Error('Invalid planner');
   if (d.version !== 2) enrich(d);
   identify(d, true);
   if (d.picks) d.picks = [...new Set(d.picks.map(key => {
@@ -227,15 +240,16 @@ async function initialize() {
         if (current) return current;
         const legacy = localStorage.getItem(key);
         if (legacy) {
-          const migrated = JSON.stringify(prepare(JSON.parse(legacy)));
+          const migrated = JSON.stringify(prepare(JSON.parse(legacy), true));
           store.put(migrated, key);
           return migrated;
         }
         return null;
       });
       if (stored) {
-        const candidate=prepare(JSON.parse(stored));
-        validateSnapshot(candidate);
+        const candidate=prepare(JSON.parse(stored), true);
+        validateSnapshot(candidate, candidate.sessions);
+        if (overLimit(candidate.sessions)) notify('Some days exceed the daily limit. Export a copy and correct the sessions before syncing.', null, true);
         data=candidate;
       }
       $('status').textContent = 'Local planner';
@@ -290,7 +304,7 @@ function persist(replace = false) {
 }
 function enqueueSave(replace) {
   identify(data);
-  try{ accepted=validateSnapshot(data); }
+  try{ accepted=validateSnapshot(data, base.sessions); }
   catch(err){
     data=JSON.parse(accepted);
     notify(err.message,null,true);
@@ -313,10 +327,10 @@ function enqueueSave(replace) {
       let candidate=data;
       if(latest!==stored){
         if(!latest||replace)throw Error('Other tab changed this planner');
-        candidate=reconcile(base,data,prepare(JSON.parse(latest)));
+        candidate=reconcile(base,data,prepare(JSON.parse(latest), true));
         merged=true;
       }
-      const encoded=validateSnapshot(candidate);
+      const encoded=validateSnapshot(candidate,base.sessions);
       writeVersion(store,latest,encoded,base,candidate);
       if(merged){
         data=candidate;accepted=encoded;
@@ -373,19 +387,13 @@ async function replacePlanner(d) {
   if($('sheet').open)$('sheet').close();
   render();
 }
-async function recoverPrevious() {
-  if (privateMode) return alert('Private mode does not keep a previous copy.');
-  try {
-    const old = await transact((store) => store.get(previousKey));
-    if (!old.result) return alert('No previous browser save available.');
-    if (confirm('Restore the previous browser save?')) await replacePlanner(JSON.parse(old.result));
-  } catch (err) {
-    alert(err.message);
-  }
+function confirmRestore(message) {
+  const warning = drafts.size ? '\nThis will also discard unfinished drafts. Backups do not include them.' : '';
+  return confirm(message + warning);
 }
 async function clearPlanner() {
   if (privateMode) return location.reload();
-  if (!confirm('Erase the planner and previous save from this browser? Save a backup first.')) return;
+  if (!confirmRestore('Erase the planner and previous save from this browser? Save a backup first.')) return;
   await writePending;
   try {
     await transact((store, latest) => {

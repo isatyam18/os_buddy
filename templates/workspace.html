@@ -1,7 +1,7 @@
 <template id="Progress-panel">
   <div class="row"><h2>Weekly progress</h2><button onclick="go('Contributions')">View contributions</button></div>
   <form class="strip links" id="goalForm">
-    <label>Weekly target in hours<input required type="number" min="1" max="168" id="goal"></label>
+    <label>Weekly target in hours<input required type="number" min="1" max="{{ browser.contract.maxGoal }}" id="goal"></label>
     <button>Set goal</button>
   </form>
   <div class="stats" id="totals"></div><div id="analytics"></div>
@@ -11,7 +11,7 @@
     <p id="heatLabel" role="status">Select a day for details. Counts include logged sessions and PR opening dates.</p>
     <form class="filters" id="logForm">
       <label>Date<input type="date" required id="day"></label>
-      <label>Hours worked<input type="number" min=".25" max="24" step=".25" required id="duration"></label>
+      <label>Hours worked<input type="number" min=".25" max="{{ browser.contract.maxHours }}" step=".25" required id="duration"></label>
       <label>What did you work on?<input required maxlength="120" id="work"></label>
       <button class="primary">Log session</button>
     </form>
@@ -66,7 +66,7 @@
 <template id="Sync-panel">
   <h2>Local sync</h2>
   <p><a href="?private=1" target="_blank" rel="noopener">Open a private workspace</a> for a clean session without saving browser records. Use an encrypted backup to keep changes.</p>
-  <div class="links"><button onclick="recoverPrevious()">Recover previous browser save</button><button onclick="clearPlanner()">Clear browser data</button></div>
+  <div class="links"><button onclick="recoveryCenter()">Storage &amp; recovery</button><button onclick="clearPlanner()">Clear browser data</button></div>
   <p>Keep a snapshot on this Python server. Only save on a computer you trust. Check the encryption status below. The browser keeps local records after disconnect. Clear them before switching users.</p>
   <div class="strip" id="connection" role="status"></div>
   <p>A temporary profile is tied to this browser cookie for up to 30 days. For another browser, sign in with the same GitHub account on the same server. Save a JSON backup first.</p>
